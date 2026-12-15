@@ -1,5 +1,110 @@
 # claudegamelab
 
-A collection of small games written in plain HTML. Each game is a single self-contained file: just open it in a browser.
+A collection of small games written in plain HTML. Each game runs from a single self-contained file: just open it in a browser.
 
-- [Firefly Night Watch (萤火守夜人)](firefly-night/index.html): a long-night adventure in detailed pixel art. The game's text is in Chinese. The watch lamp on the hilltop has gone out, and eight embers are scattered across nine regions: the Meadow, Bamboo Grove, Mirror Lake, Misty Marsh, Mountain Temple, Maple Gorge, Crystal Cave, Sea Cliff and Watch Hill. Carrying a lantern that slowly dims, you roam freely across a 200×150-tile map, catching fireflies to keep your light burning and lighting stone lanterns. Fireflies come in three colors: gold ones turn shadows back into fireflies, red ones explode to burn away thorns and light beacons, and blue ones freeze water and enemies. Each region has its own puzzle: in Maple Gorge you turn bronze mirrors to guide moonlight to the maple lantern; in Crystal Cave you wake six crystals with fireflies of matching colors; on Sea Cliff you freeze the sea to reach a rocky islet and light three beacons, bringing the lighthouse back to life. There is also a lost fox cub to escort through the Bamboo Grove, a lotus-leaf path across Mirror Lake, a will-o'-the-wisp to chase through the marsh fog, bats in the cave, shadow arrow towers on the cliff and a boss fight with the Great Shadow at the Mountain Temple. The map hides 26 treasure chests and 8 pages of the night watcher's journal; the firefly stones found in chests can be traded at the lampsmith's shop for a longer wick, pine-resin lamp oil, a bigger firefly jar, wind-chime shoes and a bamboo slingshot. Finally you return to Watch Hill to guard the watch lamp until dawn, and the ending paints the path you walked all night as a light-painted map. There are also 17 stamps to collect. The visuals are low-resolution pixel art with dithered lighting and weather for each region. Below the screen are handheld-style controls: a joystick on the left and a diamond of four buttons on the right (X to dash, Y to switch color, A to throw a firefly, B to raise the lantern). The map remembers where you have been, you can fly to another lit stone lantern from any lit one, and progress is saved automatically. It plays with touch, mouse or keyboard, and all music and sound effects are synthesized live with Web Audio.
+## Firefly Night Watch (萤火守夜人)
+
+**Play it:** https://topoftree.github.io/claudegamelab/firefly-night/ · [source](firefly-night/index.html)
+
+A real-time action RPG in detailed pixel art. The game's text is in Chinese.
+
+The watch lamp on the hilltop has gone out, and its eight embers are scattered across the land. You carry a lantern whose light is also your life. You fight your way through shadows, light the stone lanterns, win back the embers, and finally guard the watch lamp until dawn.
+
+### Fighting
+
+- **Melee:** a three-hit combo with hitstop, slashing arcs and sparks. Hold attack to charge a spinning slash; you can't be hit while it spins.
+- **Dodge:** a perfect dodge, made just as a blow lands, slows time for a moment.
+- **Spells:** three spells are fired from the fireflies in your jar:
+  - Firefly Bolt (gold) also heals a little light.
+  - Blaze (red) burns.
+  - Frost Bloom (blue) freezes.
+- **Enemies:** ten kinds of shadow, some weak to one colour: minions, wolves, brutes, bats, crystal beetles, flame spirits, mushroom puppets, stone guards, star wraiths and frost wolves. There are also stronger elite versions and shadow archer towers.
+- **Bosses:** four guardians, each with its own attack pattern: the Mushroom Mother, the Stone General, the Fallen Star King and the Frost Wolf King. The Great Shadow waits at the Mountain Temple. The Old Capital has a three-wave trial arena.
+- **Combo counter:** long combos are counted and damage numbers pop up. Lamplight burns small shadows away.
+
+### Growing stronger
+
+- **Levels:** you earn experience and level up.
+- **Firefly stones:** you trade them at the lampsmith's shop for:
+  - a whetstone for your blade
+  - bamboo armour
+  - a longer wick
+  - a bigger firefly jar
+  - wind-chime shoes
+  - a bamboo slingshot
+- **Relics:** each southern guardian drops a relic.
+  - The Spore of Renewal restores light on every kill.
+  - Blade Intent brings more critical hits and faster charging.
+  - The Star Core makes your next hit after a perfect dodge a critical hit.
+  - The Frost Heart adds 30 to your maximum light and protects you from freezing and slowing.
+
+### The world
+
+The map is 200×232 tiles and has 13 regions.
+
+The first nine regions are the Meadow, Bamboo Grove, Mirror Lake, Misty Marsh, Mountain Temple, Maple Gorge, Crystal Cave, Sea Cliff and Watch Hill. The south adds four more: the Fungus Forest, the Old Capital, the Star Crater and the Frost Wood.
+
+Each region has its own puzzle:
+- In the Maple Gorge you turn bronze mirrors to guide moonlight.
+- In the Crystal Cave you wake six crystals.
+- On the Sea Cliff you freeze the sea and light three beacons.
+- In the Bamboo Grove you lead a lost fox cub home.
+
+The land also holds:
+- 42 stone lanterns
+- 41 treasure chests, six of them hidden behind cracked rocks and ice walls
+- 8 pages of the night watcher's journal
+- 49 pots to smash
+- a hot spring
+- 27 stamps to collect
+
+You can fly between lit lanterns from the map. Progress is saved automatically.
+
+### Day, night and weather
+
+A full day lasts 12 minutes, with dawn and dusk light. The weather changes between clear, cloudy, overcast, rain, thunderstorms and fog; in the Frost Wood it snows instead.
+
+- **At night** it is darker, shadows notice you from farther away, and archers shoot faster.
+- **In daylight** you take a little less damage.
+- **Music:** a generative ambient score is synthesised live with Web Audio. It shifts with each region's mood, the time of day, the rain and the fighting.
+
+### Turn the screen
+
+Some places only open when you hold the world the right way:
+- The Fungus Forest's mycelium bridges grow only when the screen is wide.
+- The Star Crater's star bridges light up only when it is tall. If you turn back halfway across, you fall.
+- In the Old Capital's Hourglass Palace, the sand gates obey the screen's orientation.
+- The owl in the Frost Wood only talks to you once you are upright.
+- At the very end, you turn the screen to bring the dawn.
+
+On a phone or tablet, just rotate the device. On a computer, press **R** to switch to a tall view. With a gamepad, press the right stick (R3).
+
+### Controls
+
+| | Touch | Keyboard / mouse | Gamepad |
+|---|---|---|---|
+| Move | left joystick | WASD or arrow keys | left stick or d-pad |
+| Attack (hold to charge) | A | J, E or Space / left mouse button | A or RT |
+| Cast spell | B | K / right mouse button (aims at the pointer) | X or RB, aim with the right stick |
+| Dodge | X | L or Shift | B or LT |
+| Switch spell | Y | I or Q (U goes back) | Y (LB goes back) |
+| Tall / wide view | rotate the device | R | R3 |
+| Map, pause | on-screen buttons | M, P | Back, Start |
+| Fullscreen | on-screen button | F | |
+
+Gamepad notes:
+- Gamepads use the standard mapping and work only while the window is wider than it is tall.
+- When a gamepad is connected, the on-screen joystick and buttons hide.
+- In menus, the stick moves the focus, A confirms and B goes back.
+
+### Install it as an app
+
+Ways to install:
+- **Chrome or Edge on a computer:** click the install icon at the right end of the address bar, or find the install option in the browser menu (in Chrome it is under **Cast, save and share**). If you choose **Create shortcut** instead, tick **Open as window**.
+- **Android:** open Chrome's menu and choose **Add to Home screen → Install** (or **Install app**).
+- **In the game:** use the 安装 button, which appears in the bottom bar when the browser allows it.
+- **iPhone or iPad:** use Safari's **Share → Add to Home Screen**. The game then opens without Safari's toolbars.
+
+The installed game opens fullscreen. On a computer it goes fullscreen at your first click or key press, because browsers only allow fullscreen after you interact with the page. A service worker keeps a copy of the game, so it also opens offline.
+
+Saves from version 4 don't carry over: version 5 starts a new long night.
