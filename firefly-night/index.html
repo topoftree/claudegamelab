@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>萤火守夜人</title>
-<meta name="claude:search" content="一个原创的精致像素风即时格斗 RPG：守夜灯灭了，提着灯笼在十三个地区（草甸、竹林、镜湖、雾沼、山寺、守夜丘、枫谷、晶洞、海崖，以及南方的菌林、旧都、星坑、寒林）冒险，找回八道灯火。三段连击、蓄力回旋斩、闪避和完美闪避、弹反、金红蓝三色萤术，打击停顿和华丽的斩击特效；经验升级、遗物、灯匠的铺子；十多种敌人、精英、旧都试炼场和四位守护者首领战。有昼夜循环和晴、多云、阴、雨、雷雨、雾等天气，环境音乐随地区、昼夜和战斗变化。有些机关要把手机横过来或竖过来才能通过（电脑上按 R 键）。支持触屏摇杆、键盘鼠标和横屏外接手柄（双摇杆、肩键），可以从 Chrome 安装成全屏打开的应用，自动存档。">
+<meta name="claude:search" content="一个原创的精致像素风即时格斗 RPG：守夜灯灭了，提着灯笼在十三个地区（草甸、竹林、镜湖、雾沼、山寺、守夜丘、枫谷、晶洞、海崖，以及南方的菌林、旧都、星坑、寒林）冒险，找回八道灯火。三段连击、蓄力回旋斩、闪避和完美闪避、弹反、金红蓝三色萤术，打击停顿和华丽的斩击特效；经验升级、遗物、灯匠的铺子；十多种敌人、精英、旧都试炼场和四位守护者首领战。有昼夜循环和晴、多云、阴、雨、雷雨、雾等天气，环境音乐随地区、昼夜和战斗变化，摇杆和按键的配色也跟着时间和天气变（雨天挂水珠、雪天积雪、晴天反光、夜里有星星、打雷时一闪）。有些机关要把手机横过来或竖过来才能通过（电脑上按 R 键）。支持触屏摇杆、键盘鼠标和横屏外接手柄（双摇杆、肩键），可以从 Chrome 安装成全屏打开的应用，自动存档。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Silkscreen&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ html.fs .hud{padding-top:8px}
 #uv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
 /* the controls */
 .deck{--u:44px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"pad mid ab";align-items:center;gap:14px 16px;width:min(100%,1100px);margin:0 auto;padding:18px max(22px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.stick{grid-area:pad;position:relative;width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a3366,#241f45 72%);box-shadow:inset 0 5px 10px #000a,0 0 0 6px #1b1640,0 0 0 7px #2e2866;touch-action:none;cursor:grab}
+.stick{grid-area:pad;position:relative;width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--th-b0,#3a3366),var(--th-b1,#241f45) 72%);box-shadow:inset 0 5px 10px #000a,0 0 0 6px var(--th-r0,#1b1640),0 0 0 7px var(--th-r1,#2e2866);touch-action:none;cursor:grab}
 .stick.on{cursor:grabbing}
 .stick i{position:absolute;border:6px solid transparent;transition:border-color .15s}
 .stick .n{left:50%;top:8px;margin-left:-6px;border-bottom-color:#ffffff38}
@@ -83,25 +83,52 @@ html.fs .hud{padding-top:8px}
 .stick .w{top:50%;left:8px;margin-top:-6px;border-right-color:#ffffff38}
 .stick .e{top:50%;right:8px;margin-top:-6px;border-left-color:#ffffff38}
 .stick .n.on{border-bottom-color:var(--acc)}.stick .s.on{border-top-color:var(--acc)}.stick .w.on{border-right-color:var(--acc)}.stick .e.on{border-left-color:var(--acc)}
-.knob{position:absolute;left:50%;top:50%;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);margin:calc(var(--u)*-.75) 0 0 calc(var(--u)*-.75);border-radius:50%;background:radial-gradient(circle at 42% 34%,#5d55a0,#3a3375 60%,#2c2660);box-shadow:0 6px 0 #1a1636,0 12px 16px #0008,inset 0 2px 0 #ffffff30;transition:transform .12s ease-out;pointer-events:none}
-.knob::after{content:"";position:absolute;inset:22%;border-radius:50%;background:repeating-radial-gradient(circle,#2e2862 0 2px,#352e6c 2px 4px);box-shadow:inset 0 2px 4px #000a}
+.knob{position:absolute;left:50%;top:50%;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);margin:calc(var(--u)*-.75) 0 0 calc(var(--u)*-.75);border-radius:50%;background:radial-gradient(circle at 42% 34%,var(--th-k0,#5d55a0),var(--th-k1,#3a3375) 60%,var(--th-k2,#2c2660));box-shadow:0 6px 0 var(--th-ks,#1a1636),0 12px 16px #0008,inset 0 2px 0 #ffffff30;transition:transform .12s ease-out;pointer-events:none;z-index:2}
+.knob::after{content:"";position:absolute;inset:22%;border-radius:50%;background:repeating-radial-gradient(circle,var(--th-g0,#2e2862) 0 2px,var(--th-g1,#352e6c) 2px 4px);box-shadow:inset 0 2px 4px #000a}
 .stick.on .knob{transition:none}
 .mid{grid-area:mid;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
-.pill{min-width:78px;padding:0 18px;border-radius:99px;background:#272160;color:var(--ink);font-size:14px;letter-spacing:.06em;box-shadow:inset 0 2px 0 #ffffff1f,0 4px 0 #0c0a22;transition:transform .06s,box-shadow .06s}
-.pill:hover{background:#322a78}
+.pill{min-width:78px;padding:0 18px;border-radius:99px;background:var(--th-p,#272160);color:var(--ink);font-size:14px;letter-spacing:.06em;box-shadow:inset 0 2px 0 #ffffff1f,0 4px 0 var(--th-ps,#0c0a22);transition:transform .06s,box-shadow .06s}
+.pill:hover{background:var(--th-ph,#322a78)}
 .pill[hidden]{display:none}
-.pill:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff1f,0 1px 0 #0c0a22}
+.pill:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff1f,0 1px 0 var(--th-ps,#0c0a22)}
 /* four face keys in a diamond: X on top, Y left, A right, B below */
 .ab{--k:62px;grid-area:ab;position:relative;width:calc(var(--k)*3.3);height:calc(var(--k)*2.87 + 6px)}
-.key{--c0:#fff;--c1:#ddd;--c2:#bbb;--sd:#777;--tx:#222;position:absolute;width:var(--k);height:var(--k);padding:0;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:2px;font:700 calc(var(--k)*.36)/1 "Noto Sans SC",sans-serif;color:var(--tx);background:radial-gradient(circle at 38% 30%,var(--c0),var(--c1) 58%,var(--c2));box-shadow:0 5px 0 var(--sd),0 10px 16px #0005;touch-action:none;-webkit-touch-callout:none;transition:transform .06s,box-shadow .06s,opacity .2s}
+.key{--c0:#fff;--c1:#ddd;--c2:#bbb;--sd:#777;--tx:#222;position:absolute;width:var(--k);height:var(--k);padding:0;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:2px;font:700 calc(var(--k)*.36)/1 "Noto Sans SC",sans-serif;color:var(--tx);background:radial-gradient(circle at 38% 30%,var(--c0),var(--c1) 58%,var(--c2));box-shadow:0 5px 0 var(--sd),0 10px 16px #0005,0 0 var(--gw,0px) var(--gl,#0000);touch-action:none;-webkit-touch-callout:none;transition:transform .06s,box-shadow .06s,opacity .2s}
 .key small{font:700 11px/1 "Noto Sans SC",sans-serif;letter-spacing:.04em;opacity:.8}
-.key.on{transform:translateY(4px);box-shadow:0 1px 0 var(--sd),0 3px 8px #0005}
+.key.on{transform:translateY(4px);box-shadow:0 1px 0 var(--sd),0 3px 8px #0005,0 0 var(--gw,0px) var(--gl,#0000)}
 #bX{left:calc(var(--k)*1.15);top:0;--c0:#efeaff;--c1:#b2a4f4;--c2:#8a76de;--sd:#4e3fa0;--tx:#1e1648}
 #bY{left:0;top:calc(var(--k)*.935);--c0:#ffdce8;--c1:#ff9cbe;--c2:#e8709a;--sd:#9a3558;--tx:#4a1028}
 #bA{right:0;top:calc(var(--k)*.935);--c0:#f4ffad;--c1:#cfe846;--c2:#a7c21f;--sd:#6f8418;--tx:#2e3a08}
 #bB{left:calc(var(--k)*1.15);top:calc(var(--k)*1.87);--c0:#ffe2b4;--c1:#f4aa52;--c2:#d9862c;--sd:#94591d;--tx:#46270a}
 #bB::after{content:"";position:absolute;right:calc(var(--k)*.1);top:calc(var(--k)*.1);width:10px;height:10px;background:var(--sel,#e6ff6e);box-shadow:0 0 0 2px #46270a,0 0 8px var(--sel,#e6ff6e)}
 #bX.cd{opacity:.55}
+/* the controls follow the sky: colours come from deckTheme(), the effects from data-fx and data-night */
+.deck{background:radial-gradient(46% 100% at 50% 0%,var(--th-sky,#0000),#0000)}
+.key::before,.knob::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1.2s}
+#bY{--dl:.25s}#bX,#bB{--dl:.4s}#bA{--dl:.55s}
+/* rain runs down the keys */
+.deck[data-fx=rain] .key::before,.deck[data-fx=rain] .knob::before{opacity:var(--th-fxa,0);background:radial-gradient(3.6px 5px at 26% 10px,#fff 0 28%,#ffffff80 44%,#0a1c4048 66%,#0000 82%),radial-gradient(3px 4.2px at 66% 26px,#fff 0 28%,#ffffff80 44%,#0a1c4048 66%,#0000 82%),radial-gradient(4px 5.6px at 46% 14px,#fff 0 28%,#ffffff80 44%,#0a1c4048 66%,#0000 82%),radial-gradient(2.2px 3.2px at 82% 8px,#fff 0 28%,#ffffff70 44%,#0000 82%),linear-gradient(155deg,#ffffff66,#fff0 42%);background-size:100% 70px,100% 92px,100% 110px,100% 60px,100% 100%;animation:th-rain 2.6s linear infinite}
+@keyframes th-rain{to{background-position:0 70px,0 92px,0 110px,0 60px,0 0}}
+/* snow settles on top and drifts past */
+.deck[data-fx=snow] .key::before,.deck[data-fx=snow] .knob::before{opacity:var(--th-fxa,0);background:radial-gradient(50% 19% at 50% 3%,#fff 0 58%,#f4f9ffe0 70%,#fff0 84%),radial-gradient(54% 25% at 50% 4%,#4f6f9470 0 62%,#4f6f9400 86%),radial-gradient(2.2px 2.2px at 22% 8px,#fff 0 50%,#fff0 100%),radial-gradient(1.9px 1.9px at 60% 24px,#fff 0 50%,#fff0 100%),radial-gradient(2.4px 2.4px at 84% 12px,#fff 0 50%,#fff0 100%);background-size:100% 100%,100% 100%,100% 58px,100% 72px,100% 50px;box-shadow:inset 0 0 0 2px #eef8ffa0,inset 0 5px 8px #ffffff60;animation:th-snow 6s linear infinite}
+@keyframes th-snow{to{background-position:0 0,0 0,10px 58px,-8px 72px,6px 50px}}
+/* mist drifts across */
+.deck[data-fx=fog] .key::before,.deck[data-fx=fog] .knob::before{opacity:calc(var(--th-fxa,0)*.6);background:linear-gradient(100deg,#e8e6f600 5%,#e8e6f690 30%,#e8e6f630 50%,#e8e6f690 70%,#e8e6f600 95%);background-size:240% 100%;animation:th-fog 8s ease-in-out infinite alternate}
+@keyframes th-fog{from{background-position:0 0}to{background-position:100% 0}}
+/* a glint of sun sweeps over them, left to right */
+.deck[data-fx=glint] .key::before,.deck[data-fx=glint] .knob::before{opacity:var(--th-fxa,0);background:linear-gradient(115deg,#fff0 44%,#ffffffb8 50%,#fff0 56%) no-repeat;background-size:300% 100%;background-position:0 0;animation:th-glint 7s ease-in-out var(--dl,0s) infinite}
+@keyframes th-glint{0%{background-position:100% 0}18%,100%{background-position:0 0}}
+/* a cloud's shadow passes over */
+.deck[data-fx=cloud] .key::before,.deck[data-fx=cloud] .knob::before{opacity:calc(var(--th-fxa,0)*.85);background:radial-gradient(closest-side,#0c0a24a8,#0c0a2400) no-repeat;background-size:140% 140%;animation:th-cloud 10s ease-in-out var(--dl,0s) infinite}
+@keyframes th-cloud{from{background-position:-300% 40%}to{background-position:400% 40%}}
+/* stars twinkle in the joystick at night */
+.stick::before,.stick::after{content:"";position:absolute;inset:9%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1.5s}
+.deck[data-night] .stick::before{opacity:calc(var(--th-n,0)*.95);background:radial-gradient(1.8px 1.8px at 20% 32%,#fff 0 45%,#fff0 100%),radial-gradient(1.4px 1.4px at 72% 18%,#fff 0 45%,#fff0 100%),radial-gradient(2px 2px at 84% 62%,#fff 0 45%,#fff0 100%),radial-gradient(1.5px 1.5px at 28% 80%,#fff 0 45%,#fff0 100%),radial-gradient(1.6px 1.6px at 50% 7%,#fff 0 45%,#fff0 100%);animation:th-tw 3.2s ease-in-out infinite alternate}
+.deck[data-night] .stick::after{opacity:calc(var(--th-n,0)*.8);background:radial-gradient(1.6px 1.6px at 10% 56%,#fff 0 45%,#fff0 100%),radial-gradient(1.4px 1.4px at 62% 90%,#fff 0 45%,#fff0 100%),radial-gradient(1.9px 1.9px at 90% 36%,#d8e0ff 0 45%,#fff0 100%),radial-gradient(1.4px 1.4px at 36% 12%,#fff 0 45%,#fff0 100%);animation:th-tw 2.6s ease-in-out -1.3s infinite alternate}
+@keyframes th-tw{from{opacity:calc(var(--th-n,0)*.2)}to{opacity:calc(var(--th-n,0)*.95)}}
+/* lightning lights them up */
+.deck.flash .stick,.deck.flash .ab,.deck.flash .mid{filter:brightness(calc(1 + var(--th-flash,0)*.9)) saturate(calc(1 - var(--th-flash,0)*.4))}
+@media (prefers-reduced-motion:reduce){.key::before,.knob::before,.stick::before,.stick::after{animation:none!important}}
 /* on the screen */
 .ov{position:absolute;inset:0;display:grid;place-content:safe center;justify-items:center;gap:12px;padding:22px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 50%,#0b092066,#0b0920e6 75%)}
 .ov[hidden]{display:none}
@@ -216,7 +243,7 @@ html.pad .stick,html.pad .ab{display:none}
 }
 /* a phone held wide: the keys float over the picture so the picture keeps the whole height */
 @media (pointer:coarse) and (orientation:landscape){
-  .deck{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto;margin:0;--u:34px;grid-template-columns:auto 1fr auto;grid-template-areas:"pad mid ab";align-items:end;gap:10px;padding:0 max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));pointer-events:none}
+  .deck{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto;margin:0;background:none;--u:34px;grid-template-columns:auto 1fr auto;grid-template-areas:"pad mid ab";align-items:end;gap:10px;padding:0 max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));pointer-events:none}
   .stick,.ab{pointer-events:auto;opacity:.72;transition:opacity .2s}
   .stick.on,.ab:has(.key.on){opacity:1}
   .ab{--k:52px}
@@ -277,7 +304,7 @@ html.pad .stick,html.pad .ab{display:none}
             <li><canvas data-ico="foe" aria-hidden="true"></canvas><div><strong style="color:#c7b8ff">影子和守护者</strong><span>敌人出招前地上会亮起红色的预警，看准了再躲。带金光的是精英。南方的菌林、旧都、星坑和寒林各有一位守护者。</span></div></li>
             <li><canvas data-ico="lv" aria-hidden="true"></canvas><div><strong style="color:#d8c8ff">升级和遗物</strong><span>打败影子得到经验，升级后灯光更足、出手更重。守护者会留下遗物，每件都有一种本事。</span></div></li>
             <li><canvas data-ico="turn" aria-hidden="true"></canvas><div><strong style="color:#7affd8">横竖转一转</strong><span>有些地方要把手机横过来或竖过来：菌丝桥横着才长出来，星桥竖着才亮，沙漏宫的三道沙门横竖轮流开。电脑上按 R 键，手柄按下右摇杆。</span></div></li>
-            <li><canvas data-ico="sky" aria-hidden="true"></canvas><div><strong style="color:#ffd86a">白天、黑夜和天气</strong><span>一天大约十二分钟。夜里影子更多，雨天和雾天看不远，雷雨天小心落雷。</span></div></li>
+            <li><canvas data-ico="sky" aria-hidden="true"></canvas><div><strong style="color:#ffd86a">白天、黑夜和天气</strong><span>一天大约十二分钟。夜里影子更多，雨天和雾天看不远，雷雨天小心落雷。摇杆和按键也会跟着天色换颜色：下雨挂水珠，下雪积一层雪。</span></div></li>
             <li><canvas data-ico="lamp" aria-hidden="true"></canvas><div><strong style="color:var(--warm)">石灯</strong><span>站在旁边、瓶里有 3 只萤火就能点亮。晕倒后会在点过的石灯旁醒来，在亮着的石灯边打开地图还能飞到别的石灯。</span></div></li>
             <li><canvas data-ico="ember" aria-hidden="true"></canvas><div><strong style="color:var(--warm)">灯火</strong><span>八个地方各藏一道，每个地方的谜题都不一样。每找回一道，灯笼都会学会新本事。</span></div></li>
             <li><canvas data-ico="chest" aria-hidden="true"></canvas><div><strong style="color:#bdf0ff">宝箱、陶罐和萤石</strong><span>里面有萤石，有时还压着守夜人的旧日记。萤石带回村里，找灯匠爷爷换好东西。</span></div></li>
@@ -3656,6 +3683,7 @@ function deckHud(){
   const b=SPN[S.sel];if(b!==bS){bLabel.textContent=b;bB.setAttribute('aria-label','B 萤术：'+b);bS=b}
   const st=S.state,ps=(st==='title'?'开始':st==='pause'?'继续':'暂停')+(st==='dawn'||st==='end'||st==='faint'?'0':'1')+(st==='play'||S.map?'1':'0');
   if(ps!==pS){bP.textContent=ps.slice(0,2);bP.disabled=ps[2]==='0';bM.disabled=ps[3]==='0';pS=ps}
+  deckTheme(now);
 }
 
 /* ---------- the map ---------- */
@@ -4167,6 +4195,94 @@ function boot(){
   requestAnimationFrame(frame);
 }
 setTimeout(boot,30);
+
+
+/* ---------- the controls follow the sky ----------
+   The joystick, the four keys and the small buttons take their light from the hour and the weather:
+   indigo at night, rose at dawn, blue by day, amber at dusk; greyer under cloud, colder in the rain,
+   milky in fog, icy in snow. The four keys keep their own colours; only the light on them changes.
+   The little effects (rain on the keys, snow caps, mist, a glint of sun, a cloud's shadow, stars in
+   the joystick, a flash with the lightning) are drawn by the CSS from data-fx and data-night. */
+const hexC=h=>[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+const mixC=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const greyC=(a,t)=>{const l=a[0]*0.3+a[1]*0.59+a[2]*0.11;return mixC(a,[l,l,l],t)};
+const rgbC=a=>'rgb('+Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2])+')';
+const rgbaC=(a,al)=>'rgba('+Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2])+','+al.toFixed(2)+')';
+/* stick base, its two rims, the knob (light, middle, edge, side), the knob's grip, the small buttons, the glow behind the deck */
+const DKEYS=['b0','b1','r0','r1','k0','k1','k2','ks','g0','g1','p','ph','ps','sky'];
+const DPAL={},DSKY={night:0.14,dawn:0.22,day:0.2,dusk:0.24};
+for(const [n,v] of Object.entries({
+  night:'3a3366 241f45 1b1640 2e2866 5d55a0 3a3375 2c2660 1a1636 2e2862 352e6c 272160 322a78 0c0a22 7a6cff',
+  dawn: '6e4a7e 432c55 2a1a3a 8c5f96 d79bc4 a66a9a 7d4d78 3a2140 6f4570 7d5080 563466 683f7a 1f1128 ff9db0',
+  day:  '3e6bb0 284a80 1a3360 4f84cc 9cc4f6 5f8fd4 456fae 213e6c 4670ac 527dba 2e5596 3a65ac 12274e 8fd0ff',
+  dusk: '8a4a40 552a32 2e141c b36446 f0a670 c07048 925034 42201c 85462e 95533a 6a3428 7f4232 26100e ff9a52',
+}))DPAL[n]=Object.fromEntries(v.split(' ').map((h,i)=>[DKEYS[i],hexC(h)]));
+/* the keys as they look by day: light, middle, edge, side */
+const KEYC={bX:'efeaff b2a4f4 8a76de 4e3fa0',bY:'ffdce8 ff9cbe e8709a 9a3558',bA:'f4ffad cfe846 a7c21f 6f8418',bB:'ffe2b4 f4aa52 d9862c 94591d'};
+for(const k in KEYC)KEYC[k]=KEYC[k].split(' ').map(hexC);
+const KNIGHT=['d8dcff','302a80','221d5c','0e0b2a'].map(hexC),KNK=[0.2,0.3,0.4,0.5];
+const TC={warmD:'ffb0c0',warmK:'ff9850',warmS:'4a1a14',rain:'34507a',rainK:'9cb8e0',fog:'8a8aa2',fogK:'d4d2e2',fogS:'5a5870',snow:'7fa8d0',snowK:'f2faff',snowS:'5a7a9a',white:'ffffff',black:'000000'};
+for(const k in TC)TC[k]=hexC(TC[k]);
+const deckEl=document.querySelector('.deck'),dkKeys={bX:$('bX'),bY:$('bY'),bA:$('bA'),bB:$('bB')};
+const TH={n:1,gd:0,gk:0,cl:0,rn:0,sn:0,fg:0,t:0,ready:false,fx:'',nt:'',fl:false,vals:{}};
+/* where the sky is heading: night, dawn glow, dusk glow, cloud, rain, snow, fog */
+function thTarget(){
+  const st=S.state;
+  if(st==='dawn'||st==='end')return{n:0,gd:1,gk:0,cl:0,rn:0,sn:0,fg:0};
+  const cave=S.region===CAVE,h=S.clock,cl=cave?0:wxCloud();
+  const g=cave?0:Math.min(1,Math.max(0,1-Math.abs(h-18.3)/1.5)+Math.max(0,1-Math.abs(h-5.9)/1.3))*(1-cl*0.5);
+  const n=(cave?1:nightK())*(1-g),rn=cave?0:wxRain(),sw=snowy();
+  return{n,gd:h<12?g:0,gk:h<12?0:g,cl,rn:sw?0:rn,sn:sw?rn:0,fg:cave?0:wxFog()};
+}
+function thSet(el,k,v){const key=(el===deckEl?'deck':el.id)+k;if(TH.vals[key]!==v){TH.vals[key]=v;el.style.setProperty(k,v)}}
+function deckTheme(now){
+  const fl=!RM&&S.flashL>0.02;
+  if(fl||TH.fl){deckEl.classList.toggle('flash',fl);if(fl)deckEl.style.setProperty('--th-flash',S.flashL.toFixed(2));TH.fl=fl}
+  if(TH.ready&&now-TH.t<140)return;
+  const dt=TH.ready?Math.min(1,(now-TH.t)/1000):1,k=TH.ready?1-Math.exp(-dt*1.4):1,tg=thTarget();
+  TH.t=now;TH.ready=true;
+  for(const q in tg)TH[q]+=(tg[q]-TH[q])*k;
+  const wN=TH.n,wD=TH.gd,wK=TH.gk,wY=Math.max(0,1-wN-wD-wK),g=wD+wK;
+  const cl=Math.max(0,(TH.cl-0.25)/0.75),rn=TH.rn,sn=TH.sn,fg=TH.fg;
+  /* the joystick and the small buttons */
+  const grey=Math.min(0.8,cl*0.45+rn*0.3+fg*0.5+sn*0.25);
+  for(const q of DKEYS){
+    const A=DPAL.night[q],B=DPAL.dawn[q],C=DPAL.day[q],D=DPAL.dusk[q];
+    let c=[0,1,2].map(i=>A[i]*wN+B[i]*wD+C[i]*wY+D[i]*wK);
+    c=greyC(c,grey);
+    if(rn>0.01)c=mixC(mixC(c,TC.rain,rn*0.28),TC.black,rn*0.12);
+    if(fg>0.01)c=mixC(c,TC.fog,fg*0.3);
+    if(sn>0.01)c=mixC(c,TC.snow,sn*0.35);
+    if(q==='sky')thSet(deckEl,'--th-sky',rgbaC(c,(DSKY.night*wN+DSKY.dawn*wD+DSKY.day*wY+DSKY.dusk*wK)*(1-0.3*rn)));
+    else thSet(deckEl,'--th-'+q,rgbC(c));
+  }
+  /* the four keys: darker and cooler at night, warm in the low sun, grey in cloud, wet and cold in rain */
+  const warm=wD>=wK?TC.warmD:TC.warmK,kg=Math.min(0.6,cl*0.35+rn*0.25+fg*0.35+sn*0.2);
+  const ga=Math.min(0.7,0.55*wN*(1-0.5*fg)+0.3*g*(1-cl*0.6));
+  for(const id in dkKeys){
+    const base=KEYC[id],el=dkKeys[id];
+    for(let i=0;i<4;i++){
+      let c=mixC(base[i],KNIGHT[i],KNK[i]*wN);
+      if(g>0.01)c=mixC(c,i<3?warm:TC.warmS,(i<3?0.22:0.2)*g);
+      c=greyC(c,kg);
+      if(rn>0.01)c=i===0?mixC(c,TC.white,0.35*rn):i<3?mixC(c,TC.rainK,0.14*rn):mixC(c,TC.rain,0.2*rn);
+      if(fg>0.01)c=mixC(c,i<3?TC.fogK:TC.fogS,0.2*fg);
+      if(sn>0.01)c=mixC(c,i<3?TC.snowK:TC.snowS,0.22*sn);
+      thSet(el,i===3?'--sd':'--c'+i,rgbC(c));
+    }
+    if(ga<0.03){thSet(el,'--gl','#0000');thSet(el,'--gw','0px')}
+    else{thSet(el,'--gl',rgbaC(mixC(base[1],warm,0.6*g/(wN+g+0.001)),ga));thSet(el,'--gw',Math.round(6+14*Math.min(1,wN+g))+'px')}
+  }
+  /* which little effect plays, and how strongly */
+  const day=1-wN;let fx='';
+  if(sn>0.12)fx='snow';else if(rn>0.12)fx='rain';else if(fg>0.3)fx='fog';
+  else if(day>0.45&&TH.cl<0.55)fx='glint';else if(day>0.35&&TH.cl>=0.55)fx='cloud';
+  const fa=fx==='snow'?sn:fx==='rain'?rn:fx==='fog'?fg:fx==='glint'?Math.min(1,(day-0.35)*1.6)*(1-TH.cl):fx==='cloud'?Math.min(1,(TH.cl-0.4)*2)*day:0;
+  if(fx!==TH.fx){if(fx)deckEl.dataset.fx=fx;else delete deckEl.dataset.fx;TH.fx=fx}
+  thSet(deckEl,'--th-fxa',Math.min(1,fa).toFixed(2));
+  const nt=wN>0.25?'1':'';if(nt!==TH.nt){if(nt)deckEl.dataset.night=nt;else delete deckEl.dataset.night;TH.nt=nt}
+  thSet(deckEl,'--th-n',wN.toFixed(2));
+}
 
 }
 </script>

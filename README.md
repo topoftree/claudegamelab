@@ -67,6 +67,14 @@ A full day lasts 12 minutes, with dawn and dusk light. The weather changes betwe
 - **At night** it is darker, shadows notice you from farther away, and archers shoot faster.
 - **In daylight** you take a little less damage.
 - **Music:** a generative ambient score is synthesised live with Web Audio. It shifts with each region's mood, the time of day, the rain and the fighting.
+- **Controls:** the joystick and buttons change colour with the hour and the weather.
+  - Night turns them indigo, with stars twinkling in the joystick and the keys glowing softly.
+  - Dawn turns them rose and dusk turns them amber.
+  - By day they are blue, with a glint of sun sweeping across.
+  - Under cloud they turn grey, and a cloud's shadow passes over them.
+  - Raindrops run down the keys in the rain, and mist drifts over them in fog.
+  - In the Frost Wood's snow, a cap of snow settles on each key.
+  - They flash when lightning strikes.
 
 ### Turn the screen
 
