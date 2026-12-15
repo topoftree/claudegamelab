@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>萤火守夜人</title>
-<meta name="claude:search" content="一台现代复古风掌机里的原创夜间冒险小游戏：守夜灯灭了，提着灯笼在草甸、竹林、镜湖、雾沼和山寺自由探索，找回五道灯火。抓萤火虫续灯，把萤火掷向影子让它们变回萤火虫，点亮石灯存档和传送，还有护送小狐狸、莲花路、追鬼火精和守灯的最终战。浅色机身、深色屏幕、左边摇杆、右边 A/B 键，像素风的血条和对话框，支持触屏、鼠标和键盘，自动存档。">
+<meta name="claude:search" content="一台现代复古风掌机里的原创夜间冒险小游戏：守夜灯灭了，提着灯笼在草甸、竹林、镜湖、雾沼和山寺自由探索，找回五道灯火。抓萤火虫续灯，把萤火掷向影子让它们变回萤火虫，点亮石灯存档和传送，还有护送小狐狸、莲花路、追鬼火精和守灯的最终战。游戏画面铺满屏幕，下面是掌机式按键：左边摇杆、右边 A/B 键，像素风的血条和对话框，支持触屏、鼠标和键盘，自动存档。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -12,19 +12,13 @@
 :root{color-scheme:dark;--deep:#07061a;--ink:#efebff;--dim:#aaa3d8;--acc:#e2ff57;--warm:#ffc46b;--sh:#3d3570;--disp:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;--pix:"Pixelify Sans","Noto Sans SC",monospace}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
-body{margin:0;min-height:100%;display:grid;place-items:center;padding:14px 16px;background:#16122f;background-image:radial-gradient(#ffffff0f 1px,transparent 1.6px),radial-gradient(circle at 50% 35%,#2c2560,#16122f 68%);background-size:22px 22px,100% 100%;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100%;background:#100d26;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;font-weight:700;cursor:pointer;border:0;min-height:44px;min-width:44px;padding:0 16px;background:none;color:inherit}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-/* the console */
-.stage{width:min(100%,900px,max(540px,calc((100dvh - 330px)*1.72)));padding:18px 18px 24px;border-radius:26px 26px 92px 26px;background:linear-gradient(180deg,#e3ddf0,#cdc5e2);color:var(--sh);box-shadow:inset 0 3px 0 #ffffffb0,inset 0 -7px 0 #a99fc9,inset -5px 0 0 #bdb3d8,0 3px 0 #857aad,0 46px 80px -26px #000e}
-.screen{color:var(--ink);padding:12px 16px 16px;border-radius:14px 14px 44px 14px;background:#29244a;box-shadow:inset 0 3px 0 #0007,inset 0 -1px 0 #ffffff1c}
-.bez{display:flex;align-items:center;gap:10px;padding:0 2px 10px;color:#b4abd9;font-size:13px}
-.led{width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 9px #ffb45a}
-.led.low{animation:blink .5s steps(2) infinite}
-.bez s{flex:1;height:6px;background:linear-gradient(var(--acc) 0 2px,transparent 2px 4px,var(--warm) 4px)}
-.glass{overflow:hidden;border-radius:4px;background:var(--deep);box-shadow:0 0 0 3px #17132d}
-.hud{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(70px,150px) auto auto;grid-template-areas:"w g m j e";align-items:center;gap:6px 16px;padding:8px 12px;min-height:42px;background:#110e2b;border-bottom:2px solid #221d4c}
+.stage{display:flex;flex-direction:column;min-height:100%}
+.glass{background:var(--deep);border-bottom:2px solid #221d4c}
+.hud{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(70px,150px) auto auto;grid-template-areas:"w g m j e";align-items:center;gap:6px 16px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));min-height:42px;background:#110e2b;border-bottom:2px solid #221d4c}
 #where{grid-area:w;font:400 21px/1 var(--disp);color:var(--warm)}
 .goal{grid-area:g;font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lamp{grid-area:m;display:flex;align-items:center;gap:8px}
@@ -42,14 +36,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .field{position:relative;overflow:hidden;background:var(--deep);touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
 .field:focus-visible{box-shadow:inset 0 0 0 2px #e2ff5766}
 #cv{display:block;width:100%;height:460px}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 0}
-.logo{font:400 27px/1 var(--disp);letter-spacing:.06em;color:var(--sh);text-shadow:0 1px 0 #fff8}
-.logo::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:10px;vertical-align:middle;background:#9bb51c;box-shadow:0 0 0 2px #cfe86a}
-.grille{display:flex;gap:7px;transform:rotate(-28deg);margin-inline-end:8px}
-.grille i{width:6px;height:32px;border-radius:3px;background:#a69cc6;box-shadow:inset 0 3px 3px #6d6396,0 1px 0 #fff9}
 /* the controls */
-.deck{--u:44px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"pad mid ab";align-items:center;gap:14px 16px;padding:16px 18px 0 12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.stick{grid-area:pad;position:relative;width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a3366,#241f45 72%);box-shadow:inset 0 5px 10px #000a,0 0 0 6px #bdb3d8,0 0 0 7px #a99fc9,0 2px 0 7px #fff8;touch-action:none;cursor:grab}
+.deck{--u:44px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"pad mid ab";align-items:center;gap:14px 16px;width:min(100%,1100px);margin:0 auto;padding:18px max(22px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stick{grid-area:pad;position:relative;width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a3366,#241f45 72%);box-shadow:inset 0 5px 10px #000a,0 0 0 6px #1b1640,0 0 0 7px #2e2866;touch-action:none;cursor:grab}
 .stick.on{cursor:grabbing}
 .stick i{position:absolute;border:6px solid transparent;transition:border-color .15s}
 .stick .n{left:50%;top:8px;margin-left:-6px;border-bottom-color:#ffffff38}
@@ -61,19 +50,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .knob::after{content:"";position:absolute;inset:22%;border-radius:50%;background:repeating-radial-gradient(circle,#2e2862 0 2px,#352e6c 2px 4px);box-shadow:inset 0 2px 4px #000a}
 .stick.on .knob{transition:none}
 .mid{grid-area:mid;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
-.pill{display:grid;justify-items:center;gap:6px;padding:0;color:var(--sh);font-size:13px;letter-spacing:.06em}
-.pill::before{content:"";width:52px;height:14px;border-radius:99px;background:#837aa8;box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #5d5585;transform:rotate(-22deg);margin-block:8px 2px}
-.pill:hover::before{background:#9088b6}
-.pill:active::before{transform:rotate(-22deg) translateY(2px);box-shadow:inset 0 2px 0 #ffffff40,0 1px 0 #5d5585}
+.pill{min-width:78px;padding:0 18px;border-radius:99px;background:#272160;color:var(--ink);font-size:14px;letter-spacing:.06em;box-shadow:inset 0 2px 0 #ffffff1f,0 4px 0 #0c0a22;transition:transform .06s,box-shadow .06s}
+.pill:hover{background:#322a78}
+.pill:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff1f,0 1px 0 #0c0a22}
 .ab{grid-area:ab;position:relative;width:156px;height:126px}
 .key{position:absolute;width:64px;height:64px;padding:0;border-radius:50%;font:700 25px/1 "Noto Sans SC",sans-serif;touch-action:none;-webkit-touch-callout:none;transition:transform .06s,box-shadow .06s}
-.key small{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:10px;font:700 13px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;white-space:nowrap;color:var(--sh)}
+.key small{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:10px;font:700 13px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;white-space:nowrap;color:var(--dim)}
 #bThrow{right:2px;top:0;background:radial-gradient(circle at 38% 30%,#f4ffad,#cfe846 58%,#a7c21f);color:#2e3a08;box-shadow:0 5px 0 #6f8418,0 10px 16px #0005}
 #bRaise{left:2px;top:42px;background:radial-gradient(circle at 38% 30%,#ffe2b4,#f4aa52 58%,#d9862c);color:#46270a;box-shadow:0 5px 0 #94591d,0 10px 16px #0005}
 .key.on{transform:translateY(4px)}
 #bThrow.on{box-shadow:0 1px 0 #6f8418,0 3px 8px #0005}
 #bRaise.on{box-shadow:0 1px 0 #94591d,0 3px 8px #0005}
-.deck button:focus-visible{outline-color:var(--sh)}
 /* on the screen */
 .ov{position:absolute;inset:0;display:grid;place-content:safe center;justify-items:center;gap:12px;padding:22px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 50%,#0b092066,#0b0920e6 75%)}
 .ov[hidden]{display:none}
@@ -134,16 +121,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .dlg small{display:block;text-align:end;color:var(--dim);font-size:13px}
 .dlg small::after{content:" ▼";color:var(--acc);animation:blink 1s steps(2) infinite}
 @media (max-width:600px){
-  body{padding:10px 16px}
-  .stage{padding:12px 10px 18px;border-radius:22px 22px 64px 22px}
-  .screen{padding:9px 8px 10px;border-radius:12px 12px 30px 12px}
-  .bez{padding-bottom:8px}
   .hud{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"m m j e" "w g g g";gap:6px 12px;padding:7px 10px}
   #where{font-size:19px}
   .goal{font-size:13px}
-  .brand{padding-top:10px}
-  .logo{font-size:23px}
-  .deck{--u:40px;grid-template-areas:"pad . ab" "mid mid mid";padding:14px 8px 0 10px;gap:16px 8px}
+  .deck{--u:40px;grid-template-areas:"pad . ab" "mid mid mid";padding-top:16px;gap:14px 8px}
+  .pill{min-width:0;flex:1;max-width:120px}
   .ab{width:146px;height:118px}
   .key{width:60px;height:60px}
   #bRaise{top:38px}
@@ -152,13 +134,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
   .ov.end p{font-size:14px}
   .dlg p{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.meter.low i,.led.low,.dlg small::after{animation:none}.meter i,.toast{transition:none}.card.show{animation-name:cardfade}@keyframes cardfade{0%,100%{opacity:0}10%,85%{opacity:1}}}
+@media (prefers-reduced-motion:reduce){.meter.low i,.dlg small::after{animation:none}.meter i,.toast{transition:none}.card.show{animation-name:cardfade}@keyframes cardfade{0%,100%{opacity:0}10%,85%{opacity:1}}}
 </style>
 </head>
 <body>
 <main class="stage">
-  <div class="screen">
-    <div class="bez" aria-hidden="true"><i class="led" id="led"></i>灯油<s></s></div>
     <div class="glass">
       <div class="hud">
         <b id="where">长夜</b>
@@ -221,8 +201,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
         </div>
       </div>
     </div>
-  </div>
-  <div class="brand" aria-hidden="true"><b class="logo">萤火守夜人</b><span class="grille"><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="deck">
     <div class="stick" id="stick" role="group" aria-label="摇杆：按住往一个方向拖，就朝那边走"><i class="n"></i><i class="e"></i><i class="s"></i><i class="w"></i><b class="knob" id="knob"></b></div>
     <div class="mid">
@@ -1670,7 +1648,7 @@ const hide=id=>{$(id).hidden=true};
 let sheet=null,sheetFrom=null;
 function openSheet(id,from){if(sheet)hide(sheet);sheet=id;sheetFrom=from||null;if(id==='ovColl')renderAch();show(id);$(id).scrollTop=0;$(id).querySelector('[data-close]').focus({preventScroll:true})}
 function closeSheet(){if(!sheet)return;hide(sheet);sheet=null;const f=sheetFrom;sheetFrom=null;if(f&&f.offsetParent)f.focus({preventScroll:true});else field.focus({preventScroll:true})}
-const dlgEl=$('dlg'),dN=$('dN'),dT=$('dT'),rb=$('bRaise'),tb=$('bThrow'),bP=$('bPause'),bM=$('bMap'),stickEl=$('stick'),knob=$('knob'),led=$('led');
+const dlgEl=$('dlg'),dN=$('dN'),dT=$('dT'),rb=$('bRaise'),tb=$('bThrow'),bP=$('bPause'),bM=$('bMap'),stickEl=$('stick'),knob=$('knob');
 const arms={n:stickEl.querySelector('.n'),s:stickEl.querySelector('.s'),w:stickEl.querySelector('.w'),e:stickEl.querySelector('.e')};
 function card(h,n,l){const c=$('card');$('cH').textContent=h;$('cN').textContent=n;$('cL').textContent=l;c.classList.remove('show');void c.offsetWidth;c.classList.add('show')}
 function showLine(){
@@ -1721,7 +1699,6 @@ function deckHud(L){
   tb.classList.toggle('on',performance.now()<aFlash);
   const st=S.state,ps=(st==='title'?'开始':st==='pause'?'继续':'暂停')+(st==='dawn'||st==='end'||st==='faint'?'0':'1')+(st==='play'||S.map?'1':'0');
   if(ps!==pS){bP.textContent=ps.slice(0,2);bP.disabled=ps[2]==='0';bM.disabled=ps[3]==='0';pS=ps}
-  const ls=st==='play'&&!S.free&&L<25?'low':'';if(ls!==lS){led.classList.toggle('low',!!ls);lS=ls}
 }
 let aFlash=0;
 
@@ -1998,9 +1975,11 @@ bSound.addEventListener('click',()=>{
 
 /* ---------- size and time ---------- */
 function resize(){
-  const w=field.clientWidth,dpr=Math.min(window.devicePixelRatio||1,2);if(!w)return;
+  const w=field.clientWidth;if(!w)return;
   const st=field.closest('.stage'),extra=st?st.offsetHeight-cv.offsetHeight:0;
-  const h=Math.round(Math.max(300,Math.min(w<640?w*1.3:w*0.6,innerHeight-extra-(innerWidth<=600?22:30))));
+  const h=Math.round(Math.max(300,innerHeight-extra));
+  /* the screen fills the window, so keep big monitors to a sane pixel count */
+  const dpr=Math.round(Math.min(window.devicePixelRatio||1,2,Math.max(0.75,Math.sqrt(2e6/(w*h))))*100)/100;
   if(w===W&&Math.abs(h-H)<2&&dpr===DPR)return;
   W=w;H=h;DPR=dpr;
   Z=clamp(Math.min(W,H)/560,0.62,1.1);Z0=Z;
