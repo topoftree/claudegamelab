@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claudegamelab</title>
+<meta name="description" content="用 HTML 写的小游戏合集 · Small games written in plain HTML">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#07061a;--ink:#efebff;--dim:#aaa3d8;--acc:#e2ff57;--warm:#ffc46b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:26px;padding:40px 20px;background:radial-gradient(circle at 50% 28%,#1b1645,var(--deep) 70%);color:var(--ink);font:16px/1.6 "Noto Sans SC",sans-serif;text-align:center}
+h1{margin:0;font:400 clamp(42px,9vw,68px)/1 "ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;letter-spacing:.04em}
+p{margin:0;color:var(--dim)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:18px;width:min(100%,540px)}
+a.game{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px;text-align:start;color:inherit;text-decoration:none;background:#14113a;box-shadow:inset 0 0 0 2px #2a2466,0 6px 0 #0b0920;transition:transform .15s}
+a.game:hover,a.game:focus-visible{outline:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--acc),0 8px 0 #0b0920}
+a.game svg{width:76px;height:76px;filter:drop-shadow(0 0 14px #ffc46b66)}
+a.game b{display:block;font:400 30px/1.15 "ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;color:var(--warm)}
+a.game small{display:block;margin-top:2px;color:var(--ink);font-size:13px;letter-spacing:.03em}
+a.game span{display:block;margin-top:6px;font-size:14px;color:var(--dim)}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1>claudegamelab</h1>
+  <p>用 HTML 写的小游戏合集 · Small games written in plain HTML</p>
+</header>
+<ul>
+  <li>
+    <a class="game" href="firefly-night/index.html">
+      <svg viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="6" y="0" width="2" height="1" fill="#8a7fc4"/><rect x="5" y="1" width="1" height="1" fill="#8a7fc4"/><rect x="8" y="1" width="1" height="1" fill="#8a7fc4"/>
+        <rect x="4" y="2" width="6" height="1" fill="#3d3570"/><rect x="3" y="3" width="8" height="1" fill="#3d3570"/>
+        <rect x="4" y="4" width="6" height="6" fill="#ffc46b"/><rect x="5" y="5" width="4" height="4" fill="#ffe7b0"/><rect x="6" y="6" width="2" height="2" fill="#fff"/>
+        <rect x="3" y="10" width="8" height="1" fill="#3d3570"/><rect x="4" y="11" width="6" height="1" fill="#2a2466"/>
+        <rect x="1" y="5" width="1" height="1" fill="#e2ff57"/><rect x="12" y="3" width="1" height="1" fill="#e2ff57"/><rect x="12" y="9" width="1" height="1" fill="#ff8a7a"/><rect x="1" y="11" width="1" height="1" fill="#7fd4ff"/>
+      </svg>
+      <div><b>萤火守夜人</b><small>Firefly Night Watch</small><span>提着灯笼走过九个地区，用三色萤火解开谜题，找回八道灯火。</span></div>
+    </a>
+  </li>
+</ul>
+<footer><p><a href="https://github.com/topoftree/claudegamelab">源码 · Source on GitHub</a></p></footer>
+</body>
+</html>
