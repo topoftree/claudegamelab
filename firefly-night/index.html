@@ -2,210 +2,240 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>萤火守夜人</title>
-<meta name="claude:search" content="一个原创的大地图夜间冒险小游戏：守夜灯灭了，提着灯笼在草甸、竹林、镜湖、雾沼和山寺五个地方自由探索，找回五道灯火。抓萤火虫续灯，把萤火掷向影子让它们变回萤火虫，点亮石灯作为存档点和传送点。还有护送小狐狸、点亮水灯开出莲花路、在雾里追鬼火精、山寺大影子和守住守夜灯的最终战。天亮时整片世界会亮起来，结局把你走过的路画成一张光绘地图。深紫夜色和发光萤火虫，支持鼠标、触屏和键盘，自动存档，属于探索冒险类游戏。">
+<meta name="claude:search" content="一台现代复古风掌机里的原创夜间冒险小游戏：守夜灯灭了，提着灯笼在草甸、竹林、镜湖、雾沼和山寺自由探索，找回五道灯火。抓萤火虫续灯，把萤火掷向影子让它们变回萤火虫，点亮石灯存档和传送，还有护送小狐狸、莲花路、追鬼火精和守灯的最终战。浅色机身、深色屏幕、左边摇杆、右边 A/B 键，像素风的血条和对话框，支持触屏、鼠标和键盘，自动存档。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#110e29;--band:#1b1642;--deep:#07061a;--ink:#efebff;--dim:#aaa3d8;--acc:#e2ff57;--warm:#ffc46b;--line:#ffffff1c}
+:root{color-scheme:dark;--deep:#07061a;--ink:#efebff;--dim:#aaa3d8;--acc:#e2ff57;--warm:#ffc46b;--sh:#3d3570;--disp:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;--pix:"Pixelify Sans","Noto Sans SC",monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-header.wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;padding-top:28px;padding-bottom:18px}
-h1{font:400 clamp(38px,7vw,52px)/1.05 "Ma Shan Zheng",serif;margin:0}
-header p{margin:0;color:var(--dim);max-width:31em}
-.stage{background:var(--band);border-radius:22px;padding:10px;box-shadow:0 0 0 1px #2e2766,0 40px 90px -40px #000}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:2px 4px 4px}
-.lamp{display:flex;align-items:center;gap:10px;flex:1 1 150px;max-width:300px;font-weight:700;color:var(--warm)}
-.meter{flex:1;height:12px;border-radius:99px;background:var(--deep);box-shadow:inset 0 0 0 1px #3a3270;overflow:hidden}
-.meter i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#ff8a3d,#ffc46b 60%,#fff1bf);transition:width .12s linear}
-.meter.low i{animation:pulse .5s ease-in-out infinite alternate}
-@keyframes pulse{to{opacity:.3}}
-.stat{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat b{color:var(--acc);font-size:18px;margin-inline-start:6px}
-.stat small{font-size:14px}
-.ems{display:flex;gap:7px;align-items:center}
-.ems i{width:13px;height:18px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#ffffff12;box-shadow:inset 0 0 0 1.5px #ffffff30;transition:background .5s,box-shadow .5s}
-.ems i.on{background:radial-gradient(circle at 50% 70%,#fff6d0,#ffc46b 45%,#ff8a3d);box-shadow:0 0 12px #ffb45a}
-.btns{margin-inline-start:auto;display:flex;gap:8px}
-button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;background:#ffffff14;color:var(--ink)}
-button:hover{background:#ffffff24}
+html{height:100%}
+body{margin:0;min-height:100%;display:grid;place-items:center;padding:14px 16px;background:#16122f;background-image:radial-gradient(#ffffff0f 1px,transparent 1.6px),radial-gradient(circle at 50% 35%,#2c2560,#16122f 68%);background-size:22px 22px,100% 100%;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;min-height:44px;min-width:44px;padding:0 16px;background:none;color:inherit}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.track{display:flex;align-items:baseline;gap:12px;padding:4px 8px 8px;min-height:36px}
-.track b{flex:none;font:400 22px/1 "Ma Shan Zheng",serif;color:var(--warm)}
-.track span{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.field{position:relative;border-radius:14px;overflow:hidden;background:var(--deep);touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
-.field:focus-visible{box-shadow:0 0 0 2px rgba(226,255,87,.35)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+/* the console */
+.stage{width:min(100%,900px,max(540px,calc((100dvh - 330px)*1.72)));padding:18px 18px 24px;border-radius:26px 26px 92px 26px;background:linear-gradient(180deg,#e3ddf0,#cdc5e2);color:var(--sh);box-shadow:inset 0 3px 0 #ffffffb0,inset 0 -7px 0 #a99fc9,inset -5px 0 0 #bdb3d8,0 3px 0 #857aad,0 46px 80px -26px #000e}
+.screen{color:var(--ink);padding:12px 16px 16px;border-radius:14px 14px 44px 14px;background:#29244a;box-shadow:inset 0 3px 0 #0007,inset 0 -1px 0 #ffffff1c}
+.bez{display:flex;align-items:center;gap:10px;padding:0 2px 10px;color:#b4abd9;font-size:13px}
+.led{width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 9px #ffb45a}
+.led.low{animation:blink .5s steps(2) infinite}
+.bez s{flex:1;height:6px;background:linear-gradient(var(--acc) 0 2px,transparent 2px 4px,var(--warm) 4px)}
+.glass{overflow:hidden;border-radius:4px;background:var(--deep);box-shadow:0 0 0 3px #17132d}
+.hud{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(70px,150px) auto auto;grid-template-areas:"w g m j e";align-items:center;gap:6px 16px;padding:8px 12px;min-height:42px;background:#110e2b;border-bottom:2px solid #221d4c}
+#where{grid-area:w;font:400 21px/1 var(--disp);color:var(--warm)}
+.goal{grid-area:g;font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lamp{grid-area:m;display:flex;align-items:center;gap:8px}
+.lamp::before{content:"";flex:none;width:8px;height:12px;background:var(--warm);box-shadow:0 0 8px #ffb45a,0 -3px 0 -1px #8a6a44}
+.meter{flex:1;height:14px;padding:2px;background:#05040f;box-shadow:0 0 0 2px #3d3578}
+.meter i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--warm) 0 6px,transparent 6px 8px);transition:width .12s linear}
+.meter.low i{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.stat{grid-area:j;font-size:13px;color:var(--dim);white-space:nowrap}
+.stat b{font:700 18px/1 var(--pix);color:var(--acc);margin-inline-start:6px}
+.stat small{font:500 15px var(--pix)}
+.ems{grid-area:e;display:flex;gap:6px}
+.ems i{width:10px;height:14px;background:#ffffff10;box-shadow:inset 0 0 0 2px #ffffff2e;transition:background .5s,box-shadow .5s}
+.ems i.on{background:var(--warm);box-shadow:inset 0 -5px 0 #ff8a3d,inset 0 4px 0 #fff1bf,0 0 10px #ffb45a}
+.field{position:relative;overflow:hidden;background:var(--deep);touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.field:focus-visible{box-shadow:inset 0 0 0 2px #e2ff5766}
 #cv{display:block;width:100%;height:460px}
-.ov{position:absolute;inset:0;display:grid;place-content:center;place-content:safe center;justify-items:center;gap:12px;padding:20px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 50%,#0b092055,#0b0920e0 75%)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 0}
+.logo{font:400 27px/1 var(--disp);letter-spacing:.06em;color:var(--sh);text-shadow:0 1px 0 #fff8}
+.logo::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:10px;vertical-align:middle;background:#9bb51c;box-shadow:0 0 0 2px #cfe86a}
+.grille{display:flex;gap:7px;transform:rotate(-28deg);margin-inline-end:8px}
+.grille i{width:6px;height:32px;border-radius:3px;background:#a69cc6;box-shadow:inset 0 3px 3px #6d6396,0 1px 0 #fff9}
+/* the controls */
+.deck{--u:44px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"pad mid ab";align-items:center;gap:14px 16px;padding:16px 18px 0 12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stick{grid-area:pad;position:relative;width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a3366,#241f45 72%);box-shadow:inset 0 5px 10px #000a,0 0 0 6px #bdb3d8,0 0 0 7px #a99fc9,0 2px 0 7px #fff8;touch-action:none;cursor:grab}
+.stick.on{cursor:grabbing}
+.stick i{position:absolute;border:6px solid transparent;transition:border-color .15s}
+.stick .n{left:50%;top:8px;margin-left:-6px;border-bottom-color:#ffffff38}
+.stick .s{left:50%;bottom:8px;margin-left:-6px;border-top-color:#ffffff38}
+.stick .w{top:50%;left:8px;margin-top:-6px;border-right-color:#ffffff38}
+.stick .e{top:50%;right:8px;margin-top:-6px;border-left-color:#ffffff38}
+.stick .n.on{border-bottom-color:var(--acc)}.stick .s.on{border-top-color:var(--acc)}.stick .w.on{border-right-color:var(--acc)}.stick .e.on{border-left-color:var(--acc)}
+.knob{position:absolute;left:50%;top:50%;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);margin:calc(var(--u)*-.75) 0 0 calc(var(--u)*-.75);border-radius:50%;background:radial-gradient(circle at 42% 34%,#5d55a0,#3a3375 60%,#2c2660);box-shadow:0 6px 0 #1a1636,0 12px 16px #0008,inset 0 2px 0 #ffffff30;transition:transform .12s ease-out;pointer-events:none}
+.knob::after{content:"";position:absolute;inset:22%;border-radius:50%;background:repeating-radial-gradient(circle,#2e2862 0 2px,#352e6c 2px 4px);box-shadow:inset 0 2px 4px #000a}
+.stick.on .knob{transition:none}
+.mid{grid-area:mid;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
+.pill{display:grid;justify-items:center;gap:6px;padding:0;color:var(--sh);font-size:13px;letter-spacing:.06em}
+.pill::before{content:"";width:52px;height:14px;border-radius:99px;background:#837aa8;box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #5d5585;transform:rotate(-22deg);margin-block:8px 2px}
+.pill:hover::before{background:#9088b6}
+.pill:active::before{transform:rotate(-22deg) translateY(2px);box-shadow:inset 0 2px 0 #ffffff40,0 1px 0 #5d5585}
+.ab{grid-area:ab;position:relative;width:156px;height:126px}
+.key{position:absolute;width:64px;height:64px;padding:0;border-radius:50%;font:700 25px/1 "Noto Sans SC",sans-serif;touch-action:none;-webkit-touch-callout:none;transition:transform .06s,box-shadow .06s}
+.key small{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:10px;font:700 13px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;white-space:nowrap;color:var(--sh)}
+#bThrow{right:2px;top:0;background:radial-gradient(circle at 38% 30%,#f4ffad,#cfe846 58%,#a7c21f);color:#2e3a08;box-shadow:0 5px 0 #6f8418,0 10px 16px #0005}
+#bRaise{left:2px;top:42px;background:radial-gradient(circle at 38% 30%,#ffe2b4,#f4aa52 58%,#d9862c);color:#46270a;box-shadow:0 5px 0 #94591d,0 10px 16px #0005}
+.key.on{transform:translateY(4px)}
+#bThrow.on{box-shadow:0 1px 0 #6f8418,0 3px 8px #0005}
+#bRaise.on{box-shadow:0 1px 0 #94591d,0 3px 8px #0005}
+.deck button:focus-visible{outline-color:var(--sh)}
+/* on the screen */
+.ov{position:absolute;inset:0;display:grid;place-content:safe center;justify-items:center;gap:12px;padding:22px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 50%,#0b092066,#0b0920e6 75%)}
 .ov[hidden]{display:none}
-.ov h2{font:400 clamp(32px,5vw,46px)/1.1 "Ma Shan Zheng",serif;margin:0}
-.ov p{margin:0;max-width:31em;color:var(--dim)}
+.ov h2{font:400 clamp(36px,6vw,54px)/1.05 var(--disp);letter-spacing:.04em;margin:0}
+.ov p{margin:0;max-width:30em;color:var(--dim)}
 .ov p b{color:var(--ink)}
 .ov small{color:var(--dim);font-size:13px}
-.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
-.go{background:var(--acc);color:#17142c;font-size:18px;padding:0 30px}
-.go:hover{background:#efff94}
-.alt{font-size:18px;padding:0 24px;box-shadow:inset 0 0 0 1px #ffffff40}
-.ov.end{gap:8px;background:#0b0920f0}
+.row{display:flex;flex-wrap:wrap;gap:18px 22px;justify-content:center;padding:6px 6px 8px}
+.go,.alt{--c:var(--acc);--d:#8ea21c;border-radius:0;padding:0 26px;font-size:17px;background:var(--c);box-shadow:0 4px 0 var(--c),0 -4px 0 var(--c),4px 0 0 var(--c),-4px 0 0 var(--c),0 8px 0 var(--d)}
+.go{color:#17142c}
+.alt{--c:#2e2866;--d:#14112f;color:var(--ink)}
+.go:hover{--c:#eeff9a}.alt:hover{--c:#3a3380}
+.go:active,.alt:active{transform:translateY(4px);box-shadow:0 4px 0 var(--c),0 -4px 0 var(--c),4px 0 0 var(--c),-4px 0 0 var(--c)}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+.link{color:var(--dim);font-size:15px;padding:0 10px}
+.link::before{content:"▸";margin-inline-end:6px;color:var(--acc);opacity:0;transition:opacity .15s}
+.link:hover,.link:focus-visible{color:var(--ink)}.link:hover::before,.link:focus-visible::before{opacity:1}
+.ov.sheet{grid-template-columns:minmax(0,1fr);background:var(--deep);align-content:start;gap:12px;padding-top:16px}
+.sheet h2{font-size:clamp(30px,4.5vw,40px)}
+.how,.ach{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 20px;width:min(100%,840px);text-align:start}
+.how li,.ach li{display:flex;gap:12px;align-items:center}
+.how svg{flex:none;width:40px;height:40px}
+.how strong,.ach strong{display:block;font-size:15px}
+.how span,.ach span{display:block;color:var(--dim);font-size:14px;line-height:1.5}
+.ach b{flex:none;display:grid;place-items:center;width:40px;height:40px;font:400 24px/1 var(--disp);color:#ffffff40;box-shadow:inset 0 0 0 2px #ffffff2a}
+.ach li.on b{background:var(--warm);color:#2a1a08;box-shadow:0 0 0 2px #fff1bf,0 0 18px #ffc46b66}
+.ach li:not(.on) strong{color:var(--dim)}
+.keys{font-size:14px;max-width:44em}
+.ov.end{gap:8px;background:#0b0920f2}
 .ov.map{gap:10px;padding:12px;background:#07061af4}
-#mapCv{display:block;border-radius:10px;box-shadow:0 0 0 1px #ffffff26}
+#mapCv,#photo{display:block;box-shadow:0 0 0 3px #e9e4ff,0 0 0 6px #0b0920}
 #mapCv.travel{cursor:pointer}
-#photo{display:block;border-radius:10px;box-shadow:0 0 0 1px #ffffff26,0 12px 40px #000a;cursor:zoom-in}
-#photo.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;cursor:zoom-out;box-shadow:0 0 0 1px #ffffff40,0 0 0 100vmax #07061ae8}
-.sts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;color:var(--dim)}
-.sts b{color:var(--ink);font-size:18px;margin-inline-start:4px;font-variant-numeric:tabular-nums}
+#photo{cursor:zoom-in}
+#photo.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;cursor:zoom-out;box-shadow:0 0 0 3px #e9e4ff,0 0 0 100vmax #07061ae8}
+.sts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;color:var(--dim);font-size:14px}
+.sts b{color:var(--ink);font:700 18px var(--pix);margin-inline-start:5px}
 .ov .new{color:var(--acc);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .chips:empty{display:none}
-.chip{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 3px;border-radius:99px;background:#ffc46b22;color:var(--warm);font-size:14px;font-weight:700}
-.chip b,.toast b,.ach b{display:grid;place-items:center;border-radius:50%;font:400 20px/1 "Ma Shan Zheng",serif}
-.chip b{width:28px;height:28px;background:var(--warm);color:#2a1a08;font-size:18px}
+.chip{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 3px;background:#ffc46b22;color:var(--warm);font-size:14px;font-weight:700}
+.chip b,.toast b{display:grid;place-items:center;font:400 20px/1 var(--disp);background:var(--warm);color:#2a1a08}
+.chip b{width:28px;height:28px}
 .card{position:absolute;left:0;right:0;top:9%;display:grid;justify-items:center;gap:2px;padding:0 20px;text-align:center;pointer-events:none;opacity:0;text-shadow:0 2px 14px #000c}
 .card.show{animation:card 4.4s ease forwards}
 @keyframes card{0%{opacity:0;transform:translateY(10px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 .card small{font-size:15px;color:var(--dim)}
-.card b{font:400 clamp(40px,7vw,62px)/1.1 "Ma Shan Zheng",serif}
+.card b{font:400 clamp(42px,7vw,64px)/1.1 var(--disp);letter-spacing:.05em}
 .card span{max-width:24em;color:#e6e0ff}
 .paused .card{animation-play-state:paused}
-.toast{position:absolute;left:50%;top:12px;display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;border-radius:99px;background:#221c52f2;box-shadow:0 0 0 1px #5a4fb0,0 10px 30px #0009;transform:translate(-50%,-160%);transition:transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;white-space:nowrap;font-weight:700;z-index:2}
+.toast{position:absolute;left:50%;top:14px;display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;background:#1b1645;box-shadow:0 0 0 3px var(--warm),0 0 0 6px #0b0920,0 12px 30px #0009;transform:translate(-50%,-180%);transition:transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;white-space:nowrap;font-weight:700;z-index:2}
 .toast.on{transform:translate(-50%,0)}
-.toast b{width:36px;height:36px;background:var(--warm);color:#2a1a08;font-size:24px}
+.toast b{width:34px;height:34px;font-size:24px}
 .toast span{font-size:15px}
-.dlg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));padding:12px 18px 10px;border-radius:14px;background:#0b0920f0;box-shadow:0 0 0 1px #5a4fb0,0 12px 40px #000a;cursor:pointer;text-align:start}
+.dlg{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(660px,calc(100% - 32px));padding:12px 18px 10px;background:#0b0920f2;box-shadow:0 0 0 3px #e9e4ff,0 0 0 6px #0b0920,0 14px 40px #000a;cursor:pointer;text-align:start}
 .dlg[hidden]{display:none}
 .dlg b{color:var(--warm);font-size:15px}
-.dlg p{margin:2px 0 2px;font-size:17px;line-height:1.65;min-height:3.3em}
-.dlg small{display:block;text-align:end;color:var(--dim);font-size:12px}
-.tbtns{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:12px}
-.tbtns[hidden]{display:none}
-.tb{width:74px;height:74px;padding:0;border-radius:50%;background:#ffc46b26;color:var(--warm);box-shadow:inset 0 0 0 2px #ffc46b80;touch-action:none;font-size:16px;-webkit-touch-callout:none}
-.tb.on{background:#ffc46b5c}
-#bThrow{background:#e2ff571f;color:var(--acc);box-shadow:inset 0 0 0 2px #e2ff5780}
-.band{background:var(--band);margin-top:40px;padding:36px 0 40px}
-.band h2,.coll h2{font:400 clamp(30px,4vw,40px)/1.1 "Ma Shan Zheng",serif;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px 28px}
-.it{display:flex;gap:14px;align-items:flex-start}
-.it svg{flex:none;width:60px;height:60px}
-.it h3{margin:2px 0 4px;font-size:17px}
-.it p{margin:0;color:var(--dim)}
-.keys{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--dim)}
-.keys b{color:var(--ink)}
-.coll{padding-top:36px;padding-bottom:8px}
-.coll>p{margin:-10px 0 22px;color:var(--dim)}
-.ach{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 24px}
-.ach li{display:flex;align-items:center;gap:14px}
-.ach b{flex:none;width:56px;height:56px;font-size:30px;color:#ffffff40;box-shadow:inset 0 0 0 1.5px #ffffff2a}
-.ach li.on b{background:var(--warm);color:#2a1a08;box-shadow:0 0 22px #ffc46b66}
-.ach strong{display:block;font-size:16px}
-.ach span{color:var(--dim);font-size:14px}
-.ach li:not(.on) strong{color:var(--dim)}
-footer{padding:28px 16px 36px;color:var(--dim);font-size:13px;text-align:center}
-@media (max-width:600px){.ov.end{gap:6px;padding:14px}.ov.end p,.sts{font-size:14px}.sts b{font-size:16px}header.wrap{padding-top:20px}.btns button{padding:0 12px}.stage{padding:8px;border-radius:18px}.bar{gap:6px 14px}.track b{font-size:20px}.track span{font-size:14px}.dlg p{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.meter.low i{animation:none}.meter i,.toast{transition:none}.card.show{animation-name:cardfade}@keyframes cardfade{0%,100%{opacity:0}10%,85%{opacity:1}}}
+.dlg p{margin:2px 0;font-size:17px;line-height:1.65;min-height:3.3em}
+.dlg small{display:block;text-align:end;color:var(--dim);font-size:13px}
+.dlg small::after{content:" ▼";color:var(--acc);animation:blink 1s steps(2) infinite}
+@media (max-width:600px){
+  body{padding:10px 16px}
+  .stage{padding:12px 10px 18px;border-radius:22px 22px 64px 22px}
+  .screen{padding:9px 8px 10px;border-radius:12px 12px 30px 12px}
+  .bez{padding-bottom:8px}
+  .hud{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"m m j e" "w g g g";gap:6px 12px;padding:7px 10px}
+  #where{font-size:19px}
+  .goal{font-size:13px}
+  .brand{padding-top:10px}
+  .logo{font-size:23px}
+  .deck{--u:40px;grid-template-areas:"pad . ab" "mid mid mid";padding:14px 8px 0 10px;gap:16px 8px}
+  .ab{width:146px;height:118px}
+  .key{width:60px;height:60px}
+  #bRaise{top:38px}
+  .ov{padding:16px}
+  .ov.end{gap:6px;padding:14px}
+  .ov.end p{font-size:14px}
+  .dlg p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.meter.low i,.led.low,.dlg small::after{animation:none}.meter i,.toast{transition:none}.card.show{animation-name:cardfade}@keyframes cardfade{0%,100%{opacity:0}10%,85%{opacity:1}}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <h1>萤火守夜人</h1>
-  <p>守夜灯灭了，五道灯火散落在草甸、竹林、镜湖、雾沼和山寺。提着灯笼走进长夜，把它们一道一道找回来，天才会亮。</p>
-</header>
-
-<main class="wrap">
-  <div class="stage">
-    <div class="bar">
-      <div class="lamp"><span>灯光</span><div class="meter" id="meterBox"><i id="meter"></i></div></div>
-      <div class="stat" title="萤火瓶里的萤火虫">萤火<b id="jar">0</b><small id="cap">/20</small></div>
-      <div class="ems" id="ems" role="img" aria-label="找回的灯火：0 道"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="btns">
-        <button id="bMap" type="button" disabled>地图</button>
-        <button id="bPause" type="button" disabled>暂停</button>
-        <button id="bSound" type="button" aria-pressed="true">声音开</button>
+<main class="stage">
+  <div class="screen">
+    <div class="bez" aria-hidden="true"><i class="led" id="led"></i>灯油<s></s></div>
+    <div class="glass">
+      <div class="hud">
+        <b id="where">长夜</b>
+        <span class="goal" id="goal">提上灯笼，出发吧。</span>
+        <div class="lamp" title="灯光"><div class="meter" id="meterBox" role="img" aria-label="灯光"><i id="meter"></i></div></div>
+        <div class="stat" title="萤火瓶里的萤火虫">萤火<b id="jar">0</b><small id="cap">/20</small></div>
+        <div class="ems" id="ems" role="img" aria-label="找回的灯火：0 道"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="field" id="field" tabindex="0" aria-label="游戏画面">
+        <canvas id="cv"></canvas>
+        <div class="card" id="card"><small id="cH"></small><b id="cN"></b><span id="cL"></span></div>
+        <div class="toast" id="toast"><b id="tG"></b><span id="tT"></span></div>
+        <div class="dlg" id="dlg" hidden><b id="dN"></b><p id="dT"></p><small id="dH">点击或按空格继续</small></div>
+        <div class="ov" id="ovStart">
+          <h2>萤火守夜人</h2>
+          <p>守夜灯灭了。提着灯笼走进长夜，把散在五个地方的灯火找回来。</p>
+          <div class="row"><button class="go" id="bNew" type="button">点灯出发</button><button class="alt" id="bCont" type="button" hidden>继续上次的长夜</button></div>
+          <div class="menu"><button class="link" type="button" data-open="ovHelp">怎么玩</button><button class="link" type="button" data-open="ovColl">夜的收藏</button></div>
+          <small id="sHint">按 A 键或 Enter 出发</small>
+        </div>
+        <div class="ov" id="ovPause" hidden>
+          <h2>歇一会儿</h2>
+          <p>影子们也停下来了，进度已经自动保存。</p>
+          <div class="row"><button class="go" id="bResume" type="button">继续</button><button class="alt" id="bTitle" type="button">回到标题</button></div>
+          <div class="menu"><button class="link" type="button" data-open="ovHelp">怎么玩</button><button class="link" type="button" data-open="ovColl">夜的收藏</button></div>
+        </div>
+        <div class="ov sheet" id="ovHelp" hidden>
+          <h2>怎么玩</h2>
+          <ul class="how">
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gy"><stop offset="0" stop-color="#fffff0"/><stop offset=".3" stop-color="#e2ff57" stop-opacity=".9"/><stop offset="1" stop-color="#e2ff57" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#gy)"/><ellipse cx="25" cy="27" rx="7" ry="4" fill="#d9d4ff" opacity=".45" transform="rotate(-30 25 27)"/><ellipse cx="39" cy="27" rx="7" ry="4" fill="#d9d4ff" opacity=".45" transform="rotate(30 39 27)"/></svg><div><strong style="color:var(--acc)">萤火虫</strong><span>抓到一只，灯笼亮一截，它也会住进萤火瓶。</span></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gt"><stop offset="0" stop-color="#fffff0"/><stop offset=".35" stop-color="#e2ff57" stop-opacity=".85"/><stop offset="1" stop-color="#e2ff57" stop-opacity="0"/></radialGradient></defs><path d="M8 52Q24 20 50 16" stroke="#e2ff57" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="48" cy="17" r="14" fill="url(#gt)"/></svg><div><strong style="color:var(--acc)">A · 掷萤</strong><span>丢出一只萤火，照亮远处、点亮够不着的东西。打中影子，它会变回萤火虫。</span></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffb45a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="34" r="29" fill="url(#gl)"/><path d="M32 6v10" stroke="#8a6a44" stroke-width="2"/><rect x="22" y="16" width="20" height="4" rx="1" fill="#6b4a2a"/><rect x="24" y="20" width="16" height="22" rx="4" fill="#ffd88a"/><ellipse cx="32" cy="32" rx="3.5" ry="6" fill="#fff6d6"/><rect x="22" y="42" width="20" height="4" rx="1" fill="#6b4a2a"/></svg><div><strong style="color:var(--warm)">B · 举灯</strong><span>按住时灯照得更远，影子不敢靠近，但灯油烧得快。</span></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34a20 20 0 0 1 40 0v12q-5 8-10 0q-5 8-10 0q-5 8-10 0q-5 8-10 0z" fill="#06041a" stroke="#9680ff" stroke-opacity=".7" stroke-width="2"/><ellipse cx="25" cy="30" rx="3.2" ry="5" fill="#e1d7ff"/><ellipse cx="39" cy="30" rx="3.2" ry="5" fill="#e1d7ff"/></svg><div><strong style="color:#c7b8ff">影子</strong><span>追着光走。被碰到会失去灯光，瓶里的萤火虫也会被吓跑几只。</span></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gs"><stop offset="0" stop-color="#ffb45a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="28" r="30" fill="url(#gs)"/><circle cx="32" cy="9" r="3" fill="#8a8fc4"/><path d="M13 22h38l-8-9H21z" fill="#6a6fa3"/><rect x="19" y="22" width="26" height="16" rx="2" fill="#7d82b8"/><rect x="25" y="25" width="14" height="10" rx="1" fill="#ffd88a"/><rect x="27" y="38" width="10" height="12" fill="#6a6fa3"/><rect x="16" y="50" width="32" height="7" rx="2" fill="#5a5e92"/></svg><div><strong style="color:var(--warm)">石灯</strong><span>用 3 只萤火虫点亮。晕倒后会在最近的石灯旁醒来，站在石灯边打开地图还能飞到别的石灯。</span></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ge"><stop offset="0" stop-color="#fff6d0"/><stop offset=".4" stop-color="#ffc46b" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="34" r="28" fill="url(#ge)"/><path d="M32 12c8 10 12 16 12 23a12 12 0 0 1-24 0c0-7 4-13 12-23z" fill="#ffd88a"/><path d="M32 26c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#fff6d6"/></svg><div><strong style="color:var(--warm)">灯火</strong><span>五个地方各藏一道。每找回一道，灯笼都会变得更厉害。</span></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gw"><stop offset="0" stop-color="#e6fff6"/><stop offset=".3" stop-color="#78ffc8" stop-opacity=".85"/><stop offset="1" stop-color="#78ffc8" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="26" fill="url(#gw)"/><path d="M22 40q4 10 10 4t10 4" stroke="#78ffc8" stroke-width="2" fill="none" opacity=".6"/></svg><div><strong style="color:#8cffd0">鬼火</strong><span>雾沼里颜色发青的“萤火虫”，碰到它灯会暗下去。</span></div></li>
+          </ul>
+          <p class="keys"><b>摇杆</b>走路，推得越远走得越快。<b>键盘</b>：WASD 或方向键走，空格举灯，E 掷萤，M 地图，P 暂停。<b>鼠标</b>：在画面里按住左键朝指针走，右键朝指针掷萤。</p>
+          <div class="row"><button class="alt" type="button" data-close>回去</button></div>
+        </div>
+        <div class="ov sheet" id="ovColl" hidden>
+          <h2>夜的收藏</h2>
+          <p>做到一些特别的事，就会盖上一枚印章。印章和进度只保存在这个浏览器里。</p>
+          <ul class="ach" id="ach"></ul>
+          <div class="row"><button class="alt" type="button" data-close>回去</button></div>
+        </div>
+        <div class="ov map" id="ovMap" hidden>
+          <canvas id="mapCv" role="img" aria-label="走过的地方画成的地图"></canvas>
+          <p id="mapHint">走过的地方会画在地图上。</p>
+          <div class="row"><button class="alt" id="bMapClose" type="button">关闭地图</button></div>
+        </div>
+        <div class="ov end" id="ovEnd" hidden>
+          <h2 id="eT">长夜尽了</h2>
+          <p id="eL"></p>
+          <canvas id="photo" role="img" aria-label="这一夜走过的路画成的光绘地图"></canvas>
+          <div class="sts"><span>用时<b id="eTime">0:00</b></span><span>萤火虫<b id="eF">0</b></span><span>找回光的影子<b id="eP">0</b></span><span>石灯<b id="eLp">0</b></span><span>走过<b id="eX">0%</b></span></div>
+          <p class="new" id="eN" hidden>最快的一次！</p>
+          <div class="chips" id="eA"></div>
+          <div class="row"><button class="go" id="bFree" type="button">在黎明里走走</button><button class="alt" id="bAgain" type="button">再走一次长夜</button></div>
+        </div>
       </div>
     </div>
-    <div class="track"><b id="where">长夜</b><span id="goal">提上灯笼，出发吧。</span></div>
-    <div class="field" id="field" tabindex="0" aria-label="游戏画面">
-      <canvas id="cv"></canvas>
-      <div class="card" id="card"><small id="cH"></small><b id="cN"></b><span id="cL"></span></div>
-      <div class="toast" id="toast"><b id="tG"></b><span id="tT"></span></div>
-      <div class="dlg" id="dlg" hidden><b id="dN"></b><p id="dT"></p><small id="dH">点击或按空格继续</small></div>
-      <div class="tbtns" id="tbtns" hidden><button class="tb" id="bThrow" type="button">掷萤</button><button class="tb" id="bRaise" type="button">举灯</button></div>
-      <div class="ov" id="ovStart">
-        <h2>守夜灯灭了</h2>
-        <p>草甸、竹林、镜湖、雾沼、山寺，五道灯火散落在长夜里。抓萤火虫让灯笼亮着，把萤火掷向影子，让它们想起自己原来的样子。</p>
-        <div class="row"><button class="go" id="bNew" type="button">点灯出发</button><button class="alt" id="bCont" type="button" hidden>继续上次的长夜</button></div>
-        <small id="sHint">按 Enter 也可以开始</small>
-      </div>
-      <div class="ov" id="ovPause" hidden>
-        <h2>歇一会儿</h2>
-        <p>影子们也停下来了。进度会自动保存在这台设备上。</p>
-        <div class="row"><button class="go" id="bResume" type="button">继续</button><button class="alt" id="bTitle" type="button">回到标题</button></div>
-        <small>按 P 或 Esc 继续</small>
-      </div>
-      <div class="ov map" id="ovMap" hidden>
-        <canvas id="mapCv" role="img" aria-label="走过的地方画成的地图"></canvas>
-        <p id="mapHint">走过的地方会画在地图上。</p>
-        <div class="row"><button class="alt" id="bMapClose" type="button">关闭地图</button></div>
-      </div>
-      <div class="ov end" id="ovEnd" hidden>
-        <h2 id="eT">长夜尽了</h2>
-        <p id="eL"></p>
-        <canvas id="photo" role="img" aria-label="这一夜走过的路画成的光绘地图"></canvas>
-        <div class="sts"><span>用时<b id="eTime">0:00</b></span><span>萤火虫<b id="eF">0</b></span><span>找回光的影子<b id="eP">0</b></span><span>石灯<b id="eLp">0</b></span><span>走过<b id="eX">0%</b></span></div>
-        <p class="new" id="eN" hidden>最快的一次！</p>
-        <div class="chips" id="eA"></div>
-        <div class="row"><button class="go" id="bFree" type="button">在黎明里走走</button><button class="alt" id="bAgain" type="button">再走一次长夜</button></div>
-      </div>
+  </div>
+  <div class="brand" aria-hidden="true"><b class="logo">萤火守夜人</b><span class="grille"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="deck">
+    <div class="stick" id="stick" role="group" aria-label="摇杆：按住往一个方向拖，就朝那边走"><i class="n"></i><i class="e"></i><i class="s"></i><i class="w"></i><b class="knob" id="knob"></b></div>
+    <div class="mid">
+      <button class="pill" id="bMap" type="button" disabled>地图</button>
+      <button class="pill" id="bPause" type="button">开始</button>
+      <button class="pill" id="bSound" type="button" aria-pressed="true">声音开</button>
+    </div>
+    <div class="ab">
+      <button class="key" id="bRaise" type="button">B<small>举灯</small></button>
+      <button class="key" id="bThrow" type="button">A<small>掷萤</small></button>
     </div>
   </div>
 </main>
-
-<section class="band">
-  <div class="wrap">
-    <h2>怎么玩</h2>
-    <div class="grid">
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gy"><stop offset="0" stop-color="#fffff0"/><stop offset=".3" stop-color="#e2ff57" stop-opacity=".9"/><stop offset="1" stop-color="#e2ff57" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#gy)"/><ellipse cx="25" cy="27" rx="7" ry="4" fill="#d9d4ff" opacity=".45" transform="rotate(-30 25 27)"/><ellipse cx="39" cy="27" rx="7" ry="4" fill="#d9d4ff" opacity=".45" transform="rotate(30 39 27)"/></svg>
-        <div><h3 style="color:var(--acc)">萤火虫</h3><p>抓到一只，灯笼亮一截，它也会住进萤火瓶。瓶子装满了，再抓就只给灯光。</p></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gt"><stop offset="0" stop-color="#fffff0"/><stop offset=".35" stop-color="#e2ff57" stop-opacity=".85"/><stop offset="1" stop-color="#e2ff57" stop-opacity="0"/></radialGradient></defs><path d="M8 52Q24 20 50 16" stroke="#e2ff57" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="48" cy="17" r="14" fill="url(#gt)"/></svg>
-        <div><h3 style="color:var(--acc)">掷萤</h3><p>从瓶里丢出一只萤火：能照亮远处、点亮够不着的东西。打中影子，影子会变回两只萤火虫。</p></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34a20 20 0 0 1 40 0v12q-5 8-10 0q-5 8-10 0q-5 8-10 0q-5 8-10 0z" fill="#06041a" stroke="#9680ff" stroke-opacity=".7" stroke-width="2"/><ellipse cx="25" cy="30" rx="3.2" ry="5" fill="#e1d7ff"/><ellipse cx="39" cy="30" rx="3.2" ry="5" fill="#e1d7ff"/></svg>
-        <div><h3 style="color:#c7b8ff">影子</h3><p>在黑暗里游荡，会追着光走。被碰到会失去一截灯光，瓶里的萤火虫也会被吓跑几只，赶紧捡回来。</p></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffb45a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="34" r="29" fill="url(#gl)"/><path d="M32 6v10" stroke="#8a6a44" stroke-width="2"/><rect x="22" y="16" width="20" height="4" rx="1" fill="#6b4a2a"/><rect x="24" y="20" width="16" height="22" rx="4" fill="#ffd88a"/><ellipse cx="32" cy="32" rx="3.5" ry="6" fill="#fff6d6"/><rect x="22" y="42" width="20" height="4" rx="1" fill="#6b4a2a"/></svg>
-        <div><h3 style="color:var(--warm)">举灯</h3><p>按住空格或「举灯」，灯照得更远，影子不敢靠近，但灯油烧得快。</p></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gs"><stop offset="0" stop-color="#ffb45a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="28" r="30" fill="url(#gs)"/><circle cx="32" cy="9" r="3" fill="#8a8fc4"/><path d="M13 22h38l-8-9H21z" fill="#6a6fa3"/><rect x="19" y="22" width="26" height="16" rx="2" fill="#7d82b8"/><rect x="25" y="25" width="14" height="10" rx="1" fill="#ffd88a"/><rect x="27" y="38" width="10" height="12" fill="#6a6fa3"/><rect x="16" y="50" width="32" height="7" rx="2" fill="#5a5e92"/></svg>
-        <div><h3 style="color:var(--warm)">石灯</h3><p>瓶里有 3 只萤火虫就能点亮。亮着的石灯会烧化影子，灯光用完晕倒后，你会在最近点亮的石灯旁醒来。站在石灯边打开地图，能飞到别的亮着的石灯。</p></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ge"><stop offset="0" stop-color="#fff6d0"/><stop offset=".4" stop-color="#ffc46b" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="34" r="28" fill="url(#ge)"/><path d="M32 12c8 10 12 16 12 23a12 12 0 0 1-24 0c0-7 4-13 12-23z" fill="#ffd88a"/><path d="M32 26c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#fff6d6"/></svg>
-        <div><h3 style="color:var(--warm)">灯火</h3><p>五个地方各藏着一道灯火。每找回一道，它都会飞回守夜灯，你的灯笼也会变得更厉害。</p></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gw"><stop offset="0" stop-color="#e6fff6"/><stop offset=".3" stop-color="#78ffc8" stop-opacity=".85"/><stop offset="1" stop-color="#78ffc8" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="26" fill="url(#gw)"/><path d="M22 40q4 10 10 4t10 4" stroke="#78ffc8" stroke-width="2" fill="none" opacity=".6"/></svg>
-        <div><h3 style="color:#8cffd0">鬼火</h3><p>雾沼里有些“萤火虫”颜色发青，那是鬼火精变的。碰到它们，灯会暗下去。</p></div>
-      </div>
-    </div>
-    <p class="keys"><b>键盘</b>：WASD 或方向键移动，空格举灯，E 掷萤，M 地图，P 暂停　<b>鼠标</b>：按住左键朝指针走，右键朝指针掷萤　<b>触屏</b>：在画面左边拖动来走，右下角按钮举灯和掷萤</p>
-  </div>
-</section>
-
-<section class="wrap coll">
-  <h2>夜的收藏</h2>
-  <p>做到一些特别的事，就会盖上一枚印章。</p>
-  <ul class="ach" id="ach"></ul>
-</section>
-<footer>进度和印章只保存在当前浏览器里。</footer>
 
 <script>
 {
@@ -564,7 +594,7 @@ function overview(){
 let W=0,H=0,DPR=1,Z=1,Z0=1,anim=0;
 const cam={x:0,y:0};
 const P={x:0,y:0,vx:0,vy:0,face:1,walk:0,lx:0,ly:0,r:11,trail:[],tx:0,ty:0};
-const keys={},ptr={x:0,y:0,on:false,down:false,aim:false},joy={id:null,ox:0,oy:0,x:0,y:0};
+const keys={},ptr={x:0,y:0,on:false,down:false,aim:false},stick={id:null,x:0,y:0};
 let raiseBtn=false,NP={};
 const NOTES=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760];
 const DAWNCH=[130.81,196,329.63];
@@ -723,8 +753,8 @@ function spawnLife(dt){
 }
 
 /* ---------- words ---------- */
-const T_THROW=COARSE?'点「掷萤」按钮':'按 E 或鼠标右键';
-const T_RAISE=COARSE?'按住「举灯」按钮':'按住空格';
+const T_THROW=COARSE?'按下面的 A 键':'按 E 键或下面的 A 键';
+const T_RAISE=COARSE?'按住下面的 B 键':'按住空格或下面的 B 键';
 const LINES={
   intro:[['灯匠爷爷','你醒啦。今晚不太对劲，山顶的守夜灯灭了。'],
     ['灯匠爷爷','守夜灯是靠五道灯火点着的。灯一灭，灯火就散到了草甸、竹林、镜湖、雾沼和山寺。'],
@@ -757,7 +787,7 @@ const toWorld=(sx,sy)=>({x:cam.x+(sx-W/2)/Z,y:cam.y+(sy-H/2)/Z});
 function inputVec(){
   let x=0,y=0;
   if(keys.arrowleft||keys.a)x--;if(keys.arrowright||keys.d)x++;if(keys.arrowup||keys.w)y--;if(keys.arrowdown||keys.s)y++;
-  if(joy.id!==null){const jx=joy.x-joy.ox,jy=joy.y-joy.oy,d=hyp(jx,jy);if(d>6){const m=Math.min(1,d/46);x+=jx/d*m;y+=jy/d*m}}
+  if(stick.id!==null){x+=stick.x;y+=stick.y}
   else if(ptr.down&&ptr.on){const w=toWorld(ptr.x,ptr.y),dx=w.x-P.x,dy=w.y-P.y,d=hyp(dx,dy);if(d>16){x+=dx/d;y+=dy/d}}
   const d=hyp(x,y);if(d>1){x/=d;y/=d}
   return{x,y};
@@ -1619,11 +1649,6 @@ function minimap(){
 function hudCanvas(){
   if(S.state==='play'&&!S.dlg&&!S.map&&!S.free)compass();
   if(W>=720&&(S.state==='play'||S.state==='faint')&&!S.free)minimap();
-  if(joy.id!==null){
-    ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.ox,joy.oy,46,0,TAU);ctx.stroke();
-    const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=hyp(dx,dy),m=Math.min(d,46),kx=d?dx/d*m:0,ky=d?dy/d*m:0;
-    ctx.fillStyle='rgba(255,214,160,.35)';ctx.beginPath();ctx.arc(joy.ox+kx,joy.oy+ky,20,0,TAU);ctx.fill();
-  }
   if(S.fin&&S.state==='play'){
     const w=Math.min(300,W-140),x=(W-w)/2,y=14;
     ctx.fillStyle='rgba(7,6,26,.7)';ctx.beginPath();ctx.roundRect(x-10,y-6,w+20,30,14);ctx.fill();
@@ -1633,26 +1658,31 @@ function hudCanvas(){
   if(S.state==='faint'){
     const a=Math.min(1,S.faintT/1.1)*(S.faintT>2.2?Math.max(0,1-(S.faintT-2.2)/0.4):1);
     ctx.fillStyle=`rgba(3,2,10,${a*0.85})`;ctx.fillRect(0,0,W,H);
-    ctx.fillStyle=`rgba(230,220,255,${a})`;ctx.font='400 34px "Ma Shan Zheng",serif';ctx.textAlign='center';ctx.fillText('灯灭了……',W/2,H/2);
+    ctx.fillStyle=`rgba(230,220,255,${a})`;ctx.font='400 34px "ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText('灯灭了……',W/2,H/2);
   }
 }
 
 /* ---------- panels ---------- */
-const OVS_ID=['ovStart','ovPause','ovMap','ovEnd'];
+const OVS_ID=['ovStart','ovPause','ovMap','ovEnd','ovHelp','ovColl'];
 const show=id=>{$(id).hidden=false};
 const hide=id=>{$(id).hidden=true};
-const dlgEl=$('dlg'),dN=$('dN'),dT=$('dT'),tbtns=$('tbtns'),rb=$('bRaise'),tb=$('bThrow');
+/* menus that open over the title and pause screens */
+let sheet=null,sheetFrom=null;
+function openSheet(id,from){if(sheet)hide(sheet);sheet=id;sheetFrom=from||null;if(id==='ovColl')renderAch();show(id);$(id).scrollTop=0;$(id).querySelector('[data-close]').focus({preventScroll:true})}
+function closeSheet(){if(!sheet)return;hide(sheet);sheet=null;const f=sheetFrom;sheetFrom=null;if(f&&f.offsetParent)f.focus({preventScroll:true});else field.focus({preventScroll:true})}
+const dlgEl=$('dlg'),dN=$('dN'),dT=$('dT'),rb=$('bRaise'),tb=$('bThrow'),bP=$('bPause'),bM=$('bMap'),stickEl=$('stick'),knob=$('knob'),led=$('led');
+const arms={n:stickEl.querySelector('.n'),s:stickEl.querySelector('.s'),w:stickEl.querySelector('.w'),e:stickEl.querySelector('.e')};
 function card(h,n,l){const c=$('card');$('cH').textContent=h;$('cN').textContent=n;$('cL').textContent=l;c.classList.remove('show');void c.offsetWidth;c.classList.add('show')}
 function showLine(){
-  const d=S.dlg,l=d.lines[d.i];dlgEl.hidden=false;dN.textContent=l[0];dN.hidden=!l[0];dT.textContent='';d.n=0;tbtns.hidden=true;
-  $('dH').textContent=COARSE?'点一下继续':'点击或按空格继续';
+  const d=S.dlg,l=d.lines[d.i];dlgEl.hidden=false;dN.textContent=l[0];dN.hidden=!l[0];dT.textContent='';d.n=0;
+  $('dH').textContent=COARSE?'点一下或按 A 继续':'点击、按空格或 A 键继续';
 }
 function dlgTick(dt){const d=S.dlg;if(!d||S.state==='pause')return;const l=d.lines[d.i][1];if(d.n<l.length){d.n=Math.min(l.length,d.n+dt*40);dT.textContent=l.slice(0,Math.floor(d.n))}}
 function advance(){
   const d=S.dlg;if(!d||S.state==='pause')return;const l=d.lines[d.i][1];
   if(d.n<l.length){d.n=l.length;dT.textContent=l;return}
   d.i++;keys[' ']=false;
-  if(d.i>=d.lines.length){S.dlg=null;dlgEl.hidden=true;tbtns.hidden=!COARSE||S.state!=='play';if(d.cb)d.cb()}
+  if(d.i>=d.lines.length){S.dlg=null;dlgEl.hidden=true;if(d.cb)d.cb()}
   else{showLine();SFX.talk()}
 }
 let toastQ=[],toastOn=false;
@@ -1678,9 +1708,22 @@ function hud(){
   if(w!==hW){hudEl.where.textContent=w;hW=w}
   const g=S.state==='title'?'提上灯笼，出发吧。':S.state==='end'||S.state==='dawn'?'天亮了。':objective().t;
   if(g!==hG){hudEl.goal.textContent=g;hG=g}
-  rb.classList.toggle('on',raiseBtn);
-  const tbh=!(COARSE&&S.state==='play'&&!S.dlg&&!S.map&&!S.free);if(tbtns.hidden!==tbh)tbtns.hidden=tbh;
+  deckHud(L);
 }
+let dS='',pS='',lS='';
+function deckHud(L){
+  let vx=stick.id!==null?stick.x:0,vy=stick.id!==null?stick.y:0;
+  if(stick.id===null){if(keys.arrowleft||keys.a)vx-=1;if(keys.arrowright||keys.d)vx+=1;if(keys.arrowup||keys.w)vy-=1;if(keys.arrowdown||keys.s)vy+=1}
+  const vm=hyp(vx,vy);if(vm>1){vx/=vm;vy/=vm}
+  const R=stickEl.offsetWidth*0.27,ds=(vy<-0.38?'n':'')+(vy>0.38?'s':'')+(vx<-0.38?'w':'')+(vx>0.38?'e':'')+Math.round(vx*R)+','+Math.round(vy*R);
+  if(ds!==dS){for(const k in arms)arms[k].classList.toggle('on',ds.includes(k));knob.style.transform=`translate(${Math.round(vx*R)}px,${Math.round(vy*R)}px)`;dS=ds}
+  rb.classList.toggle('on',raiseBtn||((keys[' ']||keys.shift)&&S.state==='play'&&!S.dlg));
+  tb.classList.toggle('on',performance.now()<aFlash);
+  const st=S.state,ps=(st==='title'?'开始':st==='pause'?'继续':'暂停')+(st==='dawn'||st==='end'||st==='faint'?'0':'1')+(st==='play'||S.map?'1':'0');
+  if(ps!==pS){bP.textContent=ps.slice(0,2);bP.disabled=ps[2]==='0';bM.disabled=ps[3]==='0';pS=ps}
+  const ls=st==='play'&&!S.free&&L<25?'low':'';if(ls!==lS){led.classList.toggle('low',!!ls);lS=ls}
+}
+let aFlash=0;
 
 /* ---------- the map ---------- */
 let travelFrom=null,mapGeom=null;
@@ -1692,11 +1735,11 @@ function openMap(){
 function closeMap(){if(!S.map)return;S.map=false;hide('ovMap');field.focus({preventScroll:true})}
 function drawMap(){
   const m=mapDirty||!mapC?maskedMap():mapC,pd=Math.min(window.devicePixelRatio||1,2);
-  const s=Math.min(Math.min(W-24,960)/m.width,(H-110)/m.height),w=Math.round(m.width*s),h=Math.round(m.height*s),k=w/WW;
+  const s=Math.min(Math.min(W-36,960)/m.width,(H-162)/m.height),w=Math.round(m.width*s),h=Math.round(m.height*s),k=w/WW;
   if(mapCv.width!==Math.round(w*pd)||mapCv.height!==Math.round(h*pd)){mapCv.width=Math.round(w*pd);mapCv.height=Math.round(h*pd);mapCv.style.width=w+'px';mapCv.style.height=h+'px'}
   mc.setTransform(pd,0,0,pd,0,0);mc.fillStyle='#0b0920';mc.fillRect(0,0,w,h);mc.drawImage(m,0,0,w,h);
   mapGeom={k};
-  mc.textAlign='center';mc.font=`400 ${w<500?16:22}px "Ma Shan Zheng",serif`;
+  mc.textAlign='center';mc.font=`400 ${w<500?16:22}px "ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif`;
   REG.forEach((r,i)=>{if(!S.visited[i])return;mc.fillStyle='rgba(239,235,255,.8)';mc.fillText(r.name,(r.c[0]+0.5)*TS*k,(r.c[1]+0.5)*TS*k)});
   const glow=(x,y,r,c)=>{const g=mc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},.9)`);g.addColorStop(1,`rgba(${c},0)`);mc.fillStyle=g;mc.beginPath();mc.arc(x,y,r,0,TAU);mc.fill()};
   if(emN()||seen[ti(70,52)])glow(PT.great.x*k,(PT.great.y-40)*k,10+emN()*3,'255,196,107');
@@ -1726,7 +1769,7 @@ let PW=0,PH=0,PD=1,bigPhoto=false;
 function endGame(){
   S.state='end';const tm=S.endT||S.t,prev=bestTime,best=!prev||tm<prev;
   if(best){bestTime=tm;save('firefly-night-forest-best',String(tm))}
-  hide('ovMap');S.map=false;tbtns.hidden=true;$('bPause').disabled=true;$('bMap').disabled=true;
+  hide('ovMap');S.map=false;
   $('eL').textContent=`守夜灯重新亮了起来，天亮了。这一夜你把光还给了 ${S.st.pure} 个影子。下面是你走过的路，点一下可以放大。`;
   $('eTime').textContent=fmt(tm);$('eF').textContent=S.st.flies;$('eP').textContent=S.st.pure;
   $('eLp').textContent=lamps.filter(l=>l.lit).length+'/'+lamps.length;$('eX').textContent=Math.round(seenN/walkable*100)+'%';
@@ -1737,7 +1780,7 @@ function endGame(){
 }
 let endAt=0;
 function sizePhoto(){
-  const ar=WW/WH,maxW=bigPhoto?W-16:Math.min(620,W-48),maxH=bigPhoto?H-16:H*(W<640?0.36:0.44);
+  const ar=WW/WH,maxW=bigPhoto?W-16:Math.min(620,W-48),maxH=bigPhoto?H-16:H*(W<640?0.27:0.40);
   PW=Math.max(140,Math.round(Math.min(maxW,maxH*ar)));PH=Math.round(PW/ar);PD=Math.min(window.devicePixelRatio||1,2);
   photo.width=Math.round(PW*PD);photo.height=Math.round(PH*PD);photo.style.width=PW+'px';photo.style.height=PH+'px';
   drawPhoto(ease(S.photoT));
@@ -1828,20 +1871,20 @@ function start(cont){
   initAudio();
   const loaded=cont&&loadGame();
   if(!loaded){try{localStorage.removeItem(SAVE_KEY)}catch(e){}newGame()}
-  OVS_ID.forEach(hide);bigPhoto=false;photo.classList.remove('big');
+  OVS_ID.forEach(hide);sheet=null;bigPhoto=false;photo.classList.remove('big');
   S.state='play';S.region=-1;S.visited[regAt(P.x,P.y)]=1;updRegion();
-  $('bPause').disabled=false;$('bPause').textContent='暂停';$('bMap').disabled=false;tbtns.hidden=!COARSE;field.classList.remove('paused');
+  field.classList.remove('paused');
   explore(P.x,P.y,200);
   if(loaded)card('继续长夜',REG[S.region].name,`已经找回 ${emN()} 道灯火。`);
   else{card('长夜开始',REG[MEADOW].name,REG[MEADOW].line);talk(LINES.intro,()=>{S.q.intro=1;saveGame()})}
   last=performance.now();field.focus({preventScroll:true});
 }
-function pause(){if(S.state!=='play'||S.map)return;S.state='pause';show('ovPause');field.classList.add('paused');$('bPause').textContent='继续';saveGame()}
-function resume(){if(S.state!=='pause')return;S.state='play';hide('ovPause');field.classList.remove('paused');$('bPause').textContent='暂停';last=performance.now();field.focus({preventScroll:true})}
+function pause(){if(S.state!=='play'||S.map)return;S.state='pause';show('ovPause');field.classList.add('paused');saveGame()}
+function resume(){if(S.state!=='pause')return;if(sheet){hide(sheet);sheet=null}S.state='play';hide('ovPause');field.classList.remove('paused');last=performance.now();field.focus({preventScroll:true})}
 function toTitle(){
-  saveGame();S.dlg=null;dlgEl.hidden=true;S.map=false;OVS_ID.forEach(hide);
+  saveGame();S.dlg=null;dlgEl.hidden=true;S.map=false;OVS_ID.forEach(hide);sheet=null;
   newGame();S.state='title';S.region=MEADOW;padOff();
-  $('bPause').disabled=true;$('bMap').disabled=true;tbtns.hidden=true;field.classList.remove('paused');
+  field.classList.remove('paused');
   titleButtons();show('ovStart');
 }
 
@@ -1850,6 +1893,7 @@ const MOVE=['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'];
 addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(e.target instanceof HTMLButtonElement&&(k===' '||k==='enter'))return;
+  if(sheet){if(['escape','enter',' ','p','e','m'].includes(k)){e.preventDefault();closeSheet()}return}
   if(S.dlg&&S.state==='play'&&(k===' '||k==='enter'||k==='e')){e.preventDefault();if(!e.repeat)advance();return}
   if(MOVE.includes(k)){keys[k]=true;if(S.state==='play'||S.map)e.preventDefault();return}
   if(k==='shift'){keys.shift=true;return}
@@ -1857,7 +1901,7 @@ addEventListener('keydown',e=>{
   if((k==='escape'||k==='m')&&S.map){closeMap();return}
   if(k==='m'){openMap();return}
   if(k==='p'||k==='escape'){if(S.state==='play')pause();else if(S.state==='pause')resume();return}
-  if((k==='e'||k==='f')&&!e.repeat){throwOrb();return}
+  if((k==='e'||k==='f')&&!e.repeat){aFlash=performance.now()+140;throwOrb();return}
   if(k===' '){if(S.state==='play'){keys[' ']=true;e.preventDefault()}return}
   if(k!=='enter')return;
   const r=field.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
@@ -1865,38 +1909,61 @@ addEventListener('keydown',e=>{
   else if(S.state==='pause'){e.preventDefault();resume()}
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
-const clearKeys=()=>{for(const k in keys)keys[k]=false;ptr.down=false;raiseBtn=false;joy.id=null};
+const clearKeys=()=>{for(const k in keys)keys[k]=false;ptr.down=false;raiseBtn=false;stick.id=null;stick.x=stick.y=0;stickEl.classList.remove('on')};
 addEventListener('blur',clearKeys);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();saveGame()}});
 addEventListener('pagehide',saveGame);
 addEventListener('resize',()=>resize());
 const fpos=e=>{const r=field.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 field.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.ov,.tb,.dlg'))return;
+  if(e.target.closest('.ov,.dlg'))return;
   const [x,y]=fpos(e);
   if(S.dlg){advance();return}
-  if(e.pointerType==='mouse'){ptr.x=x;ptr.y=y;ptr.on=true;ptr.aim=true;if(e.button===0)ptr.down=true;else if(e.button===2)throwOrb();return}
-  if(joy.id===null&&x<W*0.62){joy.id=e.pointerId;joy.ox=joy.x=x;joy.oy=joy.y=y;try{field.setPointerCapture(e.pointerId)}catch(err){}}
+  if(e.pointerType==='mouse'){ptr.x=x;ptr.y=y;ptr.on=true;ptr.aim=true;if(e.button===0)ptr.down=true;else if(e.button===2)throwOrb()}
 });
 field.addEventListener('pointermove',e=>{
   const [x,y]=fpos(e);
-  if(e.pointerType==='mouse'){ptr.x=x;ptr.y=y;ptr.on=true;ptr.aim=true;return}
-  if(e.pointerId!==joy.id)return;
-  joy.x=x;joy.y=y;const dx=x-joy.ox,dy=y-joy.oy,d=hyp(dx,dy);
-  if(d>64){joy.ox=x-dx/d*64;joy.oy=y-dy/d*64}
+  if(e.pointerType==='mouse'){ptr.x=x;ptr.y=y;ptr.on=true;ptr.aim=true}
 });
-const pup=e=>{if(e.pointerType==='mouse'){if(e.button===0)ptr.down=false}else if(e.pointerId===joy.id)joy.id=null};
+const pup=e=>{if(e.pointerType==='mouse'&&e.button===0)ptr.down=false};
 field.addEventListener('pointerup',pup);field.addEventListener('pointercancel',pup);
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.button===0)ptr.down=false});
 field.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ptr.on=false});
 field.addEventListener('contextmenu',e=>e.preventDefault());
 dlgEl.addEventListener('click',advance);
+/* the handheld's keys: the stick, A, B, and the three small keys */
+const stickAt=e=>{
+  const r=stickEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=hyp(dx,dy),R=r.width*0.27,dz=R*0.14;
+  if(d<dz){stick.x=stick.y=0;return}
+  const m=Math.min(1,(d-dz)/(R-dz));stick.x=dx/d*m;stick.y=dy/d*m;
+};
+stickEl.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();if(stick.id!==null)return;stick.id=e.pointerId;stickEl.classList.add('on');try{stickEl.setPointerCapture(e.pointerId)}catch(err){}stickAt(e)});
+stickEl.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)stickAt(e)});
+const stickUp=e=>{if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;stickEl.classList.remove('on')}};
+for(const t of ['pointerup','pointercancel','lostpointercapture'])stickEl.addEventListener(t,stickUp);
+function pressA(){
+  aFlash=performance.now()+140;
+  if(sheet){closeSheet();return}
+  if(S.state==='title'){start(hasSave());return}
+  if(S.state==='pause'){resume();return}
+  if(S.map){closeMap();return}
+  if(S.dlg){advance();return}
+  throwOrb();
+}
+tb.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();pressA()});
+tb.addEventListener('click',e=>{if(e.detail===0)pressA()});
 const rup=()=>{raiseBtn=false};
-rb.addEventListener('pointerdown',e=>{e.preventDefault();raiseBtn=true;try{rb.setPointerCapture(e.pointerId)}catch(err){}});
+rb.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;e.preventDefault();
+  if(sheet){closeSheet();return}
+  if(S.map){closeMap();return}
+  if(S.dlg){advance();return}
+  raiseBtn=true;try{rb.setPointerCapture(e.pointerId)}catch(err){}
+});
 rb.addEventListener('pointerup',rup);rb.addEventListener('pointercancel',rup);rb.addEventListener('lostpointercapture',rup);
-rb.addEventListener('contextmenu',e=>e.preventDefault());
-tb.addEventListener('pointerdown',e=>{e.preventDefault();throwOrb()});
-tb.addEventListener('contextmenu',e=>e.preventDefault());
+for(const b of document.querySelectorAll('.deck button')){b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('contextmenu',e=>e.preventDefault())}
+stickEl.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointerup',()=>{if(AC&&AC.state==='suspended')AC.resume()},true);
 mapCv.addEventListener('click',e=>{
   if(!travelFrom||!mapGeom)return;
   const r=mapCv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -1908,15 +1975,17 @@ $('bNew').addEventListener('click',()=>start(false));
 $('bCont').addEventListener('click',()=>start(true));
 $('bResume').addEventListener('click',resume);
 $('bTitle').addEventListener('click',toTitle);
-$('bPause').addEventListener('click',()=>{if(S.state==='play')pause();else resume()});
+$('bPause').addEventListener('click',()=>{if(sheet){closeSheet();return}if(S.state==='title')start(hasSave());else if(S.state==='play')pause();else resume()});
 $('bMap').addEventListener('click',()=>{if(S.map)closeMap();else openMap()});
 $('bMapClose').addEventListener('click',closeMap);
+for(const b of document.querySelectorAll('[data-open]'))b.addEventListener('click',()=>openSheet(b.dataset.open,b));
+for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',closeSheet);
 $('bAgain').addEventListener('click',()=>{if(performance.now()-endAt>1200)start(false)});
 $('bFree').addEventListener('click',()=>{
   if(performance.now()-endAt<1200)return;
   hide('ovEnd');S.state='play';S.free=true;S.dark=0;Z=Z0;S.shadows=[];S.boss=null;
   for(const l of lamps)l.lit=true;for(const b of brz)b.lit=true;
-  placeAt({x:PT.great.x,y:PT.great.y+50,tx:70,ty:54});$('bPause').disabled=false;$('bMap').disabled=false;tbtns.hidden=!COARSE;
+  placeAt({x:PT.great.x,y:PT.great.y+50,tx:70,ty:54});
   S.region=-1;S.day=[];updRegion();
 });
 const bSound=$('bSound');
@@ -1930,7 +1999,8 @@ bSound.addEventListener('click',()=>{
 /* ---------- size and time ---------- */
 function resize(){
   const w=field.clientWidth,dpr=Math.min(window.devicePixelRatio||1,2);if(!w)return;
-  const h=Math.round(Math.max(340,w<640?Math.min(w*1.3,innerHeight*0.7):Math.min(w*0.6,innerHeight*0.76)));
+  const st=field.closest('.stage'),extra=st?st.offsetHeight-cv.offsetHeight:0;
+  const h=Math.round(Math.max(300,Math.min(w<640?w*1.3:w*0.6,innerHeight-extra-(innerWidth<=600?22:30))));
   if(w===W&&Math.abs(h-H)<2&&dpr===DPR)return;
   W=w;H=h;DPR=dpr;
   Z=clamp(Math.min(W,H)/560,0.62,1.1);Z0=Z;
@@ -1965,7 +2035,7 @@ function frame(now){
 genWorld();
 for(const n of npcs)NP[n.k]=n;
 lotusArr=[...lotus].sort((a,b)=>b-a);
-setSound();renderAch();$('sHint').hidden=COARSE;
+setSound();renderAch();if(COARSE)$('sHint').textContent='按 A 键也能出发';
 newGame();S.state='title';S.region=MEADOW;
 const ro=new ResizeObserver(()=>resize());ro.observe(field);
 resize();titleButtons();show('ovStart');
