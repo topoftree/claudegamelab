@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萤火守夜人">
 <title>萤火守夜人</title>
 <meta name="claude:search" content="一个原创的精致像素风夜间冒险小游戏：守夜灯灭了，提着灯笼在九个地区（草甸、竹林、镜湖、雾沼、山寺、守夜丘、枫谷、晶洞、海崖）自由探索，找回八道灯火。金、红、蓝三色萤火各有用处：红萤炸开能烧掉荆棘、点燃烽火，蓝萤能冻住湖面和敌人。还有冲刺、转动铜镜引月光、叫醒晶石、宝箱和萤石、灯匠的铺子升级、守夜人日记、蝙蝠和影子箭塔、大影子首领战和守灯的最后一夜。画面铺满屏幕，下面是掌机式按键：左边摇杆，右边 X/Y/A/B 菱形四键，支持触屏、鼠标和键盘，自动存档。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +20,11 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;min-height:44px;min-
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .stage{display:flex;flex-direction:column;min-height:100%}
+.stage::before{content:"";display:none;flex:none;height:var(--cam,0px);background:#000}
+html.fs{--cam:env(safe-area-inset-top,0px)}
+@media (pointer:coarse) and (orientation:portrait){html.fs{--cam:max(env(safe-area-inset-top,0px),32px)}}
+html.fs .stage::before{display:block}
+html.fs .hud{padding-top:8px}
 .glass{background:var(--deep);border-bottom:2px solid #221d4c}
 .hud{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(70px,140px) auto auto auto;grid-template-areas:"w g m j s e";align-items:center;gap:6px 16px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));min-height:42px;background:#110e2b;border-bottom:2px solid #221d4c}
 #where{grid-area:w;font:400 21px/1 var(--disp);color:var(--warm)}
@@ -61,6 +69,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .mid{grid-area:mid;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
 .pill{min-width:78px;padding:0 18px;border-radius:99px;background:#272160;color:var(--ink);font-size:14px;letter-spacing:.06em;box-shadow:inset 0 2px 0 #ffffff1f,0 4px 0 #0c0a22;transition:transform .06s,box-shadow .06s}
 .pill:hover{background:#322a78}
+.pill[hidden]{display:none}
 .pill:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff1f,0 1px 0 #0c0a22}
 /* four face keys in a diamond: X on top, Y left, A right, B below */
 .ab{--k:62px;grid-area:ab;position:relative;width:calc(var(--k)*3.3);height:calc(var(--k)*2.87 + 6px)}
@@ -144,9 +153,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .paused .card{animation-play-state:paused}
 .toast{position:absolute;left:50%;top:14px;display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;background:#1b1645;box-shadow:0 0 0 3px var(--warm),0 0 0 6px #0b0920,0 12px 30px #0009;transform:translate(-50%,-180%);transition:transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;white-space:nowrap;font-weight:700;z-index:2}
 .toast.on{transform:translate(-50%,0)}
+.toast.msg{width:min(calc(100% - 28px),440px);white-space:normal;text-align:start;line-height:1.45}
 .field:has(>.ov:not([hidden])) .toast{top:auto;bottom:14px;transform:translate(-50%,180%)}
 .field:has(>.ov:not([hidden])) .toast.on{transform:translate(-50%,0)}
-.toast b{width:34px;height:34px;font-size:24px}
+.toast b{flex:none;width:34px;height:34px;font-size:24px}
 .toast span{font-size:15px}
 .dlg{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(660px,calc(100% - 32px));padding:12px 18px 10px;background:#0b0920f2;box-shadow:0 0 0 3px #e9e4ff,0 0 0 6px #0b0920,0 14px 40px #000a;cursor:pointer;text-align:start}
 .dlg[hidden]{display:none}
@@ -162,7 +172,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
   .jar .c b,.shd b{font-size:15px}
   .ems{gap:4px}.ems i{width:8px;height:13px}
   .deck{--u:40px;grid-template-areas:"pad . ab" "mid mid mid";padding-top:16px;gap:34px 8px}
-  .pill{min-width:0;flex:1;max-width:120px}
+  .mid{column-gap:10px}
+  .pill{min-width:0;flex:1;max-width:120px;padding:0 8px;font-size:13px}
   .ab{--k:54px}
   .key small{font-size:10px}
   .ov{padding:16px}
@@ -222,7 +233,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
             <li><canvas data-ico="ember" aria-hidden="true"></canvas><div><strong style="color:var(--warm)">灯火</strong><span>八个地方各藏一道，每个地方的谜题都不一样。每找回一道，灯笼都会学会新本事。</span></div></li>
             <li><canvas data-ico="chest" aria-hidden="true"></canvas><div><strong style="color:#bdf0ff">宝箱和萤石</strong><span>宝箱里有萤石，有时还压着守夜人的旧日记。萤石带回村里，找灯匠爷爷换好东西。</span></div></li>
           </ul>
-          <p class="keys"><b>摇杆</b>走路，推得越远走得越快。<b>键盘</b>：WASD 或方向键走，E 掷萤，空格举灯，Shift 冲刺，Q 换色，M 地图，P 暂停；右手也可以用 J、K、L、I。<b>鼠标</b>：在画面里按住左键朝指针走，右键朝指针掷萤。</p>
+          <p class="keys"><b>摇杆</b>走路，推得越远走得越快。<b>键盘</b>：WASD 或方向键走，E 掷萤，空格举灯，Shift 冲刺，Q 换色，M 地图，P 暂停，F 全屏；右手也可以用 J、K、L、I。<b>鼠标</b>：在画面里按住左键朝指针走，右键朝指针掷萤。</p>
           <div class="row"><button class="alt" type="button" data-close>回去</button></div>
         </div>
         <div class="ov sheet" id="ovColl" hidden>
@@ -262,6 +273,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
       <button class="pill" id="bMap" type="button" disabled>地图</button>
       <button class="pill" id="bPause" type="button">开始</button>
       <button class="pill" id="bSound" type="button" aria-pressed="true">声音开</button>
+      <button class="pill" id="bFull" type="button" aria-pressed="false" hidden>全屏</button>
     </div>
     <div class="ab">
       <button class="key" id="bX" type="button" aria-label="X 冲刺">X<small>冲刺</small></button>
@@ -2242,11 +2254,12 @@ function unlock(id){
   if(have.has(id))return;have.add(id);S.newAch.push(id);keepHave();
   toastQ.push(ACH.find(a=>a.id===id));if(!toastOn)nextToast();SFX.unlock();
 }
+function notice(g,msg){toastQ.push({g,msg});if(!toastOn)nextToast()}
 function notePage(i){if(!have.has('pg'+i)){have.add('pg'+i);keepHave()}}
 function nextToast(){
   const a=toastQ.shift();if(!a){toastOn=false;return}toastOn=true;
-  $('tG').textContent=a.g;$('tT').textContent='盖上印章 · '+a.name;const t=$('toast');t.classList.add('on');
-  setTimeout(()=>{t.classList.remove('on');setTimeout(nextToast,500)},2600);
+  $('tG').textContent=a.g;$('tT').textContent=a.msg||'盖上印章 · '+a.name;const t=$('toast');t.classList.toggle('msg',!!a.msg);t.classList.add('on');
+  setTimeout(()=>{t.classList.remove('on');setTimeout(nextToast,500)},a.msg?5200:2600);
 }
 const CN='一二三四五六七八';
 function renderAch(){
@@ -2548,6 +2561,7 @@ function pressA(){
 addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(e.target instanceof HTMLButtonElement&&(k===' '||k==='enter'))return;
+  if(k==='f'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!bFull.hidden){e.preventDefault();toggleFull();return}
   if(S.shop){
     if(['escape','k','p','m','backspace','l'].includes(k)){e.preventDefault();closeShop();return}
     if(['arrowup','w','arrowleft','a'].includes(k)){e.preventDefault();shopMove(-1);return}
@@ -2645,6 +2659,24 @@ $('bFree').addEventListener('click',()=>{
   placeAt({x:PT.great.x,y:PT.great.y+64,tx:100,ty:80});
   S.region=-1;S.day=[];updRegion();
 });
+/* ---------- fullscreen ---------- */
+const bFull=$('bFull'),DE=document.documentElement;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function setFull(){const on=!!fsEl();DE.classList.toggle('fs',on||STANDALONE);bFull.textContent=on?'退出全屏':'全屏';bFull.setAttribute('aria-pressed',String(on));dirtyDraw=true;if(ready){resize();requestAnimationFrame(resize);setTimeout(resize,350)}}
+function toggleFull(){
+  if(!FS_OK){notice('屏','iPhone 的浏览器不支持网页全屏：在 Safari 里点“分享”，选“添加到主屏幕”，从主屏幕打开就是全屏。');return}
+  if(fsEl()){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);if(r&&r.catch)r.catch(()=>{})}catch(err){}return}
+  const q=DE.requestFullscreen||DE.webkitRequestFullscreen;
+  try{const r=q.call(DE,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(err){}
+}
+bFull.hidden=STANDALONE||!(FS_OK||(IOS&&window.top===window.self));
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('fullscreenchange',setFull);document.addEventListener('webkitfullscreenchange',setFull);
+setFull();
+
 const bSound=$('bSound');
 const setSound=()=>{bSound.textContent=muted?'声音关':'声音开';bSound.setAttribute('aria-pressed',String(!muted))};
 bSound.addEventListener('click',()=>{
