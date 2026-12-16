@@ -6,6 +6,8 @@ A collection of small games written in plain HTML. Each game runs from a single 
 
 **Play it:** https://topoftree.github.io/claudegamelab/firefly-night/ · [source](firefly-night/index.html)
 
+![Firefly Night Watch: a pixel-art hero fights two shadow creatures in a glowing mushroom forest, beside a hanging lantern and the title](firefly-night/social-preview.png)
+
 A real-time action RPG in detailed pixel art, in Chinese and English. The game starts in English; the **English / 中文** button on the title screen and in the pause menu switches at any time, and the game remembers your choice. The game's name follows the language too: the tab title, and the app name when you install it (**Firefly Night** in English, **萤火守夜人** in Chinese).
 
 The watch lamp on the hilltop has gone out, and its eight embers are scattered across the land. You carry a lantern whose light is also your life. You fight your way through shadows, light the stone lanterns, win back the embers, and finally guard the watch lamp until dawn.
@@ -123,6 +125,12 @@ On a phone held upright, fullscreen lets the picture run all the way to the top,
 On a phone held sideways, the joystick and its buttons sit on the left of the picture and the A/B/X/Y keys on the right, so nothing covers the game. Connect a gamepad and the on-screen controls go away: in fullscreen the picture then fills the whole screen, and the lantern hangs from the front camera on whichever side it is.
 
 Saves from version 4 don't carry over: version 5 starts a new long night.
+
+### Link preview
+
+When you share the game's link, chat apps and social sites show a preview card with [social-preview.png](firefly-night/social-preview.png) (1280×640): a real scene from the fungus forest with the title, the lantern and a play button. The page carries Open Graph and Twitter Card tags that point to it.
+
+To show the same picture for this repository on GitHub, open the repository's **Settings → General → Social preview → Edit → Upload an image** and choose that file. GitHub only takes it from that page.
 
 ## Copyright
 
