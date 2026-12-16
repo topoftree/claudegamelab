@@ -116,3 +116,11 @@ Ways to install:
 The installed game opens fullscreen. On a computer it goes fullscreen at your first click or key press, because browsers only allow fullscreen after you interact with the page. A service worker keeps a copy of the game, so it also opens offline.
 
 Saves from version 4 don't carry over: version 5 starts a new long night.
+
+## Copyright
+
+© 2026 topoftree. All rights reserved.
+
+The code, pixel art, music, story and text of the games in this repository belong to the author. No licence is granted. You may play the games and read the source here, but you may not copy, modify, redistribute or reuse them, in whole or in part, without written permission.
+
+The games load three fonts from Google Fonts: Noto Sans SC, ZCOOL QingKe HuangYou and Silkscreen. These fonts are under the SIL Open Font License and are not covered by this notice.
