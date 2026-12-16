@@ -67,14 +67,17 @@ A full day lasts 12 minutes, with dawn and dusk light. The weather changes betwe
 - **At night** it is darker, shadows notice you from farther away, and archers shoot faster.
 - **In daylight** you take a little less damage.
 - **Music:** a generative ambient score is synthesised live with Web Audio. It shifts with each region's mood, the time of day, the rain and the fighting.
-- **Controls:** the joystick and buttons change colour with the hour and the weather.
-  - Night turns them indigo, with stars twinkling in the joystick and the keys glowing softly.
+- **Controls:** the joystick, the A/B/X/Y keys and the small buttons are drawn in the same pixel art as the game, at the same pixel size, with a band of pixel sky behind them. They change with the hour, the weather and what is happening.
+  - Night turns them indigo, with stars and fireflies in the joystick's well, stars in the sky behind and the keys glowing softly.
   - Dawn turns them rose and dusk turns them amber.
   - By day they are blue, with a glint of sun sweeping across.
   - Under cloud they turn grey, and a cloud's shadow passes over them.
-  - Raindrops run down the keys in the rain, and mist drifts over them in fog.
-  - In the Frost Wood's snow, a cap of snow settles on each key.
-  - They flash when lightning strikes.
+  - In the rain, beads of water run down the keys, ripples spread in the joystick's well and rain falls behind them; in fog, mist drifts over them.
+  - In the Frost Wood's snow, caps of snow settle on the keys and the rim of the joystick, and flakes fall behind them.
+  - In the Crystal Cave, crystals glint; in the Fungus Forest, spores drift up.
+  - In a boss fight the rims turn red, the keys glow red and embers rise; in a trial they turn gold and a light runs round the joystick's rim.
+  - A hit flashes them red, a level up sparkles gold, low light dims them and makes them flicker, fainting turns them grey, and the finale fills them with golden fireflies.
+  - They flash white when lightning strikes.
 
 ### Turn the screen
 
