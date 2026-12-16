@@ -3581,7 +3581,8 @@ const LMID=8.5; /* the flame's row, where the light comes from */
 function lnBase(){const q=KS/PXR,e=Math.max(10,CAMH/2);
   if(CAMS==='left'||CAMS==='right'){const s=CAMS==='left'?1:-1,r0=wallR0(CAMH),ci=Math.floor(((CAMS==='left'?e:W-e)-OFX)/q),cj=Math.floor((H/2-OFY)/q),sh=wallShape(r0/q,s);
     return{q,r0,ci,cj,sh,kx:OFX+(ci+0.5)*q,ky:OFY+(cj+0.5)*q,cx:OFX+(ci+sh.ti+0.5)*q,cy:OFY+(cj+sh.tj+0.5)*q,L:WROPE*q,key:CAMS,w:W,h:H}}
-  const r0=Math.max(11,CAMH*0.4),cx=W/2,cy=e,L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2);
+  /* the ring stops two art pixels short of the screen's top edge */
+  const cy=e,r0=clamp(cy-1-4*q,8,Math.max(8,CAMH*0.4)),cx=W/2,L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2);
   return{q,cx,cy,kx:cx,ky:cy,r0,L,key:'top',w:W,h:H}}
 /* where the cord ends, which is where the lantern's hook is */
 function lnGeo(){const B=lnBase(),t=LNT.n&&LNT.n[LSEG];B.x=t?t.x:B.cx+Math.sin(LNT.a)*B.L;B.y=t?t.y:B.cy+Math.cos(LNT.a)*B.L;return B}
@@ -3661,7 +3662,7 @@ function camGlow(){
   if(!BLEED||TOPI<=0)return;
   const lb=CAMS==='top'?lnBottom():TOPI;if(lb!==LBOT){LBOT=lb;document.documentElement.style.setProperty('--lamp',lb+'px')}
   if(CAMS==='left'||CAMS==='right'){ux.save();ux.globalAlpha=1;camWall(lnGeo());ux.restore();return}
-  const G=lnGeo(),q=G.q,sx=X=>OFX+Math.floor((X-OFX)/q)*q,sy=Y=>OFY+Math.floor((Y-OFY)/q)*q,R=G.r0+24;
+  const G=lnGeo(),q=G.q,sx=X=>OFX+Math.floor((X-OFX)/q)*q,sy=Y=>OFY+Math.floor((Y-OFY)/q)*q,R=G.r0+16;
   ux.save();ux.globalAlpha=1;
   let g=ux.createRadialGradient(G.cx,G.cy,0,G.cx,G.cy,R);const t0=G.r0/R;g.addColorStop(0,'#000');
   for(let i=0;i<=6;i++){const u=i/6,e=u*u*(3-2*u);g.addColorStop(t0+(1-t0)*u,`rgba(0,0,0,${(0.85*(1-e)+(i?0:0.15)).toFixed(3)})`)}
