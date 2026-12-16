@@ -268,27 +268,54 @@ html[lang=en] .toast:not(.msg){width:max-content}
 @media (max-width:600px){html[lang=en] .hud{grid-template-areas:"v m j s" "w w c e" "g g g g"}html[lang=en] .pill{padding:0 4px;white-space:nowrap;font-size:12px}}
 @media (pointer:coarse) and (orientation:landscape){html[lang=en] .hud{grid-template-areas:"w . c v m j s e" "g g g g g g g g";row-gap:2px}html[lang=en] .mid .pill{padding:0 8px}}
 .menu .lang{opacity:.85}
-/* a phone held tall in fullscreen: the picture runs up behind the camera and the HUD floats over it */
+/* fullscreen on a phone held tall, or held wide with a gamepad: the picture runs behind the camera and the HUD floats over it */
+html.bleed .stage{padding-left:0;padding-right:0}
 html.bleed .stage::before{display:none}
 html.bleed .glass{position:relative;border-bottom:0}
 html.bleed .hud{position:absolute;top:0;left:0;right:0;z-index:3;padding-top:calc(var(--cam,0px) + 6px);background:none;border-bottom:0;pointer-events:none;text-shadow:0 0 3px #07061a,0 0 8px #07061a,0 1px 2px #07061a;filter:drop-shadow(0 0 2px rgba(7,6,26,.9))}
 html.bleed .card{top:calc(var(--lamp,var(--cover,0px)) + 9%)}
 /* ...split to the two sides of the camera, so the middle stays clear for the camera and the lantern under it */
-html.bleed .hud{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);grid-template-areas:"v . j" "m . s" "w . c" "g . e";gap:3px 0;padding:10px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}
-html.bleed .hud::before{content:"";position:absolute;top:0;left:0;width:0;height:var(--cam,0px);visibility:hidden}
-html.bleed .lvl,html.bleed .lamp,html.bleed #where,html.bleed .goal{justify-self:start;max-width:100%}
-html.bleed .jar,html.bleed .shd,html.bleed .clk,html.bleed .pips{justify-self:end;max-width:100%}
-html.bleed .lamp{width:min(100%,150px)}
-html.bleed .xp{width:48px}
-html.bleed #where{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.bleed .goal{align-self:start;font-size:12px;line-height:1.3;min-height:2.6em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-html.bleed .clk{font-size:11px}
-html.bleed .pips{align-self:start;padding-top:2px}
-html.bleed .jar .c{padding:3px 3px 3px 2px;gap:4px}
-@media (max-width:380px){html.bleed #cap{display:none}html.bleed .ems{gap:3px}html.bleed .ems i{width:7px}html.bleed .pips{gap:6px}}
+html.bleed.camtop .hud{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);grid-template-areas:"v . j" "m . s" "w . c" "g . e";gap:3px 0;padding:10px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}
+html.bleed.camtop .hud::before{content:"";position:absolute;top:0;left:0;width:0;height:var(--cam,0px);visibility:hidden}
+html.bleed.camtop .lvl,html.bleed.camtop .lamp,html.bleed.camtop #where,html.bleed.camtop .goal{justify-self:start;max-width:100%}
+html.bleed.camtop .jar,html.bleed.camtop .shd,html.bleed.camtop .clk,html.bleed.camtop .pips{justify-self:end;max-width:100%}
+html.bleed.camtop .lamp{width:min(100%,150px)}
+html.bleed.camtop .xp{width:48px}
+html.bleed.camtop #where{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.bleed.camtop .goal{align-self:start;font-size:12px;line-height:1.3;min-height:2.6em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html.bleed.camtop .clk{font-size:11px}
+html.bleed.camtop .pips{align-self:start;padding-top:2px}
+html.bleed.camtop .jar .c{padding:3px 3px 3px 2px;gap:4px}
+@media (max-width:380px){html.bleed.camtop #cap{display:none}html.bleed.camtop .ems{gap:3px}html.bleed.camtop .ems i{width:7px}html.bleed.camtop .pips{gap:6px}}
 html.bleed .toast{top:calc(var(--lamp,var(--cover,0px)) + 4px)}
 html.bleed .toast:not(.on){transform:translate(-50%,calc(-100% - var(--lamp,var(--cover,0px)) - 24px))}
 html.bleed .ov{padding-top:calc(var(--cover,0px) + 12px)}
+/* the title screen has no goal yet, so the English HUD keeps to its first rows */
+html[lang=en] body:has(#ovStart:not([hidden])) .goal{display:none}
+@media (max-width:600px){html[lang=en] body:has(#ovStart:not([hidden])) .hud:not(:where(html.bleed .hud)){grid-template-areas:"v m j s" "w w c e"}}
+@media (pointer:coarse) and (orientation:landscape){html[lang=en] body:has(#ovStart:not([hidden])) .hud{grid-template-areas:"w . c v m j s e"}}
+/* a phone held tall: a slightly shorter picture and a taller deck with roomier keys */
+@media (pointer:coarse) and (orientation:portrait){
+  .deck{--u:min(44px,10.6vw);min-height:max(280px,36vh);min-height:max(280px,36svh);align-content:space-evenly;row-gap:24px;padding-top:12px}
+  .ab{--k:min(60px,14.6vw)}
+  .mid .pill{min-height:48px}
+}
+/* a phone held wide without a gamepad: the stick and the keys stand beside the picture, never on it */
+@media (pointer:coarse) and (orientation:landscape){
+  html:not(.pad){--kw:165px;--side:calc(var(--kw) + 26px)}
+  html:not(.pad) .glass{background:#100d26}
+  html:not(.pad) .field{margin:0 calc(var(--side) + env(safe-area-inset-right,0px)) 0 calc(var(--side) + env(safe-area-inset-left,0px));box-shadow:0 0 0 2px #2a2458,0 0 0 5px #0b0920}
+  html.fs:not(.pad) .stage{padding-left:0;padding-right:0;background:none}
+  html:not(.pad) .deck{--u:40px;top:var(--hudb,0px);grid-template-columns:calc(var(--kw)/2) calc(var(--kw)/2) 1fr calc(var(--kw)/2) calc(var(--kw)/2);grid-template-rows:auto auto 1fr auto;grid-template-areas:"m1 m3 . m2 m4" "m5 m5 . . ." ". . . . ." "pad pad . ab ab";align-items:start;gap:0 8px;padding:12px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  html:not(.pad) .mid{display:contents}
+  html:not(.pad) #bMap{grid-area:m1}html:not(.pad) #bSound{grid-area:m3}html:not(.pad) #bPause{grid-area:m2}html:not(.pad) #bFull{grid-area:m4}html:not(.pad) #bInst{grid-area:m5}
+  html:not(.pad) .mid .pill{opacity:1;margin-bottom:8px;max-width:none;padding:0 6px}
+  html:not(.pad) .stick{justify-self:center;align-self:end;margin-bottom:10px;opacity:1}
+  html:not(.pad) .ab{--k:50px;justify-self:center;align-self:end;opacity:1}
+  html:not(.pad) .dlg{width:calc(100% - 24px);min-width:0}
+  html:not(.pad) .ov{padding-bottom:22px}
+  html:not(.pad) body:has(.field>.ov:not([hidden])) .stick,html:not(.pad) body:has(.field>.ov:not([hidden])) .ab{visibility:visible}
+}
 </style>
 </head>
 <body>
@@ -1466,7 +1493,7 @@ const field=$('field'),cv=$('cv'),uv=$('uv'),lo=cv.getContext('2d'),ux=uv.getCon
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,COARSE=matchMedia('(pointer: coarse)').matches;
 
 /* ---------- state ---------- */
-let W=0,H=0,DPR=1,KS=3,LW=320,LH=240,anim=0,frameNo=0,VX=0,VY=0,BLEED=false,TOPI=0,CAMH=0;
+let W=0,H=0,DPR=1,KS=3,LW=320,LH=240,anim=0,frameNo=0,VX=0,VY=0,BLEED=false,TOPI=0,CAMH=0,CAMS='',HUDB=-1;
 const cam={x:0,y:0};
 const P={x:0,y:0,vx:0,vy:0,face:'d',walk:0,lx:0,ly:0,r:10,trail:[],dir:Math.PI/2,dash:0,dashCd:0,dx:0,dy:0,
   ak:-1,at:0,aq:false,ach:0,lastK:-1,hold:0,chg:0,spin:0,inv:0,cast:0,slowT:0,critNext:0,aim:Math.PI/2,swId:0,waved:0,mouse:false};
@@ -3550,9 +3577,28 @@ const LNT={a:0,v:0,last:0,k:1,e:1};
 const LSPR=['.....K.....','....KLK....','..KKDLDKK..','.KDDDLDDDK.','KDDDDDDDDDK','KGGGGOGGGGK','KGGGOYOGGGK','KGGOYWYOGGK','KGOYWWWYOGK','KGOYWWWYOGK','KGGOYWYOGGK','KGGGODOGGGK','KDDDDDDDDDK','.KKDDLDDKK.','.....R.....','....RRR....','....R.R....'];
 const LPAL={K:[[38,24,20],[38,24,20]],D:[[96,62,36],[122,80,44]],L:[[140,100,58],[204,152,86]],G:[[52,36,30],[176,88,38]],O:[[64,42,30],[226,128,48]],Y:[[82,56,38],[255,196,96]],W:[[98,74,52],[255,246,206]],R:[[150,48,40],[206,64,52]]};
 const LMID=8.5; /* the flame's row, where the light comes from */
-/* it hangs in the gap between the two halves of the HUD, its foot level with the HUD's bottom */
-function lnGeo(){const q=KS/PXR,cx=W/2,cy=Math.max(10,CAMH/2),r0=Math.max(11,CAMH*0.4),L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2);
+/* held tall it hangs in the gap between the two halves of the HUD, its foot level with the HUD's bottom;
+   held wide the camera is at the middle of a side, and it hangs from there */
+function lnGeo(){const q=KS/PXR,r0=Math.max(11,CAMH*0.4),e=Math.max(10,CAMH/2);let cx,cy,L;
+  if(CAMS==='left'||CAMS==='right'){cx=CAMS==='left'?e:W-e;cy=H/2;L=r0+q*4+44}
+  else{cx=W/2;cy=e;L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2)}
   return{q,cx,cy,r0,L,x:cx+Math.sin(LNT.a)*L,y:cy+Math.cos(LNT.a)*L}}
+/* how far it may swing: never up past the edge the camera sits on */
+const lnRange=()=>CAMS==='left'?[-0.15,2.4]:CAMS==='right'?[-2.4,0.15]:[-1.45,1.45];
+/* which way is down, from the phone's tilt: the lantern always hangs toward the real ground */
+const GRAV={a:0,ok:false,kick:0};
+/* a vector in the phone's own frame (x to its right, y to its top) turned into the screen as it is shown now (x right, y down) */
+function toScreen(dx,dy){const t=(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:typeof window.orientation==='number'?window.orientation:0)*Math.PI/180;
+  return[dx*Math.cos(t)-dy*Math.sin(t),-dx*Math.sin(t)-dy*Math.cos(t)]}
+addEventListener('deviceorientation',ev=>{if(ev.beta==null||ev.gamma==null)return;
+  const b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,[sx,sy]=toScreen(Math.cos(b)*Math.sin(g),-Math.sin(b));
+  if(Math.hypot(sx,sy)<0.3)return; /* lying flat: keep the last way down */
+  GRAV.a=Math.atan2(sx,sy);GRAV.ok=true});
+/* shake the phone and the lantern lags behind, as a real one would: the hook moves, the lantern swings the other way */
+addEventListener('devicemotion',ev=>{const A=ev.acceleration;if(!BLEED||RM||!A||A.x==null||A.y==null)return;
+  let [ax,ay]=toScreen(A.x,A.y);const m=Math.hypot(ax,ay);if(m<0.4)return;if(m>30){ax*=30/m;ay*=30/m}
+  const dt=clamp((ev.interval||16)/1000,0.005,0.05);
+  LNT.v-=(ax*Math.cos(LNT.a)-ay*Math.sin(LNT.a))*2.4*dt;GRAV.kick+=m*dt});
 /* how far down the lantern reaches, so the boss bar and the toasts can sit under it */
 let LBOT=0;
 function lnBottom(){const G=lnGeo();return Math.ceil(G.cy+G.L+LSPR.length*G.q+4)}
@@ -3562,8 +3608,10 @@ function lanternTick(){
   if(!BLEED||TOPI<=0)return;
   const dt=clamp(anim-LNT.last,0,0.05);LNT.last=anim;
   /* a spring back to hanging straight, a lean against the hero's run, a jolt when the screen shakes */
-  const tgt=RM?0:0.05*Math.sin(anim*1.2)-clamp((P.vx||0)*0.0016,-0.3,0.3);
-  if(dt>0){LNT.v+=((tgt-LNT.a)*10-LNT.v*1.4)*dt;if(S.shake>0&&!RM)LNT.v+=rand(-1,1)*Math.min(6,S.shake)*dt*12;LNT.a=clamp(LNT.a+LNT.v*dt,-0.45,0.45)}
+  const [r0,r1]=lnRange(),down=GRAV.ok?clamp(GRAV.a,r0,r1):0;
+  const tgt=RM?down:down+0.05*Math.sin(anim*1.2)-clamp((P.vx||0)*0.0016,-0.3,0.3);
+  if(RM){LNT.a=tgt;LNT.v=0}
+  else if(dt>0){LNT.v+=((tgt-LNT.a)*10-LNT.v*1.4)*dt;if(S.shake>0)LNT.v+=rand(-1,1)*Math.min(6,S.shake)*dt*12;LNT.a=clamp(LNT.a+LNT.v*dt,r0,r1)}
   /* as bright as your light; when it runs low the flame gutters, and it goes dark when the light is gone */
   const lk=S.state==='faint'?0:clamp(S.light/maxL(),0,1);
   let fl=1;if(lk>0&&lk<0.25&&!RM)fl=0.45+0.55*Math.abs(Math.sin(anim*9.3)*Math.sin(anim*3.7+1));
@@ -3577,12 +3625,12 @@ function lanternTick(){
 /* on top: a dark spot and a bronze ring round the camera, the cord, the lantern */
 function camGlow(){
   if(!BLEED||TOPI<=0)return;
-  const lb=lnBottom();if(lb!==LBOT){LBOT=lb;document.documentElement.style.setProperty('--lamp',lb+'px')}
+  const lb=CAMS==='top'?lnBottom():TOPI;if(lb!==LBOT){LBOT=lb;document.documentElement.style.setProperty('--lamp',lb+'px')}
   const G=lnGeo(),q=G.q,sx=X=>OFX+Math.floor((X-OFX)/q)*q,sy=Y=>OFY+Math.floor((Y-OFY)/q)*q,R=G.r0+24;
   ux.save();ux.globalAlpha=1;
   let g=ux.createRadialGradient(G.cx,G.cy,0,G.cx,G.cy,R);const t0=G.r0/R;g.addColorStop(0,'#000');
   for(let i=0;i<=6;i++){const u=i/6,e=u*u*(3-2*u);g.addColorStop(t0+(1-t0)*u,`rgba(0,0,0,${(0.85*(1-e)+(i?0:0.15)).toFixed(3)})`)}
-  ux.fillStyle=g;ux.fillRect(G.cx-R,0,R*2,G.cy+R);
+  ux.fillStyle=g;ux.fillRect(G.cx-R,G.cy-R,R*2,R*2);
   const ring=(r,c)=>{ux.fillStyle=c;const n=Math.ceil(TAU*r/q*1.6);for(let i=0;i<n;i++){const t=i/n*TAU;ux.fillRect(sx(G.cx+Math.cos(t)*r),sy(G.cy+Math.sin(t)*r),q,q)}};
   const r1=G.r0+1,r2=r1+q;ring(r2,'#6e4c28');ring(r1,'#b4844c');
   /* the cord, art pixel by art pixel */
@@ -4156,6 +4204,8 @@ addEventListener('blur',clearKeys);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();saveGame()}});
 addEventListener('pagehide',saveGame);
 addEventListener('resize',()=>resize());
+/* turning a wide phone end over end changes nothing in size, only which side the camera is on */
+try{screen.orientation.addEventListener('change',()=>resize())}catch(e){addEventListener('orientationchange',()=>resize())}
 const fpos=e=>{const r=field.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 field.addEventListener('pointerdown',e=>{
   if(e.target.closest('.ov,.dlg'))return;
@@ -4304,13 +4354,24 @@ function padPoll(dt){
 
 /* ---------- size and time ---------- */
 let GWd=0,VPW=false;
-const hudBox=document.querySelector('.hud'),BLEED_Q=matchMedia('(pointer:coarse) and (orientation:portrait)');
+const hudBox=document.querySelector('.hud'),BLEED_Q=matchMedia('(pointer:coarse) and (orientation:portrait)'),COARSE_Q=matchMedia('(pointer:coarse)');
+/* the screen's safe insets: on a wide phone the camera's cut-out shows up on its own side */
+const safeProbe=document.createElement('i');safeProbe.setAttribute('aria-hidden','true');
+safeProbe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+document.body.appendChild(safeProbe);
+const insets=()=>{const c=getComputedStyle(safeProbe);return{l:parseFloat(c.paddingLeft)||0,r:parseFloat(c.paddingRight)||0}};
+/* which side of a wide screen the front camera is on: the side with the cut-out, or else the way the phone was turned */
+function camSide(){const i=insets();if(i.l>i.r+4)return'left';if(i.r>i.l+4)return'right';
+  const a=screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:typeof window.orientation==='number'?window.orientation:90;
+  return a===270||a===-90?'right':'left'}
 function resize(){
-  const bl=DE.classList.contains('fs')&&BLEED_Q.matches;
-  if(bl!==BLEED){BLEED=bl;DE.classList.toggle('bleed',bl);dirtyDraw=true}
+  /* fullscreen on a phone held tall, or held wide with a gamepad: the picture runs behind the camera */
+  const tall=BLEED_Q.matches,bl=DE.classList.contains('fs')&&COARSE_Q.matches&&(tall||pad.on),cs=bl?(tall?'top':camSide()):'';
+  if(bl!==BLEED||cs!==CAMS){BLEED=bl;CAMS=cs;DE.classList.toggle('bleed',bl);DE.classList.toggle('camtop',cs==='top');dirtyDraw=true}
   const fr=field.getBoundingClientRect(),hb=BLEED?Math.max(0,Math.round(hudBox.getBoundingClientRect().bottom-fr.top)):0;
   if(hb!==TOPI){TOPI=hb;DE.style.setProperty('--cover',hb+'px');dirtyDraw=true}
-  CAMH=BLEED?Math.max(0,parseFloat(getComputedStyle(hudBox,'::before').height)||0):0;
+  const hbot=Math.round(hudBox.getBoundingClientRect().bottom);if(hbot!==HUDB){HUDB=hbot;DE.style.setProperty('--hudb',hbot+'px')}
+  CAMH=!BLEED?0:CAMS==='top'?Math.max(0,parseFloat(getComputedStyle(hudBox,'::before').height)||0):Math.max(32,CAMS==='right'?insets().r:insets().l);
   const w=field.clientWidth;if(!w)return;
   const st=field.closest('.stage'),extra=st?st.offsetHeight-field.offsetHeight:0;
   const h=Math.round(Math.max(300,innerHeight-extra)),pxr=window.devicePixelRatio||1;

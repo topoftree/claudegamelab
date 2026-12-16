@@ -102,7 +102,7 @@ On a phone or tablet, just rotate the device. On a computer, press **R** to swit
 
 Gamepad notes:
 - Gamepads use the standard mapping and work only while the window is wider than it is tall.
-- When a gamepad is connected, the on-screen joystick and buttons hide.
+- When a gamepad is connected, the on-screen joystick and buttons hide and the picture fills the width of the screen.
 - In menus, the stick moves the focus, A confirms and B goes back.
 
 ### Install it as an app
@@ -115,7 +115,9 @@ Ways to install:
 
 The installed game opens fullscreen. On a computer it goes fullscreen at your first click or key press, because browsers only allow fullscreen after you interact with the page. A service worker keeps a copy of the game, so it also opens offline.
 
-On a phone held upright, fullscreen lets the picture run all the way to the top, behind the front camera, and the status bar floats over it, split to the two sides of the camera so the middle stays clear. The camera sits in a small dark spot with a bronze ring, and a lantern hangs from it on a cord. The lantern glows as bright as your light and warms the picture below it. It sways when you run or take a hit, gutters when your light runs low, and goes dark when it runs out.
+On a phone held upright, fullscreen lets the picture run all the way to the top, behind the front camera, and the status bar floats over it, split to the two sides of the camera so the middle stays clear. The camera sits in a small dark spot with a bronze ring, and a lantern hangs from it on a cord. The lantern glows as bright as your light and warms the picture below it. It sways when you run or take a hit, gutters when your light runs low, and goes dark when it runs out. It always hangs toward the real ground: tilt the phone and it swings to stay upright, shake it and it lags behind and swings back.
+
+On a phone held sideways, the joystick and its buttons sit on the left of the picture and the A/B/X/Y keys on the right, so nothing covers the game. Connect a gamepad and the on-screen controls go away: in fullscreen the picture then fills the whole screen, and the lantern hangs from the front camera on whichever side it is.
 
 Saves from version 4 don't carry over: version 5 starts a new long night.
 
