@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <!-- 萤火守夜人 · © 2026 topoftree. All rights reserved. 保留所有权利。
      No licence is granted to copy, modify or redistribute this file without written permission. -->
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="萤火守夜人">
+<meta name="apple-mobile-web-app-title" content="Firefly Night">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07061a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>萤火守夜人</title>
+<title>Firefly Night Watch</title>
 <meta name="claude:search" content="一个原创的精致像素风即时格斗 RPG：守夜灯灭了，提着灯笼在十三个地区（草甸、竹林、镜湖、雾沼、山寺、守夜丘、枫谷、晶洞、海崖，以及南方的菌林、旧都、星坑、寒林）冒险，找回八道灯火。三段连击、蓄力回旋斩、闪避和完美闪避、弹反、金红蓝三色萤术，打击停顿和华丽的斩击特效；经验升级、遗物、灯匠的铺子；十多种敌人、精英、旧都试炼场和四位守护者首领战。有昼夜循环和晴、多云、阴、雨、雷雨、雾等天气，环境音乐随地区、昼夜和战斗变化，摇杆和按键的配色也跟着时间和天气变（雨天挂水珠、雪天积雪、晴天反光、夜里有星星、打雷时一闪）。有些机关要把手机横过来或竖过来才能通过（电脑上按 R 键）。中文和英文两种语言，标题和暂停菜单里可以随时切换。支持触屏摇杆、键盘鼠标和横屏外接手柄（双摇杆、肩键），可以从 Chrome 安装成全屏打开的应用，自动存档。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Silkscreen&display=swap" rel="stylesheet">
-<script>try{var L=localStorage.getItem("firefly-night-lang");if(L!=="zh"&&L!=="en")L=String((navigator.languages&&navigator.languages[0])||navigator.language||"zh").toLowerCase().indexOf("zh")===0?"zh":"en";if(L==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-wait");setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},4000)}}catch(e){}</script>
+<script>(function(){var D=document.documentElement,L="en";try{L=localStorage.getItem("firefly-night-language")==="zh"?"zh":"en"}catch(e){}if(L==="zh"){D.lang="zh-CN";document.title="萤火守夜人";var m=document.querySelector("link[rel=manifest]");if(m)m.setAttribute("href","manifest-zh.webmanifest")}else{D.lang="en";D.classList.add("i18n-wait");setTimeout(function(){D.classList.remove("i18n-wait")},4000)}})()</script>
 <style>
 :root{color-scheme:dark;--deep:#07061a;--ink:#efebff;--dim:#aaa3d8;--acc:#e2ff57;--warm:#ffc46b;--sh:#3d3570;--disp:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;--pix:"Silkscreen","Noto Sans SC",monospace}
 *{box-sizing:border-box;min-width:0}
@@ -435,9 +435,11 @@ const ENX={"key":{"萤光弹":"Bolt","爆焰":"Blaze","霜华":"Frost","继续":
    typewriter. Exact strings come from EN, strings with numbers or names in
    them from the patterns in ENT. The Chinese stays in the code, so switching
    back restores it. */
-const LANG_KEY='firefly-night-lang';
-let LANG=(()=>{try{const v=localStorage.getItem(LANG_KEY);if(v==='zh'||v==='en')return v}catch(e){}
-  const l=String((navigator.languages&&navigator.languages[0])||navigator.language||'zh').toLowerCase();return l.startsWith('zh')?'zh':'en'})();
+/* English by default; a choice made with the language button is kept.
+   (The key was renamed when English became the default, so an old saved
+   choice does not hold the game in Chinese.) */
+const LANG_KEY='firefly-night-language';
+let LANG=(()=>{try{localStorage.removeItem('firefly-night-lang');if(localStorage.getItem(LANG_KEY)==='zh')return'zh'}catch(e){}return'en'})();
 const HAN=/[㐀-鿿　-〿＀-￯]/,TRC=new Map(),MISS=new Set();
 const CW={'金萤':'gold','红萤':'red','蓝萤':'blue'},one=n=>String(n).trim()==='1';
 ENT.push(
@@ -499,6 +501,11 @@ new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')trText(
   C2.measureText=function(t){return m.call(this,tr(t))}}
 function langDoc(){
   const D=document.documentElement,en=LANG==='en';D.lang=en?'en':'zh-CN';
+  /* the game's name follows the language: tab title, home-screen title, and
+     the manifest an install reads (so the installed app gets the same name) */
+  document.title=en?'Firefly Night Watch':'萤火守夜人';
+  const at=document.querySelector('meta[name=apple-mobile-web-app-title]');if(at)at.content=en?'Firefly Night':'萤火守夜人';
+  const mf=document.querySelector('link[rel=manifest]'),mh=en?'manifest.webmanifest':'manifest-zh.webmanifest';if(mf&&mf.getAttribute('href')!==mh)mf.setAttribute('href',mh);
   for(const b of document.querySelectorAll('[data-lang]')){b.textContent=en?'中文':'English';b.lang=en?'zh-CN':'en';b.setAttribute('aria-label',en?'切换到中文':'Switch to English')}
 }
 function setLang(l){

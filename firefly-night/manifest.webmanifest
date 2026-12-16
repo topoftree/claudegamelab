@@ -1,21 +1,42 @@
 {
   "id": "./",
-  "name": "萤火守夜人",
-  "short_name": "萤火守夜人",
-  "description": "原创像素风即时格斗 RPG：提着灯笼走进长夜，一路打退影子，找回八道灯火。",
-  "lang": "zh-CN",
+  "name": "Firefly Night Watch",
+  "short_name": "Firefly Night",
+  "description": "An original pixel-art action RPG: carry your lantern into the long night, drive back the shadows, and bring home the eight embers.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#07061a",
   "theme_color": "#07061a",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -6,7 +6,7 @@ A collection of small games written in plain HTML. Each game runs from a single 
 
 **Play it:** https://topoftree.github.io/claudegamelab/firefly-night/ · [source](firefly-night/index.html)
 
-A real-time action RPG in detailed pixel art, in Chinese and English. The game starts in Chinese if your browser is set to Chinese and in English otherwise; the **English / 中文** button on the title screen and in the pause menu switches at any time, and the game remembers your choice.
+A real-time action RPG in detailed pixel art, in Chinese and English. The game starts in English; the **English / 中文** button on the title screen and in the pause menu switches at any time, and the game remembers your choice. The game's name follows the language too: the tab title, and the app name when you install it (**Firefly Night** in English, **萤火守夜人** in Chinese).
 
 The watch lamp on the hilltop has gone out, and its eight embers are scattered across the land. You carry a lantern whose light is also your life. You fight your way through shadows, light the stone lanterns, win back the embers, and finally guard the watch lamp until dawn.
 
