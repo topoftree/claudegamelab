@@ -3509,7 +3509,6 @@ function drawWorld(){
   glowPass();
   drawWeather(true);
   skyGrade();
-  ambBand();
 }
 function skyGrade(){
   const cave=S.region===CAVE,h=S.clock,nk=cave?1:nightK(),cl=wxCloud();
@@ -3532,49 +3531,31 @@ function dawnTint(){
   if(S.state==='dawn'){const f=Math.max(0,1-S.dawnT/1.4);if(f>0){lo.fillStyle=`rgba(255,246,228,${f*0.75})`;lo.fillRect(0,0,LW,LH)}}
 }
 
-/* ---------- fullscreen on a phone held tall: the top of the picture glows in its own colours, fireflies drift there ---------- */
-let abA=null,abB=null,abC=null,abX=null,abY=null,abZ=null,abSpr=null;
-const AFL=[];for(let i=0;i<24;i++)AFL.push({x:Math.random(),y:Math.random(),v:rand(-9,9),f:rand(0.4,1.1),p:rand(0,TAU),t:rand(1.2,3),s:Math.random()<0.35?2:1});
-function ambBand(){
-  if(!BLEED||TOPI<=0)return;
-  const k=PXR/KS,bh=Math.min(LH,Math.ceil((TOPI+70)*k));if(bh<4)return;
-  if(!abA){abA=mkC(1,1);abX=abA.getContext('2d');abB=mkC(1,1);abY=abB.getContext('2d');abC=mkC(1,1);abZ=abC.getContext('2d');
-    abSpr=mkC(16,16);const g=abSpr.getContext('2d'),r=g.createRadialGradient(8,8,0,8,8,8);
-    r.addColorStop(0,'rgba(226,255,140,.85)');r.addColorStop(0.3,'rgba(200,255,120,.3)');r.addColorStop(1,'rgba(200,255,120,0)');g.fillStyle=r;g.fillRect(0,0,16,16)}
-  const w1=Math.max(1,Math.round(LW/3)),h1=Math.max(1,Math.round(bh/3)),w2=Math.max(1,Math.round(LW/9)),h2=Math.max(1,Math.round(bh/9));
-  let fresh=frameNo&1;
-  if(abA.width!==w1||abA.height!==h1){abA.width=w1;abA.height=h1}
-  if(abB.width!==w2||abB.height!==h2){abB.width=w2;abB.height=h2}
-  if(abC.width!==LW||abC.height!==bh){abC.width=LW;abC.height=bh;fresh=1}
-  /* the colours move slowly: blur them every other frame */
-  if(fresh){
-  for(const g of [abX,abY,abZ]){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.globalCompositeOperation='copy'}
-  /* shrink the top of the picture twice and blow it back up: a soft blur of its colours */
-  abX.drawImage(cv,0,0,LW,bh,0,0,w1,h1);abY.drawImage(abA,0,0,w2,h2);abX.drawImage(abB,0,0,w1,h1);abZ.drawImage(abA,0,0,LW,bh);
-  abZ.globalCompositeOperation='source-atop';abZ.fillStyle='rgba(6,4,14,.16)';abZ.fillRect(0,0,LW,bh);
-  /* it melts into the sharp picture below the HUD */
-  abZ.globalCompositeOperation='destination-in';
-  const g=abZ.createLinearGradient(0,Math.round(TOPI*0.25*k),0,bh);
-  g.addColorStop(0,'#000');g.addColorStop(0.25,'rgba(0,0,0,.84)');g.addColorStop(0.5,'rgba(0,0,0,.5)');g.addColorStop(0.75,'rgba(0,0,0,.16)');g.addColorStop(1,'rgba(0,0,0,0)');
-  abZ.fillStyle=g;abZ.fillRect(0,0,LW,bh);
-  }
-  lo.globalCompositeOperation='source-over';lo.globalAlpha=1;lo.drawImage(abC,0,0);
-  /* a little darker at the very top, so the HUD reads well */
-  const dh=Math.max(4,Math.round(TOPI*1.2*k)),g=lo.createLinearGradient(0,0,0,dh);
-  g.addColorStop(0,'rgba(7,6,26,.45)');g.addColorStop(0.25,'rgba(7,6,26,.38)');g.addColorStop(0.5,'rgba(7,6,26,.22)');g.addColorStop(0.75,'rgba(7,6,26,.07)');g.addColorStop(1,'rgba(7,6,26,0)');
-  lo.fillStyle=g;lo.fillRect(0,0,LW,dh);
-  /* fireflies drifting in the glow, dimmer by day */
-  const cx=(W/2-OFX)*k,cyy=CAMH/2*k,n=Math.min(AFL.length,Math.round(W/30)),tt=RM?0:anim,vis=0.45+0.55*(S.region===CAVE?1:nightK()),bw=W*k,bt=(TOPI+46)*k;
-  for(let i=0;i<n;i++){const f=AFL[i];
-    const x=((f.x*bw+f.v*tt*k+Math.sin(tt*f.f*0.7+f.p)*14*k)%bw+bw)%bw,y=4*k+f.y*(bt-4*k)+Math.sin(tt*f.f+f.p*1.7)*6*k;
-    const d=hyp(x-cx,y-cyy)/k,a=vis*(0.55+0.45*Math.sin(tt*f.t+f.p))*clamp((d-18)/40,0,1);if(a<=0.02)continue;
-    const X=Math.round(x),Y=Math.round(y);
-    lo.globalAlpha=a;lo.drawImage(abSpr,X-8,Y-8);lo.globalAlpha=Math.min(1,a*1.3);lo.fillStyle='#efffb4';lo.fillRect(X,Y,f.s,f.s)}
-  lo.globalAlpha=1;
-  /* the camera keeps a dark halo */
-  const R=50*k,rg=lo.createRadialGradient(cx,cyy,0,cx,cyy,R);
-  rg.addColorStop(0,'rgba(3,2,10,.88)');rg.addColorStop(0.16,'rgba(3,2,10,.85)');rg.addColorStop(0.4,'rgba(3,2,10,.6)');rg.addColorStop(0.6,'rgba(3,2,10,.3)');rg.addColorStop(0.8,'rgba(3,2,10,.08)');rg.addColorStop(1,'rgba(3,2,10,0)');
-  lo.fillStyle=rg;lo.fillRect(Math.floor(cx-R),0,Math.ceil(R*2)+1,Math.ceil(cyy+R)+1);
+/* ---------- fullscreen on a phone held tall: black fades out around the front camera, and fireflies come out of it ---------- */
+const CFL=[];let cfLast=0,cfNext=0.3,cfSpr=null;
+function camGlow(){
+  if(!BLEED||TOPI<=0){CFL.length=0;return}
+  const cx=W/2,cy=Math.max(10,CAMH/2),r0=Math.max(14,CAMH*0.55),R=r0+62,sx=CAMH>=44?1.9:1.2;
+  const dt=clamp(anim-cfLast,0,0.1);cfLast=anim;
+  /* a new firefly now and then, born inside the dark, drifting out and down */
+  if(!RM&&dt>0){cfNext-=dt;if(cfNext<=0&&CFL.length<10){cfNext=rand(0.8,1.6);
+    CFL.push({a:rand(0.3,Math.PI-0.3),v:rand(11,19),t:0,L:rand(10,15),w:rand(1.2,2.4),p:rand(0,TAU),m:rand(3,7),tw:rand(1.5,3.2),s:Math.random()<0.35?2:1})}}
+  if(!cfSpr){cfSpr=mkC(64,64);const g=cfSpr.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+    r.addColorStop(0,'rgba(232,255,150,1)');r.addColorStop(0.25,'rgba(205,255,120,.42)');r.addColorStop(1,'rgba(200,255,120,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+  const vis=0.5+0.5*(S.region===CAVE?1:nightK()),q=KS/PXR;
+  ux.save();ux.fillStyle='#efffb4';
+  for(let i=CFL.length-1;i>=0;i--){const f=CFL[i];f.t+=dt;if(f.t>=f.L){CFL.splice(i,1);continue}
+    const d=f.v*f.t*(1-0.018*f.t),ca=Math.cos(f.a),sa=Math.sin(f.a),wb=Math.sin(f.t*f.w+f.p)*f.m*Math.min(1,f.t/2);
+    const x=cx+ca*d-sa*wb,y=cy+sa*d+ca*wb,al=vis*Math.min(1,f.t/1.5)*Math.min(1,(f.L-f.t)/3)*(0.65+0.35*Math.sin(f.t*f.tw+f.p));
+    if(al<=0.01)continue;
+    ux.globalAlpha=Math.min(1,al*0.9);ux.drawImage(cfSpr,x-15,y-15,30,30);
+    const z=q*(f.s+1),X=OFX+Math.round((x-OFX)/q)*q,Y=Math.round(y/q)*q;ux.globalAlpha=Math.min(1,al*1.2);ux.fillRect(X-z/2,Y-z/2,z,z)}
+  /* pure black at the camera, easing out into the picture; drawn over the fireflies, so they appear as they leave it */
+  ux.globalAlpha=1;ux.translate(cx,cy);ux.scale(sx,1);
+  const g=ux.createRadialGradient(0,0,0,0,0,R),t0=r0/R;g.addColorStop(0,'#000');
+  for(let i=0;i<=8;i++){const u=i/8,e=u*u*(3-2*u);g.addColorStop(t0+(1-t0)*u,`rgba(0,0,0,${(1-e).toFixed(3)})`)}
+  ux.fillStyle=g;ux.fillRect(-R,-cy-1,R*2,cy+R+1);
+  ux.restore();
 }
 
 /* ---------- on top of the screen ---------- */
@@ -3585,6 +3566,7 @@ function sayLines(s){const M=Math.min(GWd-24,340);ux.font='700 15px "Noto Sans S
 function dmgFont(px){return`400 ${px}px "Silkscreen","Noto Sans SC",monospace`}
 function drawUI(){
   ux.setTransform(DPR,0,0,DPR,0,0);ux.clearRect(0,0,W,H);ux.textAlign='center';ux.lineJoin='round';
+  camGlow();
   if(GWd<W-2){ux.fillStyle='rgba(233,228,255,.18)';ux.fillRect(OFX-2,0,2,H);ux.fillRect(OFX+GWd,0,2,H);
     if(S.state==='play'&&OFX>120){ux.font='700 13px "Noto Sans SC",sans-serif';ux.fillStyle='rgba(233,228,255,.55)';ux.fillText('竖屏视角',OFX/2,H-48);ux.fillText(pad.on?'按下右摇杆切回横屏':'按 R 键切回横屏',OFX/2,H-28)}}
   if(S.state==='title'||S.state==='end')return;
