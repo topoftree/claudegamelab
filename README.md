@@ -110,6 +110,17 @@ Gamepad notes:
 - When a gamepad is connected, the on-screen joystick and buttons hide and the picture fills the width of the screen.
 - In menus, the stick moves the focus, A confirms and B goes back.
 
+### Vibration
+
+On a phone that can vibrate (Android with Chrome, for example), the game gives haptic feedback. With a gamepad in your hands, the gamepad's motors rumble instead and the phone stays still.
+
+- **Controls:** a key gives a short tap when you press it. The joystick ticks when you touch it and clicks like a notch when the knob reaches the rim and as it passes each of the eight directions.
+- **Fighting:** swings, hits, critical hits, kills, charged attacks, perfect dodges, parries and spells each have their own pattern. Getting hurt is a hard jolt. A guardian's roar and a boss falling are the strongest.
+- **Ground:** each stride ticks with the feel of the ground underfoot: soft on grass, grainy on sand, crunchy on snow and leaves, sharp on stone, hollow on wooden bridges, sloshing in shallow water, squelching in the marsh, glassy on the star bridge and slick on ice. Stepping onto a new kind of ground gives a firmer first step.
+- **Events:** lighting a lamp, finding an ember, opening a chest, levelling up, earning a stamp, a gate opening, thunder, turning the screen and the dawn all have their own pattern. When your light runs low, a slow heartbeat warns you.
+
+Stronger feedback is never cut off by weaker feedback, so a footstep can't interrupt a hit. Turn vibration on or off with the Vibration switch on the title screen or in the pause menu; the choice is remembered. Browsers block vibration in pages embedded from another site, and iPhones don't offer it to web pages.
+
 ### Install it as an app
 
 Ways to install:
