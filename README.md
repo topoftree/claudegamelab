@@ -115,6 +115,8 @@ Ways to install:
 
 The installed game opens fullscreen. On a computer it goes fullscreen at your first click or key press, because browsers only allow fullscreen after you interact with the page. A service worker keeps a copy of the game, so it also opens offline.
 
+On a phone held upright, fullscreen lets the picture run all the way to the top, behind the front camera. The status bar floats over the picture, and the strip around the camera glows softly in the scene's own colours, with a few fireflies drifting through it.
+
 Saves from version 4 don't carry over: version 5 starts a new long night.
 
 ## Copyright

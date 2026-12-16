@@ -268,6 +268,14 @@ html[lang=en] .toast:not(.msg){width:max-content}
 @media (max-width:600px){html[lang=en] .hud{grid-template-areas:"v m j s" "w w c e" "g g g g"}html[lang=en] .pill{padding:0 4px;white-space:nowrap;font-size:12px}}
 @media (pointer:coarse) and (orientation:landscape){html[lang=en] .hud{grid-template-areas:"w . c v m j s e" "g g g g g g g g";row-gap:2px}html[lang=en] .mid .pill{padding:0 8px}}
 .menu .lang{opacity:.85}
+/* a phone held tall in fullscreen: the picture runs up behind the camera and the HUD floats over it */
+html.bleed .stage::before{display:none}
+html.bleed .glass{position:relative;border-bottom:0}
+html.bleed .hud{position:absolute;top:0;left:0;right:0;z-index:3;padding-top:calc(var(--cam,0px) + 6px);background:none;border-bottom:0;pointer-events:none;text-shadow:0 0 3px #07061a,0 0 8px #07061a,0 1px 2px #07061a;filter:drop-shadow(0 0 2px rgba(7,6,26,.9))}
+html.bleed .card{top:calc(var(--cover,0px) + 9%)}
+html.bleed .toast{top:calc(var(--cover,0px) + 10px)}
+html.bleed .toast:not(.on){transform:translate(-50%,calc(-100% - var(--cover,0px) - 24px))}
+html.bleed .ov{padding-top:calc(var(--cover,0px) + 12px)}
 </style>
 </head>
 <body>
@@ -1445,7 +1453,7 @@ const field=$('field'),cv=$('cv'),uv=$('uv'),lo=cv.getContext('2d'),ux=uv.getCon
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,COARSE=matchMedia('(pointer: coarse)').matches;
 
 /* ---------- state ---------- */
-let W=0,H=0,DPR=1,KS=3,LW=320,LH=240,anim=0,frameNo=0,VX=0,VY=0;
+let W=0,H=0,DPR=1,KS=3,LW=320,LH=240,anim=0,frameNo=0,VX=0,VY=0,BLEED=false,TOPI=0,CAMH=0;
 const cam={x:0,y:0};
 const P={x:0,y:0,vx:0,vy:0,face:'d',walk:0,lx:0,ly:0,r:10,trail:[],dir:Math.PI/2,dash:0,dashCd:0,dx:0,dy:0,
   ak:-1,at:0,aq:false,ach:0,lastK:-1,hold:0,chg:0,spin:0,inv:0,cast:0,slowT:0,critNext:0,aim:Math.PI/2,swId:0,waved:0,mouse:false};
@@ -1902,7 +1910,7 @@ function moveCircle(o,dx,dy,r){
   if(dx){const nx=o.x+dx;if(!hitAt(nx,o.y,r))o.x=nx;else o.vx=0}
   if(dy){const ny=o.y+dy;if(!hitAt(o.x,ny,r))o.y=ny;else o.vy=0}
 }
-const toWorld=(sx,sy)=>({x:cam.x+(sx-W/2)*AP*PXR/KS,y:cam.y+(sy-H/2)*AP*PXR/KS});
+const toWorld=(sx,sy)=>({x:(VX+(sx-OFX)*PXR/KS)*AP,y:(VY+(sy-OFY)*PXR/KS)*AP});
 function inputVec(){
   let x=0,y=0;
   if(keys.arrowleft||keys.a)x--;if(keys.arrowright||keys.d)x++;if(keys.arrowup||keys.w)y--;if(keys.arrowdown||keys.s)y++;
@@ -3476,7 +3484,9 @@ function drawWeather(after){
 function drawWorld(){
   const sh=S.shake>0&&!RM?S.shake/AP:0;
   const hw=LW*AP/2,hh=LH*AP/2;cam.x=WW>hw*2?clamp(cam.x,hw,WW-hw):WW/2;cam.y=WH>hh*2?clamp(cam.y,hh,WH-hh):WH/2;
-  VX=Math.round(cam.x/AP-LW/2+(sh?rand(-sh,sh):0));VY=Math.round(cam.y/AP-LH/2+(sh?rand(-sh,sh):0));
+  /* with the HUD floating over the top, the hero sits in the middle of what is left */
+  const cy=TOPI&&WH>hh*2?clamp(cam.y-TOPI*PXR/KS*AP/2,hh,WH-hh):cam.y;
+  VX=Math.round(cam.x/AP-LW/2+(sh?rand(-sh,sh):0));VY=Math.round(cy/AP-LH/2+(sh?rand(-sh,sh):0));
   const sw=Math.sin(anim*4.5)*1.5-clamp(P.vx*0.012,-4,4),side=P.face==='r'?1:P.face==='l'?-1:P.face==='d'?0.6:-0.6;
   P.lx=P.x+side*14+sw*0.5;P.ly=P.y+2;
   if(P.spin>0){const a=P.dir+(1-P.spin/0.38)*TAU*1.2;P.lx=P.x+Math.cos(a)*26;P.ly=P.y-6+Math.sin(a)*20}
@@ -3499,6 +3509,7 @@ function drawWorld(){
   glowPass();
   drawWeather(true);
   skyGrade();
+  ambBand();
 }
 function skyGrade(){
   const cave=S.region===CAVE,h=S.clock,nk=cave?1:nightK(),cl=wxCloud();
@@ -3521,6 +3532,51 @@ function dawnTint(){
   if(S.state==='dawn'){const f=Math.max(0,1-S.dawnT/1.4);if(f>0){lo.fillStyle=`rgba(255,246,228,${f*0.75})`;lo.fillRect(0,0,LW,LH)}}
 }
 
+/* ---------- fullscreen on a phone held tall: the top of the picture glows in its own colours, fireflies drift there ---------- */
+let abA=null,abB=null,abC=null,abX=null,abY=null,abZ=null,abSpr=null;
+const AFL=[];for(let i=0;i<24;i++)AFL.push({x:Math.random(),y:Math.random(),v:rand(-9,9),f:rand(0.4,1.1),p:rand(0,TAU),t:rand(1.2,3),s:Math.random()<0.35?2:1});
+function ambBand(){
+  if(!BLEED||TOPI<=0)return;
+  const k=PXR/KS,bh=Math.min(LH,Math.ceil((TOPI+70)*k));if(bh<4)return;
+  if(!abA){abA=mkC(1,1);abX=abA.getContext('2d');abB=mkC(1,1);abY=abB.getContext('2d');abC=mkC(1,1);abZ=abC.getContext('2d');
+    abSpr=mkC(16,16);const g=abSpr.getContext('2d'),r=g.createRadialGradient(8,8,0,8,8,8);
+    r.addColorStop(0,'rgba(226,255,140,.85)');r.addColorStop(0.3,'rgba(200,255,120,.3)');r.addColorStop(1,'rgba(200,255,120,0)');g.fillStyle=r;g.fillRect(0,0,16,16)}
+  const w1=Math.max(1,Math.round(LW/3)),h1=Math.max(1,Math.round(bh/3)),w2=Math.max(1,Math.round(LW/9)),h2=Math.max(1,Math.round(bh/9));
+  let fresh=frameNo&1;
+  if(abA.width!==w1||abA.height!==h1){abA.width=w1;abA.height=h1}
+  if(abB.width!==w2||abB.height!==h2){abB.width=w2;abB.height=h2}
+  if(abC.width!==LW||abC.height!==bh){abC.width=LW;abC.height=bh;fresh=1}
+  /* the colours move slowly: blur them every other frame */
+  if(fresh){
+  for(const g of [abX,abY,abZ]){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.globalCompositeOperation='copy'}
+  /* shrink the top of the picture twice and blow it back up: a soft blur of its colours */
+  abX.drawImage(cv,0,0,LW,bh,0,0,w1,h1);abY.drawImage(abA,0,0,w2,h2);abX.drawImage(abB,0,0,w1,h1);abZ.drawImage(abA,0,0,LW,bh);
+  abZ.globalCompositeOperation='source-atop';abZ.fillStyle='rgba(6,4,14,.16)';abZ.fillRect(0,0,LW,bh);
+  /* it melts into the sharp picture below the HUD */
+  abZ.globalCompositeOperation='destination-in';
+  const g=abZ.createLinearGradient(0,Math.round(TOPI*0.25*k),0,bh);
+  g.addColorStop(0,'#000');g.addColorStop(0.25,'rgba(0,0,0,.84)');g.addColorStop(0.5,'rgba(0,0,0,.5)');g.addColorStop(0.75,'rgba(0,0,0,.16)');g.addColorStop(1,'rgba(0,0,0,0)');
+  abZ.fillStyle=g;abZ.fillRect(0,0,LW,bh);
+  }
+  lo.globalCompositeOperation='source-over';lo.globalAlpha=1;lo.drawImage(abC,0,0);
+  /* a little darker at the very top, so the HUD reads well */
+  const dh=Math.max(4,Math.round(TOPI*1.2*k)),g=lo.createLinearGradient(0,0,0,dh);
+  g.addColorStop(0,'rgba(7,6,26,.45)');g.addColorStop(0.25,'rgba(7,6,26,.38)');g.addColorStop(0.5,'rgba(7,6,26,.22)');g.addColorStop(0.75,'rgba(7,6,26,.07)');g.addColorStop(1,'rgba(7,6,26,0)');
+  lo.fillStyle=g;lo.fillRect(0,0,LW,dh);
+  /* fireflies drifting in the glow, dimmer by day */
+  const cx=(W/2-OFX)*k,cyy=CAMH/2*k,n=Math.min(AFL.length,Math.round(W/30)),tt=RM?0:anim,vis=0.45+0.55*(S.region===CAVE?1:nightK()),bw=W*k,bt=(TOPI+46)*k;
+  for(let i=0;i<n;i++){const f=AFL[i];
+    const x=((f.x*bw+f.v*tt*k+Math.sin(tt*f.f*0.7+f.p)*14*k)%bw+bw)%bw,y=4*k+f.y*(bt-4*k)+Math.sin(tt*f.f+f.p*1.7)*6*k;
+    const d=hyp(x-cx,y-cyy)/k,a=vis*(0.55+0.45*Math.sin(tt*f.t+f.p))*clamp((d-18)/40,0,1);if(a<=0.02)continue;
+    const X=Math.round(x),Y=Math.round(y);
+    lo.globalAlpha=a;lo.drawImage(abSpr,X-8,Y-8);lo.globalAlpha=Math.min(1,a*1.3);lo.fillStyle='#efffb4';lo.fillRect(X,Y,f.s,f.s)}
+  lo.globalAlpha=1;
+  /* the camera keeps a dark halo */
+  const R=50*k,rg=lo.createRadialGradient(cx,cyy,0,cx,cyy,R);
+  rg.addColorStop(0,'rgba(3,2,10,.88)');rg.addColorStop(0.16,'rgba(3,2,10,.85)');rg.addColorStop(0.4,'rgba(3,2,10,.6)');rg.addColorStop(0.6,'rgba(3,2,10,.3)');rg.addColorStop(0.8,'rgba(3,2,10,.08)');rg.addColorStop(1,'rgba(3,2,10,0)');
+  lo.fillStyle=rg;lo.fillRect(Math.floor(cx-R),0,Math.ceil(R*2)+1,Math.ceil(cyy+R)+1);
+}
+
 /* ---------- on top of the screen ---------- */
 function tx_(s,x,y,c,size,al){ux.font=`700 ${size||15}px "Noto Sans SC",sans-serif`;ux.lineWidth=4;ux.strokeStyle=`rgba(7,6,26,${0.85*(al===undefined?1:al)})`;ux.strokeText(s,x,y);ux.fillStyle=c;ux.fillText(s,x,y)}
 function sayLines(s){const M=Math.min(GWd-24,340);ux.font='700 15px "Noto Sans SC",sans-serif';s=tr(s);let w=ux.measureText(s).width;if(w<=M)return{l:[s],w,f:15};
@@ -3536,7 +3592,7 @@ function drawUI(){
   // low light: the edges of the screen go red
   if(S.state==='play'&&!S.free){const lk=lightK();if(lk<0.3){const a=(0.3-lk)/0.3*(0.35+0.15*Math.sin(anim*6));const g=ux.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.max(W,H)*0.7);g.addColorStop(0,'rgba(120,0,20,0)');g.addColorStop(1,`rgba(120,0,20,${a})`);ux.fillStyle=g;ux.fillRect(0,0,W,H)}
     if(S.hurtT>0.6){ux.fillStyle=`rgba(255,40,60,${(S.hurtT-0.6)*0.5})`;ux.fillRect(0,0,W,H)}}
-  for(const t of S.texts){const a=Math.min(1,t.life/0.4),L=sayLines(t.s),hw=L.w/2+10,x=clamp(scX(t.x),OFX+hw,OFX+GWd-hw),y=clamp(scY(t.y),24,H-12-(L.l.length-1)*19);L.l.forEach((s,i)=>tx_(s,x,y+i*19,`rgba(${t.c},${a})`,L.f,a))}
+  for(const t of S.texts){const a=Math.min(1,t.life/0.4),L=sayLines(t.s),hw=L.w/2+10,x=clamp(scX(t.x),OFX+hw,OFX+GWd-hw),y=clamp(scY(t.y),24+TOPI,H-12-(L.l.length-1)*19);L.l.forEach((s,i)=>tx_(s,x,y+i*19,`rgba(${t.c},${a})`,L.f,a))}
   // health bars over hurt foes
   for(const f of S.foes){if(f.gone||f.boss||!(f.hb>0||f.elite)||!inView(f.x,f.y,0))continue;const w=Math.round(Math.max(26,f.r*1.6*kk)),x=Math.round(scX(f.x)-w/2),y=Math.round(scY(f.y-f.r*(f.fly?1.6:2.2)-10)),k=Math.max(0,f.hp/f.max),lg=Math.max(0,f.lag/f.max),a=f.elite?1:Math.min(1,f.hb);
     ux.globalAlpha=a;ux.fillStyle='rgba(7,6,26,.85)';ux.fillRect(x-1,y-1,w+2,6);ux.fillStyle='#fff3c8';ux.fillRect(x,y,Math.round(w*lg),4);ux.fillStyle=f.elite?'#ffc65a':'#ff5a6e';ux.fillRect(x,y,Math.round(w*k),4);
@@ -3566,13 +3622,13 @@ function drawUI(){
   if(W>=720&&H>=420&&(S.state==='play'||S.state==='faint')&&!S.free&&GWd>=W-2)minimap();
   // the big one's health along the top
   const B=S.boss||S.foes.find(f=>f.boss&&!f.gone&&f.aggro&&hyp(f.x-P.x,f.y-P.y)<900);
-  if(B&&S.state==='play'){const w=Math.min(340,GWd-120),x=OFX+(GWd-w)/2,y=18,k=Math.max(0,B.hp/B.max),lg=Math.max(0,B.lag/B.max),nm=FK[B.k]?FK[B.k].n:'大影子';
+  if(B&&S.state==='play'){const w=Math.min(340,GWd-120),x=OFX+(GWd-w)/2,y=18+TOPI,k=Math.max(0,B.hp/B.max),lg=Math.max(0,B.lag/B.max),nm=FK[B.k]?FK[B.k].n:'大影子';
     ux.fillStyle='rgba(7,6,26,.8)';ux.fillRect(x-10,y-10,w+20,36);tx_(nm,OFX+GWd/2,y+4,'#ffe6b8',13);
     ux.fillStyle='rgba(255,255,255,.12)';ux.fillRect(x,y+11,w,7);ux.fillStyle='#fff3c8';ux.fillRect(x,y+11,Math.round(w*lg),7);ux.fillStyle=k<0.5?'#ff6a8a':'#b490ff';ux.fillRect(x,y+11,Math.round(w*k),7);
     ux.fillStyle='rgba(7,6,26,.9)';ux.fillRect(x+Math.round(w*0.5),y+11,2,7)}
-  if(S.arena.st===1&&S.state==='play'&&!B){const n=S.foes.filter(f=>f.ar&&!f.gone).length;tx_(`试炼 · 第 ${S.arena.wave}/3 轮 · 还剩 ${n} 个`,OFX+GWd/2,30,'#ffd27a',14)}
+  if(S.arena.st===1&&S.state==='play'&&!B){const n=S.foes.filter(f=>f.ar&&!f.gone).length;tx_(`试炼 · 第 ${S.arena.wave}/3 轮 · 还剩 ${n} 个`,OFX+GWd/2,30+TOPI,'#ffd27a',14)}
   if(S.fin&&S.state==='play'){
-    const w=Math.min(300,GWd-140),x=OFX+(GWd-w)/2,y=14;
+    const w=Math.min(300,GWd-140),x=OFX+(GWd-w)/2,y=14+TOPI;
     ux.fillStyle='rgba(7,6,26,.75)';ux.fillRect(x-10,y-6,w+20,30);
     for(let i=0;i<20;i++){ux.fillStyle=i/20<S.fin.charge?'#ffc46b':'rgba(255,255,255,.12)';ux.fillRect(x+i*w/20+1,y+14,w/20-2,6)}
     tx_(S.fin.ready?'转动画面，让天亮起来':'守夜灯正在烧旺',OFX+GWd/2,y+9,'#ffe6b8',12);
@@ -3585,7 +3641,7 @@ function drawUI(){
   }
 }
 function oriBubble(o){
-  const x=clamp(scX(o.x),OFX+70,OFX+GWd-70),y=clamp(scY(o.y)-(o.big?40:0),70,H-60)+Math.sin(anim*3)*2,t=(anim*0.8)%2,turn=t<1?ease(t):1-ease(t-1);
+  const x=clamp(scX(o.x),OFX+70,OFX+GWd-70),y=clamp(scY(o.y)-(o.big?40:0),70+TOPI,H-60)+Math.sin(anim*3)*2,t=(anim*0.8)%2,turn=t<1?ease(t):1-ease(t-1);
   const want=o.o,label=pad.on?(want==='v'?'R3 竖过来':'R3 横过来'):COARSE?(want==='v'?'竖过来':'横过来'):(want==='v'?'R 竖过来':'R 横过来');
   ux.font='700 13px "Noto Sans SC",sans-serif';const tw=ux.measureText(label).width,w=tw+48,h=36;
   ux.fillStyle='rgba(7,6,26,.85)';ux.fillRect(x-w/2,y-h/2,w,h);ux.fillStyle=want==='v'?'#c8b4ff':'#7affd8';ux.fillRect(x-w/2,y+h/2-2,w,2);
@@ -3633,11 +3689,11 @@ function compass(){
   const o=objective();if(!o.p)return;
   const x=scX(o.p.x),y=scY(o.p.y),m=34,pulse=0.6+0.4*Math.sin(anim*4),L=OFX,Rr=OFX+GWd;
   ux.save();
-  if(x>L+m&&y>m+20&&x<Rr-m&&y<H-m){
+  if(x>L+m&&y>TOPI+m+20&&x<Rr-m&&y<H-m){
     const yy=y-(npcs.includes(o.p)?40:o.p===PT.great?86:30)*KS/PXR/2+Math.sin(anim*3)*4;
     ux.fillStyle=`rgba(255,214,140,${0.6*pulse+0.2})`;ux.fillRect(Math.round(x-7),Math.round(yy-8),14,3);ux.fillRect(Math.round(x-4),Math.round(yy-5),8,3);ux.fillRect(Math.round(x-1),Math.round(yy-2),2,3);
   }else{
-    const cx=(L+Rr)/2,cy=H/2,a=Math.atan2(y-cy,x-cx),s2=Math.min(((Rr-L)/2-m)/Math.max(1e-6,Math.abs(Math.cos(a))),(H/2-m)/Math.max(1e-6,Math.abs(Math.sin(a))));
+    const cx=(L+Rr)/2,cy=(H+TOPI)/2,a=Math.atan2(y-cy,x-cx),s2=Math.min(((Rr-L)/2-m)/Math.max(1e-6,Math.abs(Math.cos(a))),((H-TOPI)/2-m)/Math.max(1e-6,Math.abs(Math.sin(a))));
     ux.translate(Math.round(cx+Math.cos(a)*s2),Math.round(cy+Math.sin(a)*s2));ux.rotate(a);
     ux.fillStyle=`rgba(255,200,120,${0.25*pulse})`;ux.fillRect(-14,-14,28,28);
     ux.fillStyle=`rgba(255,226,170,${0.7+0.3*pulse})`;ux.beginPath();ux.moveTo(12,0);ux.lineTo(-6,-8);ux.lineTo(-2,0);ux.lineTo(-6,8);ux.closePath();ux.fill();
@@ -3656,7 +3712,7 @@ function maskedMap(){
 }
 function minimap(){
   if(!mapC)maskedMap();
-  const w=176,h=124,x0=W-w-10,y0=10,span=1400/TS*OVS,sh=span*h/w,k=w/span,sx=P.x/TS*OVS-span/2,sy=P.y/TS*OVS-sh/2;
+  const w=176,h=124,x0=W-w-10,y0=10+TOPI,span=1400/TS*OVS,sh=span*h/w,k=w/span,sx=P.x/TS*OVS-span/2,sy=P.y/TS*OVS-sh/2;
   ux.save();ux.fillStyle='rgba(7,6,26,.82)';ux.fillRect(x0,y0,w,h);ux.beginPath();ux.rect(x0,y0,w,h);ux.clip();ux.imageSmoothingEnabled=false;
   ux.drawImage(mapC,sx,sy,span,sh,x0,y0,w,h);
   const at=(wx,wy)=>[x0+(wx/TS*OVS-sx)*k,y0+(wy/TS*OVS-sy)*k];
@@ -4221,7 +4277,13 @@ function padPoll(dt){
 
 /* ---------- size and time ---------- */
 let GWd=0,VPW=false;
+const hudBox=document.querySelector('.hud'),BLEED_Q=matchMedia('(pointer:coarse) and (orientation:portrait)');
 function resize(){
+  const bl=DE.classList.contains('fs')&&BLEED_Q.matches;
+  if(bl!==BLEED){BLEED=bl;DE.classList.toggle('bleed',bl);dirtyDraw=true}
+  const fr=field.getBoundingClientRect(),hb=BLEED?Math.max(0,Math.round(hudBox.getBoundingClientRect().bottom-fr.top)):0;
+  if(hb!==TOPI){TOPI=hb;DE.style.setProperty('--cover',hb+'px');dirtyDraw=true}
+  CAMH=BLEED?Math.max(0,(parseFloat(getComputedStyle(hudBox).paddingTop)||6)-6):0;
   const w=field.clientWidth;if(!w)return;
   const st=field.closest('.stage'),extra=st?st.offsetHeight-field.offsetHeight:0;
   const h=Math.round(Math.max(300,innerHeight-extra)),pxr=window.devicePixelRatio||1;
@@ -4286,7 +4348,7 @@ function boot(){
   for(const t of [TREE,BAMB,ROCK,THORN,CRYS,MUSH,RUIN,STAR,ICEW,CRACK,SANDG])TSPR[t]=1;
   drawIcons();renderAch();
   newGame();S.state='title';S.region=MEADOW;
-  const ro=new ResizeObserver(()=>resize());ro.observe(field);
+  const ro=new ResizeObserver(()=>resize());ro.observe(field);ro.observe(hudBox);
   resize();ready=true;
   $('bNew').disabled=false;$('bCont').disabled=false;$('sHint').textContent=COARSE?'按 A 键也能出发':'按 A 键或 Enter 出发';titleButtons();
   /* installed from Chrome it keeps working offline; only where the game is really hosted */
