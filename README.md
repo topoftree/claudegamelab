@@ -115,7 +115,7 @@ Ways to install:
 
 The installed game opens fullscreen. On a computer it goes fullscreen at your first click or key press, because browsers only allow fullscreen after you interact with the page. A service worker keeps a copy of the game, so it also opens offline.
 
-On a phone held upright, fullscreen lets the picture run all the way to the top, behind the front camera, and the status bar floats over it. Around the camera the picture fades into pure black, and every so often a firefly drifts out of that dark spot and lights up as it leaves.
+On a phone held upright, fullscreen lets the picture run all the way to the top, behind the front camera, and the status bar floats over it. The camera sits in a small dark spot with a bronze ring, and a lantern hangs from it on a cord. The lantern glows as bright as your light and warms the picture below it. It sways when you run or take a hit, gutters when your light runs low, and goes dark when it runs out.
 
 Saves from version 4 don't carry over: version 5 starts a new long night.
 
