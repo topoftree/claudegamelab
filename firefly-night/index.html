@@ -249,6 +249,9 @@ html.pad .stick,html.pad .ab{display:none}
 @media (max-width:360px){.deck{--u:36px;padding-left:10px;padding-right:12px}.ab{--k:48px}}
 @media (prefers-reduced-motion:reduce){.meter.low i,.dlg small::after{animation:none}.meter i,.toast{transition:none}.card.show{animation-name:cardfade}@keyframes cardfade{0%,100%{opacity:0}10%,85%{opacity:1}}}
 html.i18n-wait body{visibility:hidden}
+/* a phone held wide in fullscreen: the wall lantern by the camera, under the keys */
+#wall{position:fixed;top:0;left:0;z-index:4;pointer-events:none;display:none}
+html.wall #wall{display:block}
 html[lang=en] .pill,html[lang=en] .key small,html[lang=en] .ov h2{letter-spacing:0}
 html[lang=en] .toast{max-width:calc(100% - 28px);white-space:normal}
 html[lang=en] .toast:not(.msg){width:max-content}
@@ -389,6 +392,7 @@ html[lang=en] body:has(#ovStart:not([hidden])) .goal{display:none}
         </div>
       </div>
     </div>
+  <canvas id="wall" aria-hidden="true"></canvas>
   <div class="deck">
     <div class="stick" id="stick" role="group" aria-label="摇杆：按住往一个方向拖，就朝那边走"><i class="n"></i><i class="e"></i><i class="s"></i><i class="w"></i><b class="knob" id="knob"></b></div>
     <div class="mid">
@@ -3572,15 +3576,17 @@ const LSPR=['.....K.....','....KLK....','..KKDLDKK..','.KDDDLDDDK.','KDDDDDDDDDK
 const LPAL={K:[[38,24,20],[38,24,20]],D:[[96,62,36],[122,80,44]],L:[[140,100,58],[204,152,86]],G:[[52,36,30],[176,88,38]],O:[[64,42,30],[226,128,48]],Y:[[82,56,38],[255,196,96]],W:[[98,74,52],[255,246,206]],R:[[150,48,40],[206,64,52]]};
 const LMID=8.5; /* the flame's row, where the light comes from */
 /* held tall it hangs in the gap between the two halves of the HUD, its foot level with the HUD's bottom;
-   held wide the camera is at the middle of a side, and it hangs from there */
-function lnBase(){const q=KS/PXR,r0=Math.max(11,CAMH*0.4),e=Math.max(10,CAMH/2);let cx,cy,L;
-  if(CAMS==='left'||CAMS==='right'){cx=CAMS==='left'?e:W-e;cy=H/2;L=r0+q*4+44}
-  else{cx=W/2;cy=e;L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2)}
-  return{q,cx,cy,r0,L}}
+   held wide (with a gamepad) the camera is at the middle of a side, set in a wall: the lantern hangs from an iron bracket's tip.
+   cx,cy is where the cord hangs from; kx,ky is the camera */
+function lnBase(){const q=KS/PXR,e=Math.max(10,CAMH/2);
+  if(CAMS==='left'||CAMS==='right'){const s=CAMS==='left'?1:-1,r0=wallR0(CAMH),ci=Math.floor(((CAMS==='left'?e:W-e)-OFX)/q),cj=Math.floor((H/2-OFY)/q),sh=wallShape(r0/q,s);
+    return{q,r0,ci,cj,sh,kx:OFX+(ci+0.5)*q,ky:OFY+(cj+0.5)*q,cx:OFX+(ci+sh.ti+0.5)*q,cy:OFY+(cj+sh.tj+0.5)*q,L:WROPE*q,key:CAMS,w:W,h:H}}
+  const r0=Math.max(11,CAMH*0.4),cx=W/2,cy=e,L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2);
+  return{q,cx,cy,kx:cx,ky:cy,r0,L,key:'top',w:W,h:H}}
 /* where the cord ends, which is where the lantern's hook is */
 function lnGeo(){const B=lnBase(),t=LNT.n&&LNT.n[LSEG];B.x=t?t.x:B.cx+Math.sin(LNT.a)*B.L;B.y=t?t.y:B.cy+Math.cos(LNT.a)*B.L;return B}
-/* with reduced motion it simply hangs straight, never up past the edge the camera sits on */
-const lnRange=()=>CAMS==='left'?[-0.15,2.4]:CAMS==='right'?[-2.4,0.15]:[-1.45,1.45];
+/* with reduced motion it simply hangs straight, never up past its hook */
+const lnRange=()=>[-1.45,1.45];
 /* which way is down, from the phone's tilt: the lantern always hangs toward the real ground */
 const GRAV={a:0,m:1,ok:false,ax:0,ay:0,at:-1e9};
 /* a vector in the phone's own frame (x to its right, y to its top) turned into the screen as it is shown now (x right, y down) */
@@ -3603,8 +3609,8 @@ const topC=()=>BLEED&&TOPI?Math.max(TOPI,LBOT):TOPI;
 const LSEG=8,LROPE=0.05,LSTRETCH=0.08;
 function ropeStep(B,dt){
   let n=LNT.n;
-  const reset=!n||LNT.side!==CAMS||Math.hypot(n[0].x-B.cx,n[0].y-B.cy)>6||n.some(p=>!(p.x>-1&&p.x<W+1&&p.y>-1&&p.y<H+1));
-  if(reset){LNT.side=CAMS;n=LNT.n=[];for(let i=0;i<=LSEG;i++){const x=B.cx+Math.sin(LNT.a)*B.L*i/LSEG,y=B.cy+Math.cos(LNT.a)*B.L*i/LSEG;n.push({x,y,px:x,py:y})}LNT.h0=0}
+  const reset=!n||LNT.side!==B.key||Math.hypot(n[0].x-B.cx,n[0].y-B.cy)>6||n.some(p=>!(p.x>-1&&p.x<B.w+1&&p.y>-1&&p.y<B.h+1));
+  if(reset){LNT.side=B.key;n=LNT.n=[];for(let i=0;i<=LSEG;i++){const x=B.cx+Math.sin(LNT.a)*B.L*i/LSEG,y=B.cy+Math.cos(LNT.a)*B.L*i/LSEG;n.push({x,y,px:x,py:y})}LNT.h0=0}
   n[0].x=n[0].px=B.cx;n[0].y=n[0].py=B.cy;
   if(RM){const [r0,r1]=lnRange(),a=GRAV.ok?clamp(GRAV.a,r0,r1):0;LNT.a=a;
     for(let i=1;i<=LSEG;i++){const p=n[i];p.x=p.px=B.cx+Math.sin(a)*B.L*i/LSEG;p.y=p.py=B.cy+Math.cos(a)*B.L*i/LSEG}return}
@@ -3629,23 +3635,23 @@ function ropeStep(B,dt){
       const wa=i?1/LROPE:0,wb=i+1===LSEG?1:1/LROPE,dl=C/(wa+wb+at),nx=dx/d,ny=dy/d;
       a.x+=wa*dl*nx;a.y+=wa*dl*ny;b.x-=wb*dl*nx;b.y-=wb*dl*ny}
     /* the screen's edges are walls */
-    for(let i=1;i<=LSEG;i++){const p=n[i];p.x=clamp(p.x,1,W-1);p.y=clamp(p.y,1,H-1)}
+    for(let i=1;i<=LSEG;i++){const p=n[i];p.x=clamp(p.x,1,B.w-1);p.y=clamp(p.y,1,B.h-1)}
   }
   /* the lantern turns with the end of the cord, a touch slower than the cord itself */
   const U=n[LSEG-2],ta=Math.atan2(T.x-U.x,T.y-U.y);let da=ta-LNT.a;da=Math.atan2(Math.sin(da),Math.cos(da));
   LNT.a+=da*Math.min(1,dt*14);
 }
+/* as bright as your light; when it runs low the flame gutters, and it goes dark when the light is gone */
+function lnLight(){const lk=S.state==='faint'?0:clamp(S.light/maxL(),0,1);
+  let fl=1;if(lk>0&&lk<0.25&&!RM)fl=0.45+0.55*Math.abs(Math.sin(anim*9.3)*Math.sin(anim*3.7+1));
+  LNT.k=lk;LNT.e=lk>0?(0.4+0.6*lk)*fl:0}
 /* with the world: swing it, and let its warm light fall on the picture */
 function lanternTick(){
   if(!BLEED||TOPI<=0)return;
   const dt=clamp(anim-LNT.last,0,0.05);LNT.last=anim;
-  ropeStep(lnBase(),dt);
-  /* as bright as your light; when it runs low the flame gutters, and it goes dark when the light is gone */
-  const lk=S.state==='faint'?0:clamp(S.light/maxL(),0,1);
-  let fl=1;if(lk>0&&lk<0.25&&!RM)fl=0.45+0.55*Math.abs(Math.sin(anim*9.3)*Math.sin(anim*3.7+1));
-  LNT.k=lk;LNT.e=lk>0?(0.4+0.6*lk)*fl:0;
+  ropeStep(lnBase(),dt);lnLight();
   if(LNT.e<=0.01)return;
-  const G=lnGeo(),k=PXR/KS,gx=(G.x+Math.sin(LNT.a)*LMID*G.q-OFX)*k,gy=(G.y+Math.cos(LNT.a)*LMID*G.q-OFY)*k,R=60*k*(0.65+0.35*lk),e=LNT.e;
+  const G=lnGeo(),k=PXR/KS,mid=G.sh?WMID:LMID,gx=(G.x+Math.sin(LNT.a)*mid*G.q-OFX)*k,gy=(G.y+Math.cos(LNT.a)*mid*G.q-OFY)*k,R=(G.sh?70:60)*k*(0.65+0.35*LNT.k),e=LNT.e;
   const g=lo.createRadialGradient(gx,gy,0,gx,gy,R);
   g.addColorStop(0,`rgba(255,196,120,${0.5*e})`);g.addColorStop(0.2,`rgba(255,168,90,${0.3*e})`);g.addColorStop(0.55,`rgba(255,140,70,${0.1*e})`);g.addColorStop(1,'rgba(255,140,60,0)');
   lo.globalCompositeOperation='lighter';lo.fillStyle=g;lo.fillRect(Math.floor(gx-R),Math.floor(gy-R),Math.ceil(R*2)+1,Math.ceil(R*2)+1);lo.globalCompositeOperation='source-over';
@@ -3654,6 +3660,7 @@ function lanternTick(){
 function camGlow(){
   if(!BLEED||TOPI<=0)return;
   const lb=CAMS==='top'?lnBottom():TOPI;if(lb!==LBOT){LBOT=lb;document.documentElement.style.setProperty('--lamp',lb+'px')}
+  if(CAMS==='left'||CAMS==='right'){ux.save();ux.globalAlpha=1;camWall(lnGeo());ux.restore();return}
   const G=lnGeo(),q=G.q,sx=X=>OFX+Math.floor((X-OFX)/q)*q,sy=Y=>OFY+Math.floor((Y-OFY)/q)*q,R=G.r0+24;
   ux.save();ux.globalAlpha=1;
   let g=ux.createRadialGradient(G.cx,G.cy,0,G.cx,G.cy,R);const t0=G.r0/R;g.addColorStop(0,'#000');
@@ -3947,6 +3954,7 @@ function deckHud(){
   const st=S.state,ps=(st==='title'?'开始':st==='pause'?'继续':'暂停')+(st==='dawn'||st==='end'||st==='faint'?'0':'1')+(st==='play'||S.map?'1':'0');
   if(ps!==pS){pillText(bP,ps.slice(0,2));bP.disabled=ps[2]==='0';bM.disabled=ps[3]==='0';pS=ps}
   deckTheme(now);
+  wallTick(now);
 }
 
 /* ---------- the map ---------- */
@@ -4400,10 +4408,13 @@ function resize(){
   /* fullscreen on a phone held tall, or held wide with a gamepad: the picture runs behind the camera */
   const tall=BLEED_Q.matches,bl=DE.classList.contains('fs')&&COARSE_Q.matches&&(tall||pad.on),cs=bl?(tall?'top':camSide()):'';
   if(bl!==BLEED||cs!==CAMS){BLEED=bl;CAMS=cs;DE.classList.toggle('bleed',bl);DE.classList.toggle('camtop',cs==='top');dirtyDraw=true}
+  /* fullscreen on a phone held wide: the camera is in a side wall, and the wall lantern hangs by it */
+  WSIDE=!tall&&DE.classList.contains('fs')&&COARSE_Q.matches?camSide():'';
   const fr=field.getBoundingClientRect(),hb=BLEED?Math.max(0,Math.round(hudBox.getBoundingClientRect().bottom-fr.top)):0;
   if(hb!==TOPI){TOPI=hb;DE.style.setProperty('--cover',hb+'px');dirtyDraw=true}
   const hbot=Math.round(hudBox.getBoundingClientRect().bottom);if(hbot!==HUDB){HUDB=hbot;DE.style.setProperty('--hudb',hbot+'px')}
   CAMH=!BLEED?0:CAMS==='top'?Math.max(0,parseFloat(getComputedStyle(hudBox,'::before').height)||0):Math.max(32,CAMS==='right'?insets().r:insets().l);
+  wallFit();
   const w=field.clientWidth;if(!w)return;
   const st=field.closest('.stage'),extra=st?st.offsetHeight-field.offsetHeight:0;
   const h=Math.round(Math.max(300,innerHeight-extra)),pxr=window.devicePixelRatio||1;
@@ -4851,7 +4862,7 @@ function pxTick(now){
   const due=!RM&&now-PX.last>=83,sigCh=sig!==PX.sig,force=PX.force;
   if(!due&&!sigCh&&!force)return;
   if(due)PX.last=now;PX.sig=sig;PX.force=false;
-  const t=RM?0:now/1000,Q=pxPal(t),Z=Q.Z;
+  const t=RM?0:now/1000,Q=pxPal(t),Z=Q.Z;PX.Q=Q;
   /* what moves: a moment (hurt, flash, level up, low light, boss, trial, finale) moves everything;
      sun glint, cloud shadow, fog and rain move the faces; night, snow, spores and crystals move the sky and the dish */
   const fast=Z.ht>0.01||Z.fl>0.01||Z.lvr>0.01||EV.lo>0.02||EV.bs>0.02||EV.tr>0.02||EV.fn>0.02,
@@ -4869,6 +4880,151 @@ function pxTick(now){
     else pxPill(s,Q,t,s.host.classList.contains('dn'),s.host.classList.contains('hv'));
     s.cx.putImageData(s.img,0,0);
   }
+}
+
+/* ---------- a phone held wide: the camera is set in a wall, an iron bracket stands out from it, and the lantern hangs from its tip ----------
+   Beside the picture (touch keys) the bracket sits in the side panel, on a canvas of its own; with a gamepad the picture runs edge to
+   edge, the bracket stands over it and the lantern lights the picture. Either way the lantern hangs on the same stretchy cord as on a
+   tall phone: tilt the phone and it swings toward the real ground, shake it and it lags behind, jerk it and it bounces on the chain.
+   The iron takes the colours of the stick's rim, so it follows the sky, the weather and the fight; it glows as bright as your light. */
+const WSPR=['.......K.......','......KLK......','......K.K......','.....KKLKK.....','...KKDDLDDKK...','..KLDDDLDDDDK..','.KLDDDDDDDDDDK.','KKKKKKKKKKKKKKK','.KGGGGGOGGGGGK.','.KGGGGOYOGGGGK.','.KGGGOYWYOGGGK.','.KGGOYWWWYOGGK.','.KGGOYWWWYOGGK.','.KGOYWWWWWYOGK.','.KGOYWWWWWYOGK.','.KGGOYWWWYOGGK.','.KGGGOYWYOGGGK.','.KGGGGODOGGGGK.','KKKKKKKKKKKKKKK','.KDDDDDDDDDDDK.','..KKDDDLDDDKK..','....KKKKKKK....','.......R.......','......RRR......','.....RRRRR.....','.....R.R.R.....'];
+const WMID=13.5,WROPE=12; /* the flame's row; the chain's length, in art pixels */
+let WSIDE='';
+const WL={cv:null,cx:null,art:null,ax:null,img:null,u:null,aw:0,ah:0,w:0,h:0,top:0,side:'',ks:0,pxr:0,e:16,r0:12,on:false,shape:null,sk:'',q:null,an:-1};
+/* the hole's size, from the camera's cut-out: a little bigger than the camera, as its position is a guess */
+const wallR0=iw=>Math.max(9,iw*0.36);
+
+/* the bracket in art pixels round the camera (0,0): a ring on the wall, an arm that rises and reaches out, a brace under it with
+   a scroll in the gap, a curl at the tip and a hook. s=1 reaches right (camera on the left), -1 reaches left. Ramp index per pixel:
+   0 outline .. 5 highlight, 6 rivet */
+function wallShape(R0,s){
+  const key=R0.toFixed(2)+'|'+s;if(WL.sk===key)return WL.shape;
+  const R1=R0+4.2,jA=-Math.round(R1+3.4),tip=Math.round(R1+29.4),M=new Map();
+  const put=(i,j,k)=>{i=Math.round(i);j=Math.round(j);if(Math.hypot(i,j)<R0)return;M.set(i+','+j,[i,j,k])};
+  const A=(i,j,k)=>put(s*i,j,k);
+  const bz=(i,j)=>bay(((i%4)+4)%4,((j%4)+4)%4);
+  const n=Math.ceil(R1);
+  for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const d=Math.hypot(i,j);if(d<R0||d>=R1)continue;
+    const nx=i/d,ny=j/d,t=(d-R0)/(R1-R0),l=(-nx-ny)*0.707,b=(t>0.5?l:-l)*0.5+0.5+(Math.abs(t-0.5)<0.22?0.18:0);
+    M.set(i+','+j,[i,j,Math.max(1,Math.min(5,Math.round(Math.min(1,Math.max(0,b))*5+(bz(i,j)-0.5)*0.9)))])}
+  for(const a of [-135,-45,45,135]){const r=(R0+R1)/2,ra=a*Math.PI/180,i=Math.round(Math.cos(ra)*r),j=Math.round(Math.sin(ra)*r);M.set(i+','+j,[i,j,6])}
+  const bar=(x0,y0,x1,y1)=>{const m=Math.ceil(Math.hypot(x1-x0,y1-y0)*2);for(let q=0;q<=m;q++){const x=x0+(x1-x0)*q/m,y=y0+(y1-y0)*q/m;
+    for(let a=0;a<2;a++)for(let b=0;b<2;b++)A(Math.round(x-0.5)+a,Math.round(y-0.5)+b,b?1:4)}};
+  const spiral=(cx,cy,rm,turns,k,dir)=>{for(let q=0;q<=200;q++){const f=q/200,a=dir*f*turns*TAU,r=0.5+(rm-0.5)*f;A(cx+Math.cos(a)*r,cy+Math.sin(a)*r,k)}};
+  bar(0.66*R1,-0.66*R1,R1+0.4,jA);
+  for(let i=Math.round(R1)-1;i<=tip+1;i++){A(i,jA-1,4);A(i,jA,3);A(i,jA+1,2)}
+  bar(0.85*R1,0.57*R1,tip-9,jA+2);
+  spiral(R1+8.4,jA+8,4.2,1.6,3,1);A(R1+8.4,jA+8,4);
+  spiral(tip+3,jA-3,2.6,1.2,3,-1);
+  for(let i=R1+3.4;i<tip-2;i+=6)A(i,jA-1,5);
+  A(tip,jA+2,2);
+  const out=[];
+  for(const [i,j] of M.values())for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i+di,y=j+dj;if(!M.has(x+','+y)&&Math.hypot(x,y)>=R0)out.push([x,y])}
+  for(const [i,j] of out)M.set(i+','+j,[i,j,0]);
+  WL.sk=key;WL.shape={px:[...M.values()],ti:s*tip,tj:jA+2,R0,R1};
+  return WL.shape;
+}
+/* the iron's colours: the stick's rim, darker and lighter; the rivets run gold in a trial and pulse red in a boss fight */
+function wallRamp(t){
+  const Q=PX.Q||pxPal(t),r0=Q.r0,r1=Q.r1,Z=Q.Z;
+  let rv=mixC(r1,TC.white,0.3);
+  if(Z.tr>0.05)rv=mixC(rv,EVC.gold,Z.tr*(RM?0.8:0.5+0.5*Math.sin(t*8)));
+  if(Z.bs>0.05)rv=mixC(rv,mixC(EVC.red,TC.white,0.25),Z.bs*(RM?0.8:0.55+0.45*Math.sin(t*8)));
+  return[mixC(r0,TC.black,0.6),mixC(r0,TC.black,0.35),r0,mixC(r0,r1,0.5),r1,mixC(r1,TC.white,0.3),rv];
+}
+/* the lantern itself, turned with the end of the chain; the flame's tip wavers. Painted once per brightness and flame
+   (K device pixels to its pixel, ds device pixels to the context's unit) and reused while it swings */
+const wallFlame=(e,t)=>RM||e<=0.01?0:[0,1,0,-1,0,0,1,-1][Math.floor(t*7+Math.sin(t*2.3)*2)&7];
+function wallLantern(c,x,y,a,q,e,t,ds){
+  const sh=wallFlame(e,t),K=Math.max(1,Math.round(q*ds)),eb=Math.round(e*24),key=eb+'|'+sh+'|'+K;
+  if(WL.lk!==key){WL.lk=key;const L=WL.ls||(WL.ls=document.createElement('canvas')),lc=L.getContext('2d'),m0=eb/24;
+    L.width=15*K;L.height=WSPR.length*K;lc.clearRect(0,0,L.width,L.height);
+    for(let j=0;j<WSPR.length;j++){let row=WSPR[j];
+      if(sh&&(j===9||j===10)){const m=row.slice(2,13);row='.K'+(sh>0?'G'+m.slice(0,10):m.slice(1)+'G')+'K.'}
+      for(let i=0;i<row.length;i++){const p=LPAL[row[i]];if(!p)continue;const m=p===LPAL.R?Math.max(0.6,m0):m0;
+        lc.fillStyle=`rgb(${Math.round(p[0][0]+(p[1][0]-p[0][0])*m)},${Math.round(p[0][1]+(p[1][1]-p[0][1])*m)},${Math.round(p[0][2]+(p[1][2]-p[0][2])*m)})`;
+        lc.fillRect(i*K,j*K,K,K)}}}
+  c.save();c.translate(x,y);c.rotate(-a);c.imageSmoothingEnabled=Math.abs(a)>0.02;
+  c.drawImage(WL.ls,-7.5*q,0,15*q,WSPR.length*q);c.restore();
+}
+/* a soft bloom round the lit body */
+function wallBloom(c,x,y,a,q){const e=LNT.e;if(e<=0.01)return;
+  const bx=x+Math.sin(a)*WMID*q,by=y+Math.cos(a)*WMID*q,br=26+16*LNT.k,g=c.createRadialGradient(bx,by,0,bx,by,br);
+  g.addColorStop(0,`rgba(255,214,150,${0.45*e})`);g.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=g;c.fillRect(bx-br,by-br,br*2,br*2)}
+/* the chain, art pixel by art pixel along the rope, through the callback */
+function wallChain(N,toArt,plot){
+  if(!N)return;let k=0,lx=1e9,ly=1e9;
+  for(let j=0;j<LSEG;j++){const a=N[j],b=N[j+1],dx=b.x-a.x,dy=b.y-a.y,st=Math.max(1,Math.ceil(Math.hypot(dx,dy)*3));
+    for(let s=0;s<st;s++){const [x,y]=toArt(a.x+dx*s/st,a.y+dy*s/st);if(x===lx&&y===ly)continue;lx=x;ly=y;plot(x,y,(k>>0)&1?4:2);k++}}
+}
+
+/* with the keys beside the picture: size the canvas to the side panel the camera is on */
+function wallFit(){
+  const on=!!WSIDE&&!BLEED;
+  if(on!==WL.on){WL.on=on;DE.classList.toggle('wall',on);WL.an=-1}
+  if(!on)return;
+  if(!WL.cv){WL.cv=$('wall');WL.cx=WL.cv.getContext('2d');WL.art=document.createElement('canvas');WL.ax=WL.art.getContext('2d')}
+  const fr=field.getBoundingClientRect(),top=Math.max(0,HUDB),iw=Math.max(32,WSIDE==='right'?insets().r:insets().l);
+  const w=Math.max(40,Math.floor(WSIDE==='left'?fr.left-6:innerWidth-fr.right-6)),h=Math.max(40,Math.round(innerHeight-top));
+  WL.e=Math.max(10,iw/2);WL.r0=wallR0(iw);
+  if(w===WL.w&&h===WL.h&&top===WL.top&&KS===WL.ks&&PXR===WL.pxr&&WSIDE===WL.side)return;
+  WL.w=w;WL.h=h;WL.top=top;WL.ks=KS;WL.pxr=PXR;WL.side=WSIDE;WL.an=-1;
+  const cv=WL.cv;cv.width=Math.round(w*PXR);cv.height=Math.round(h*PXR);
+  Object.assign(cv.style,{width:w+'px',height:h+'px',top:top+'px',left:WSIDE==='left'?'0px':'auto',right:WSIDE==='right'?'0px':'auto'});
+  WL.aw=Math.ceil(cv.width/KS);WL.ah=Math.ceil(cv.height/KS);WL.art.width=WL.aw;WL.art.height=WL.ah;
+  WL.img=WL.ax.createImageData(WL.aw,WL.ah);WL.u=new Uint32Array(WL.img.data.buffer);
+}
+/* every frame: swing the lantern, then draw the glow, the bracket, the chain and the lantern on the panel */
+function wallTick(now){
+  if(!WL.on||!WL.u||document.hidden)return;
+  const dt=clamp(anim-LNT.last,0,0.05);LNT.last=anim;
+  const q=KS/PXR,t=RM?0:now/1000,s=WSIDE==='left'?1:-1,u=WL.u,aw=WL.aw,ah=WL.ah,cv=WL.cv,offX=WSIDE==='left'?0:cv.width-aw*KS;
+  const ci=Math.floor(((WSIDE==='left'?WL.e*PXR:cv.width-WL.e*PXR)-offX)/KS),cj=Math.floor((innerHeight/2-WL.top)*PXR/KS);
+  const sh=wallShape(WL.r0*PXR/KS,s);
+  /* the cord's physics in the panel's own css pixels */
+  const B={q,cx:(offX+(ci+sh.ti+0.5)*KS)/PXR,cy:(cj+sh.tj+0.5)*KS/PXR,L:WROPE*q,key:'wall'+WSIDE,w:WL.w,h:WL.h};
+  ropeStep(B,dt);lnLight();
+  const N=LNT.n,E=N[LSEG];
+  /* nothing visible moved (standing still, or paused): leave the canvas as it is */
+  const sig=Math.round(LNT.e*24)+'|'+wallFlame(LNT.e,t)+'|'+ci+','+cj;
+  if(WL.an>=0&&WL.q===PX.Q&&WL.sig===sig&&Math.abs(E.x-WL.lx)+Math.abs(E.y-WL.ly)<0.2&&Math.abs(LNT.a-WL.la)<0.004)return;
+  WL.an=1;WL.q=PX.Q;WL.sig=sig;WL.lx=E.x;WL.ly=E.y;WL.la=LNT.a;
+  const toArt=(x,y)=>[Math.floor((x*PXR-offX)/KS),Math.floor(y*PXR/KS)];
+  u.fill(0);
+  const pal=wallRamp(t).map(c=>pkC(c)),set=(x,y,c)=>{if(x>=0&&y>=0&&x<aw&&y<ah)u[y*aw+x]=c};
+  /* the warm light on the wall, in dithered steps like the rest of the art */
+  if(LNT.e>0.01){const [gi,gj]=toArt(E.x+Math.sin(LNT.a)*WMID*q,E.y+Math.cos(LNT.a)*WMID*q),R=(46+22*PC.night)*(0.65+0.35*LNT.k),amp=LNT.e*(0.34+0.22*PC.night)/0.06,R2=R*R;
+    if(!WL.gt){WL.gt=[];for(let i=0;i<16;i++)WL.gt.push(pkC([255,168,78],Math.round(Math.min(0.9,i*0.06)*255)))}
+    for(let y=Math.max(0,Math.floor(gj-R));y<=Math.min(ah-1,gj+R);y++){const dy=y-gj,row=y*aw;for(let x=Math.max(0,Math.floor(gi-R));x<=Math.min(aw-1,gi+R);x++){
+      const dx=x-gi,d2=dx*dx+dy*dy;if(d2>=R2)continue;const f=1-Math.sqrt(d2)/R,lv=Math.floor(f*f*amp+BAY[(y&3)*4+(x&3)]);if(lv>0)u[row+x]=WL.gt[lv>15?15:lv]}}}
+  for(const [i,j,k] of sh.px)set(ci+i,cj+j,pal[k]);
+  const R0=sh.R0,n=Math.ceil(R0),BLK=pkC([0,0,0]);
+  for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++)if(Math.hypot(i,j)<R0)set(ci+i,cj+j,BLK);
+  const ch=[];wallChain(N,toArt,(x,y,k)=>ch.push([x,y,k]));
+  for(const [x,y] of ch)for(const [dx,dy] of [[1,0],[-1,0]])set(x+dx,y+dy,pal[0]);
+  for(const [x,y,k] of ch)set(x,y,pal[k]);
+  WL.ax.putImageData(WL.img,0,0);
+  const c=WL.cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=false;c.drawImage(WL.art,offX,0,aw*KS,ah*KS);
+  c.setTransform(PXR,0,0,PXR,0,0);wallBloom(c,E.x,E.y,LNT.a,q);wallLantern(c,E.x,E.y,LNT.a,q,LNT.e,t,PXR);
+}
+/* with a gamepad the picture runs under the camera: the same bracket, drawn over the picture on the game's own pixel grid */
+function camWall(G){
+  const q=G.q,sh=G.sh,ox=OFX+G.ci*q,oy=OFY+G.cj*q,t=RM?0:performance.now()/1000;
+  /* a dark spot round the camera so the hole sits in shadow */
+  const R=sh.R0*q+22,cx=G.kx,cy=G.ky;let g=ux.createRadialGradient(cx,cy,0,cx,cy,R);const t0=sh.R0*q/R;g.addColorStop(0,'#000');
+  for(let i=0;i<=6;i++){const v=i/6,e=v*v*(3-2*v);g.addColorStop(t0+(1-t0)*v,`rgba(0,0,0,${(0.85*(1-e)+(i?0:0.15)).toFixed(3)})`)}
+  ux.fillStyle=g;ux.fillRect(cx-R,cy-R,R*2,R*2);
+  const pal=wallRamp(t).map(rgbC);
+  if(!WL.bc)WL.bc=document.createElement('canvas');
+  let x0=0,y0=0,x1=0,y1=0;for(const [i,j] of sh.px){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+  const bk=WL.sk+'|'+pal[0]+pal[3]+pal[6];
+  if(WL.bk!==bk){WL.bk=bk;const b=WL.bc;b.width=x1-x0+1;b.height=y1-y0+1;const bc=b.getContext('2d');bc.clearRect(0,0,b.width,b.height);
+    for(const [i,j,k] of sh.px){bc.fillStyle=pal[k];bc.fillRect(i-x0,j-y0,1,1)}}
+  ux.imageSmoothingEnabled=false;ux.drawImage(WL.bc,ox+x0*q,oy+y0*q,(x1-x0+1)*q,(y1-y0+1)*q);
+  const ch=[];wallChain(LNT.n,(x,y)=>[Math.floor((x-OFX)/q),Math.floor((y-OFY)/q)],(x,y,k)=>ch.push([x,y,k]));
+  ux.fillStyle=pal[0];for(const [x,y] of ch){ux.fillRect(OFX+(x-1)*q,OFY+y*q,q+0.05,q+0.05);ux.fillRect(OFX+(x+1)*q,OFY+y*q,q+0.05,q+0.05)}
+  for(const [x,y,k] of ch){ux.fillStyle=pal[k];ux.fillRect(OFX+x*q,OFY+y*q,q+0.05,q+0.05)}
+  wallBloom(ux,G.x,G.y,LNT.a,q);wallLantern(ux,G.x,G.y,LNT.a,q,LNT.e,t,DPR);
 }
 
 }
