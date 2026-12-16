@@ -54,13 +54,22 @@ Each region has its own puzzle:
 
 The land also holds:
 - 42 stone lanterns
-- 41 treasure chests, six of them hidden behind cracked rocks and ice walls
+- 42 treasure chests, six of them hidden behind cracked rocks and ice walls, and one you can only reach by swimming
 - 8 pages of the night watcher's journal
 - 49 pots to smash
 - a hot spring
 - 27 stamps to collect
 
 You can fly between lit lanterns from the map. Progress is saved automatically.
+
+### Horses, the river and the boat
+
+A river rises from a spring north of the Meadow, runs south through the Meadow, then turns east past the Old Capital and the Star Crater and out to sea. Roads cross it on wooden bridges.
+
+- **The boat:** the ferryman at the jetty below the rapids lends you his boat. Push the joystick (or the arrow keys) to row, and press A or X for a strong stroke. The current carries you downstream, so going with it is much quicker than going against it. Press A at the bank to step ashore. The boat slips under the bridges and stays where you leave it; if you leave it far away, the ferryman brings it back to the jetty. Above the rapids the stream is too shallow for it.
+- **Swimming:** the otter on the island in the river's wide pool teaches you to swim. After that you can swim anywhere in the river. You move more slowly, the current pushes you along, and A gives a strong stroke. You can't fight in the water, but you can still cast spells. A chest on a sandbar in the spring pool can only be reached by swimming.
+- **Horses:** the village's chestnut horse is yours from the start: walk up to it and press A. On horseback you are much faster, and you can still fight and cast. Press X to get down; the horse waits where you leave it and shows on the map. Horses won't go into caves, temples, water or onto the sky bridges. If you fly to a lantern on horseback, the horse comes too, unless the lantern is somewhere a horse can't go.
+- **The white horse:** north of the Star Crater a shy white horse grazes. Run at it, dodge or fight near it and it bolts. Stand still and it comes over to you; then press A to tame it. It is faster than the chestnut.
 
 ### Day, night and weather
 
@@ -100,6 +109,8 @@ On a phone or tablet, just rotate the device. On a computer, press **R** to swit
 | Attack (hold to charge) | A | J, E or Space / left mouse button | A or RT |
 | Cast spell | B | K / right mouse button (aims at the pointer) | X or RB, aim with the right stick |
 | Dodge | X | L or Shift | B or LT |
+| Ride, board the boat, step ashore | A beside a horse, the boat or the bank | J, E or Space | A or RT |
+| Get off the horse; row harder | X | L or Shift | B or LT |
 | Switch spell | Y | I or Q (U goes back) | Y (LB goes back) |
 | Tall / wide view | rotate the device | R | R3 |
 | Map, pause | on-screen buttons | M, P | Back, Start |
@@ -116,7 +127,7 @@ On a phone that can vibrate (Android with Chrome, for example), the game gives h
 
 - **Controls:** a key gives a short tap when you press it. The joystick ticks when you touch it and clicks like a notch when the knob reaches the rim and as it passes each of the eight directions.
 - **Fighting:** swings, hits, critical hits, kills, charged attacks, perfect dodges, parries and spells each have their own pattern. Getting hurt is a hard jolt. A guardian's roar and a boss falling are the strongest.
-- **Ground:** each stride ticks with the feel of the ground underfoot: soft on grass, grainy on sand, crunchy on snow and leaves, sharp on stone, hollow on wooden bridges, sloshing in shallow water, squelching in the marsh, glassy on the star bridge and slick on ice. Stepping onto a new kind of ground gives a firmer first step.
+- **Ground:** each stride ticks with the feel of the ground underfoot: soft on grass, grainy on sand, crunchy on snow and leaves, sharp on stone, hollow on wooden bridges, sloshing in shallow water, squelching in the marsh, glassy on the star bridge and slick on ice. Stepping onto a new kind of ground gives a firmer first step. On horseback you feel the hooves instead, a double beat at a gallop; swimming has a slow, soft stroke, and the oars give a pull with each stroke.
 - **Events:** lighting a lamp, finding an ember, opening a chest, levelling up, earning a stamp, a gate opening, thunder, turning the screen and the dawn all have their own pattern. When your light runs low, a slow heartbeat warns you.
 
 Stronger feedback is never cut off by weaker feedback, so a footstep can't interrupt a hit. Turn vibration on or off with the Vibration switch on the title screen or in the pause menu; the choice is remembered. Browsers block vibration in pages embedded from another site, and iPhones don't offer it to web pages.
