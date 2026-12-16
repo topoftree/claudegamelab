@@ -3573,45 +3573,79 @@ function dawnTint(){
 }
 
 /* ---------- fullscreen on a phone held tall: a lantern hangs from the front camera, and its glow is your light ---------- */
-const LNT={a:0,v:0,last:0,k:1,e:1};
+const LNT={a:0,last:0,k:1,e:1,n:null,side:'',h0:0};
 const LSPR=['.....K.....','....KLK....','..KKDLDKK..','.KDDDLDDDK.','KDDDDDDDDDK','KGGGGOGGGGK','KGGGOYOGGGK','KGGOYWYOGGK','KGOYWWWYOGK','KGOYWWWYOGK','KGGOYWYOGGK','KGGGODOGGGK','KDDDDDDDDDK','.KKDDLDDKK.','.....R.....','....RRR....','....R.R....'];
 const LPAL={K:[[38,24,20],[38,24,20]],D:[[96,62,36],[122,80,44]],L:[[140,100,58],[204,152,86]],G:[[52,36,30],[176,88,38]],O:[[64,42,30],[226,128,48]],Y:[[82,56,38],[255,196,96]],W:[[98,74,52],[255,246,206]],R:[[150,48,40],[206,64,52]]};
 const LMID=8.5; /* the flame's row, where the light comes from */
 /* held tall it hangs in the gap between the two halves of the HUD, its foot level with the HUD's bottom;
    held wide the camera is at the middle of a side, and it hangs from there */
-function lnGeo(){const q=KS/PXR,r0=Math.max(11,CAMH*0.4),e=Math.max(10,CAMH/2);let cx,cy,L;
+function lnBase(){const q=KS/PXR,r0=Math.max(11,CAMH*0.4),e=Math.max(10,CAMH/2);let cx,cy,L;
   if(CAMS==='left'||CAMS==='right'){cx=CAMS==='left'?e:W-e;cy=H/2;L=r0+q*4+44}
   else{cx=W/2;cy=e;L=Math.max(r0+q*4+12,TOPI-cy-LSPR.length*q-2)}
-  return{q,cx,cy,r0,L,x:cx+Math.sin(LNT.a)*L,y:cy+Math.cos(LNT.a)*L}}
-/* how far it may swing: never up past the edge the camera sits on */
+  return{q,cx,cy,r0,L}}
+/* where the cord ends, which is where the lantern's hook is */
+function lnGeo(){const B=lnBase(),t=LNT.n&&LNT.n[LSEG];B.x=t?t.x:B.cx+Math.sin(LNT.a)*B.L;B.y=t?t.y:B.cy+Math.cos(LNT.a)*B.L;return B}
+/* with reduced motion it simply hangs straight, never up past the edge the camera sits on */
 const lnRange=()=>CAMS==='left'?[-0.15,2.4]:CAMS==='right'?[-2.4,0.15]:[-1.45,1.45];
 /* which way is down, from the phone's tilt: the lantern always hangs toward the real ground */
-const GRAV={a:0,ok:false,kick:0};
+const GRAV={a:0,m:1,ok:false,ax:0,ay:0,at:-1e9};
 /* a vector in the phone's own frame (x to its right, y to its top) turned into the screen as it is shown now (x right, y down) */
 function toScreen(dx,dy){const t=(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:typeof window.orientation==='number'?window.orientation:0)*Math.PI/180;
   return[dx*Math.cos(t)-dy*Math.sin(t),-dx*Math.sin(t)-dy*Math.cos(t)]}
 addEventListener('deviceorientation',ev=>{if(ev.beta==null||ev.gamma==null)return;
-  const b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,[sx,sy]=toScreen(Math.cos(b)*Math.sin(g),-Math.sin(b));
-  if(Math.hypot(sx,sy)<0.3)return; /* lying flat: keep the last way down */
+  const b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,[sx,sy]=toScreen(Math.cos(b)*Math.sin(g),-Math.sin(b)),m=Math.hypot(sx,sy);
+  GRAV.m=m;if(m<0.3)return; /* lying flat: keep the last way down */
   GRAV.a=Math.atan2(sx,sy);GRAV.ok=true});
-/* shake the phone and the lantern lags behind, as a real one would: the hook moves, the lantern swings the other way */
-addEventListener('devicemotion',ev=>{const A=ev.acceleration;if(!BLEED||RM||!A||A.x==null||A.y==null)return;
-  let [ax,ay]=toScreen(A.x,A.y);const m=Math.hypot(ax,ay);if(m<0.4)return;if(m>30){ax*=30/m;ay*=30/m}
-  const dt=clamp((ev.interval||16)/1000,0.005,0.05);
-  LNT.v-=(ax*Math.cos(LNT.a)-ay*Math.sin(LNT.a))*2.4*dt;GRAV.kick+=m*dt});
+/* how the phone itself is being moved: shaken, jerked up or down */
+addEventListener('devicemotion',ev=>{const A=ev.acceleration;if(!A||A.x==null||A.y==null)return;
+  let [ax,ay]=toScreen(A.x,A.y);const m=Math.hypot(ax,ay);if(m<0.3){ax=ay=0}else if(m>30){ax*=30/m;ay*=30/m}
+  GRAV.ax=ax;GRAV.ay=ay;GRAV.at=performance.now()});
 /* how far down the lantern reaches, so the boss bar and the toasts can sit under it */
 let LBOT=0;
-function lnBottom(){const G=lnGeo();return Math.ceil(G.cy+G.L+LSPR.length*G.q+4)}
+function lnBottom(){const B=lnBase();return Math.ceil(B.cy+B.L+LSPR.length*B.q+4)}
 const topC=()=>BLEED&&TOPI?Math.max(TOPI,LBOT):TOPI;
+/* the cord is a real rope: a row of light knots, the heavy lantern at the end, linked by stretchy links that pull but never push.
+   It sags when it goes slack, stretches a little under the lantern's weight and springs back when jerked */
+const LSEG=8,LROPE=0.05,LSTRETCH=0.08;
+function ropeStep(B,dt){
+  let n=LNT.n;
+  const reset=!n||LNT.side!==CAMS||Math.hypot(n[0].x-B.cx,n[0].y-B.cy)>6||n.some(p=>!(p.x>-1&&p.x<W+1&&p.y>-1&&p.y<H+1));
+  if(reset){LNT.side=CAMS;n=LNT.n=[];for(let i=0;i<=LSEG;i++){const x=B.cx+Math.sin(LNT.a)*B.L*i/LSEG,y=B.cy+Math.cos(LNT.a)*B.L*i/LSEG;n.push({x,y,px:x,py:y})}LNT.h0=0}
+  n[0].x=n[0].px=B.cx;n[0].y=n[0].py=B.cy;
+  if(RM){const [r0,r1]=lnRange(),a=GRAV.ok?clamp(GRAV.a,r0,r1):0;LNT.a=a;
+    for(let i=1;i<=LSEG;i++){const p=n[i];p.x=p.px=B.cx+Math.sin(a)*B.L*i/LSEG;p.y=p.py=B.cy+Math.cos(a)*B.L*i/LSEG}return}
+  if(dt<=0)return;
+  /* gravity as strong as before (a slow, heavy swing), along the real way down */
+  const g=10*B.L*(GRAV.ok?Math.max(0.55,GRAV.m):1),ga=GRAV.ok?GRAV.a:0,gx=Math.sin(ga)*g,gy=Math.cos(ga)*g;
+  /* moving the phone pushes everything the other way, a little more than life so it shows */
+  const fresh=performance.now()-GRAV.at<120,ps=-(g/9.8)*1.6,Ax=fresh?GRAV.ax*ps:0,Ay=fresh?GRAV.ay*ps:0;
+  /* a breeze, and a lean against the hero's run */
+  const wx=(0.05*Math.sin(anim*1.2)-clamp((P.vx||0)*0.0016,-0.3,0.3))*g;
+  const rest=B.L/(1+LSTRETCH)/LSEG,al=LSTRETCH*B.L/(1+LSTRETCH)/(LSEG*g),T=n[LSEG];
+  /* a hit jolts it sideways and bounces it on its cord */
+  if(S.shake>0){const k=Math.min(6,S.shake)*dt*6*B.L,j=rand(-1,1)*k,b=rand(-0.3,0.6)*k,h=LNT.h0||dt/10;
+    T.px-=(Math.cos(LNT.a)*j+Math.sin(LNT.a)*b)*h;T.py-=(-Math.sin(LNT.a)*j+Math.cos(LNT.a)*b)*h}
+  const SUB=10,h=dt/SUB,vk=LNT.h0?h/LNT.h0:1;LNT.h0=h;
+  for(let s=0;s<SUB;s++){
+    for(let i=1;i<=LSEG;i++){const p=n[i],last=i===LSEG,c=1-(last?1.3:4)*h,f=(s?1:vk)*c;
+      const vx=(p.x-p.px)*f,vy=(p.y-p.py)*f;p.px=p.x;p.py=p.y;
+      p.x+=vx+(gx+Ax+(last?wx:0))*h*h;p.y+=vy+(gy+Ay)*h*h}
+    const at=al/(h*h);
+    for(let i=0;i<LSEG;i++){const a=n[i],b=n[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),C=d-rest;if(C<=0||d<1e-6)continue;
+      const wa=i?1/LROPE:0,wb=i+1===LSEG?1:1/LROPE,dl=C/(wa+wb+at),nx=dx/d,ny=dy/d;
+      a.x+=wa*dl*nx;a.y+=wa*dl*ny;b.x-=wb*dl*nx;b.y-=wb*dl*ny}
+    /* the screen's edges are walls */
+    for(let i=1;i<=LSEG;i++){const p=n[i];p.x=clamp(p.x,1,W-1);p.y=clamp(p.y,1,H-1)}
+  }
+  /* the lantern turns with the end of the cord, a touch slower than the cord itself */
+  const U=n[LSEG-2],ta=Math.atan2(T.x-U.x,T.y-U.y);let da=ta-LNT.a;da=Math.atan2(Math.sin(da),Math.cos(da));
+  LNT.a+=da*Math.min(1,dt*14);
+}
 /* with the world: swing it, and let its warm light fall on the picture */
 function lanternTick(){
   if(!BLEED||TOPI<=0)return;
   const dt=clamp(anim-LNT.last,0,0.05);LNT.last=anim;
-  /* a spring back to hanging straight, a lean against the hero's run, a jolt when the screen shakes */
-  const [r0,r1]=lnRange(),down=GRAV.ok?clamp(GRAV.a,r0,r1):0;
-  const tgt=RM?down:down+0.05*Math.sin(anim*1.2)-clamp((P.vx||0)*0.0016,-0.3,0.3);
-  if(RM){LNT.a=tgt;LNT.v=0}
-  else if(dt>0){LNT.v+=((tgt-LNT.a)*10-LNT.v*1.4)*dt;if(S.shake>0)LNT.v+=rand(-1,1)*Math.min(6,S.shake)*dt*12;LNT.a=clamp(LNT.a+LNT.v*dt,r0,r1)}
+  ropeStep(lnBase(),dt);
   /* as bright as your light; when it runs low the flame gutters, and it goes dark when the light is gone */
   const lk=S.state==='faint'?0:clamp(S.light/maxL(),0,1);
   let fl=1;if(lk>0&&lk<0.25&&!RM)fl=0.45+0.55*Math.abs(Math.sin(anim*9.3)*Math.sin(anim*3.7+1));
@@ -3634,8 +3668,10 @@ function camGlow(){
   const ring=(r,c)=>{ux.fillStyle=c;const n=Math.ceil(TAU*r/q*1.6);for(let i=0;i<n;i++){const t=i/n*TAU;ux.fillRect(sx(G.cx+Math.cos(t)*r),sy(G.cy+Math.sin(t)*r),q,q)}};
   const r1=G.r0+1,r2=r1+q;ring(r2,'#6e4c28');ring(r1,'#b4844c');
   /* the cord, art pixel by art pixel */
-  const ca=Math.sin(LNT.a),cb=Math.cos(LNT.a);let n=0;
-  for(let d=r2+q;d<G.L;d+=q*0.7,n++){ux.fillStyle=(n>>1)&1?'#7c5a40':'#5c4434';ux.fillRect(sx(G.cx+ca*d),sy(G.cy+cb*d),q,q)}
+  const ca=Math.sin(LNT.a),cb=Math.cos(LNT.a),N=LNT.n;
+  if(N){let k=0;const rr=r2+q;
+    for(let j=0;j<LSEG;j++){const a=N[j],b=N[j+1],dx=b.x-a.x,dy=b.y-a.y,st=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(q*0.7)));
+      for(let s=0;s<st;s++){const x=a.x+dx*s/st,y=a.y+dy*s/st;if(Math.hypot(x-G.cx,y-G.cy)<rr)continue;ux.fillStyle=(k>>1)&1?'#7c5a40':'#5c4434';k++;ux.fillRect(sx(x),sy(y),q,q)}}}
   /* a soft bloom round the lit body */
   const e=LNT.e;
   if(e>0.01){const bx=G.x+ca*LMID*q,by=G.y+cb*LMID*q,br=18+12*LNT.k;g=ux.createRadialGradient(bx,by,0,bx,by,br);
