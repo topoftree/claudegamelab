@@ -39,8 +39,8 @@
 <style>
 :root{color-scheme:dark;--deep:#07061a;--ink:#efebff;--dim:#aaa3d8;--acc:#e2ff57;--warm:#ffc46b;--sh:#3d3570;--disp:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;--pix:"Silkscreen","Noto Sans SC",monospace}
 *{box-sizing:border-box;min-width:0}
-html{height:100%}
-body{margin:0;min-height:100%;background:#100d26;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html{height:100%;overscroll-behavior:none}
+body{margin:0;min-height:100%;overscroll-behavior:none;background:#100d26;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;font-weight:700;cursor:pointer;border:0;min-height:44px;min-width:44px;padding:0 16px;background:none;color:inherit}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
@@ -120,7 +120,7 @@ html.fs .hud{padding-top:8px}
 @media (pointer:coarse) and (orientation:landscape){.pxbg{display:none}}
 html.pad .pxbg{display:none}
 /* on the screen */
-.ov{position:absolute;inset:0;display:grid;place-content:safe center;justify-items:center;gap:12px;padding:22px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 50%,#0b092066,#0b0920e6 75%)}
+.ov{position:absolute;inset:0;display:grid;place-content:safe center;justify-items:center;gap:12px;padding:22px;text-align:center;overflow:auto;overscroll-behavior:contain;background:radial-gradient(circle at 50% 50%,#0b092066,#0b0920e6 75%)}
 .ov[hidden]{display:none}
 .ov h2{font:400 clamp(36px,6vw,54px)/1.05 var(--disp);letter-spacing:.04em;margin:0}
 .ov h3{font:400 24px/1.2 var(--disp);letter-spacing:.04em;margin:10px 0 0;color:var(--warm)}
@@ -294,22 +294,42 @@ html[lang=en] body:has(#ovStart:not([hidden])) .goal{display:none}
   .ab{--k:min(60px,14.6vw)}
   .mid .pill{min-height:48px}
 }
-/* a phone held wide without a gamepad: the stick and the keys stand beside the picture, never on it */
+/* a phone held wide without a gamepad: the picture takes the whole height in the middle;
+   the HUD, the small buttons, the stick and the keys stand in the two side columns, close to the screen's edges, never on it */
 @media (pointer:coarse) and (orientation:landscape){
-  html:not(.pad){--kw:165px;--side:calc(var(--kw) + 26px)}
-  html:not(.pad) .glass{background:#100d26}
-  html:not(.pad) .field{margin:0 calc(var(--side) + env(safe-area-inset-right,0px)) 0 calc(var(--side) + env(safe-area-inset-left,0px));box-shadow:0 0 0 2px #2a2458,0 0 0 5px #0b0920}
+  html:not(.pad){--kw:152px;--ep:8px;--el:max(var(--ep),env(safe-area-inset-left,0px));--er:max(var(--ep),env(safe-area-inset-right,0px));--sl:calc(var(--kw) + 10px + var(--el));--sr:calc(var(--kw) + 10px + var(--er))}
+  html:not(.pad) .glass{background:#100d26;border-bottom:0}
+  html:not(.pad) .field{margin:0 var(--sr) 0 var(--sl);box-shadow:0 0 0 2px #2a2458,0 0 0 5px #0b0920}
   html.fs:not(.pad) .stage{padding-left:0;padding-right:0;background:none}
-  html:not(.pad) .deck{--u:40px;top:var(--hudb,0px);grid-template-columns:calc(var(--kw)/2) calc(var(--kw)/2) 1fr calc(var(--kw)/2) calc(var(--kw)/2);grid-template-rows:auto auto 1fr auto;grid-template-areas:"m1 m3 . m2 m4" "m5 m5 . . ." ". . . . ." "pad pad . ab ab";align-items:start;gap:0 8px;padding:12px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  /* the HUD: place and goal on the left, light and counts on the right */
+  html:not(.pad) .hud,html[lang=en]:not(.pad) body:has(#ovStart:not([hidden])) .hud{position:absolute;top:0;left:0;right:0;z-index:6;min-height:0;background:none;border-bottom:0;pointer-events:none;
+    grid-template-columns:var(--kw) minmax(0,1fr) var(--kw);grid-template-areas:"w . m" "g . j" "v . s" "c . e";gap:5px 0;align-items:center;
+    padding:max(8px,env(safe-area-inset-top,0px)) var(--er) 4px var(--el)}
+  html:not(.pad) #where{font-size:18px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  html:not(.pad) .goal{align-self:start;font-size:12px;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  html:not(.pad) .lvl,html:not(.pad) #where,html:not(.pad) .goal,html:not(.pad) .clk{justify-self:start}
+  html:not(.pad) .lamp,html:not(.pad) .jar,html:not(.pad) .shd,html:not(.pad) .pips{justify-self:end}
+  html:not(.pad) .lamp{width:100%}
+  html:not(.pad) .clk{font-size:11px;gap:5px;white-space:normal;line-height:1.25}
+  html:not(.pad) .jar .c{padding:3px 3px 3px 2px;gap:4px}
+  html:not(.pad) .jar .c b{font-size:14px}
+  html:not(.pad) .pips{flex-wrap:wrap;justify-content:flex-end;row-gap:5px}
+  html:not(.pad) .ems{gap:4px}html:not(.pad) .ems i{width:8px;height:13px}
+  /* the small buttons under the HUD, the stick and the keys at the bottom corners */
+  html:not(.pad) .deck{--u:40px;top:var(--hudb,0px);grid-template-columns:calc((var(--kw) - 8px)/2) calc((var(--kw) - 8px)/2) 1fr calc((var(--kw) - 8px)/2) calc((var(--kw) - 8px)/2);grid-template-rows:auto auto 1fr auto;grid-template-areas:"m1 m3 . m2 m4" "m5 m5 . . ." ". . . . ." "pad pad . ab ab";align-items:start;gap:0 8px;padding:8px var(--er) max(8px,env(safe-area-inset-bottom,0px)) var(--el)}
   html:not(.pad) .mid{display:contents}
   html:not(.pad) #bMap{grid-area:m1}html:not(.pad) #bSound{grid-area:m3}html:not(.pad) #bPause{grid-area:m2}html:not(.pad) #bFull{grid-area:m4}html:not(.pad) #bInst{grid-area:m5}
   html:not(.pad) .mid .pill{opacity:1;margin-bottom:8px;max-width:none;padding:0 6px}
-  html:not(.pad) .stick{justify-self:center;align-self:end;margin-bottom:10px;opacity:1}
-  html:not(.pad) .ab{--k:50px;justify-self:center;align-self:end;opacity:1}
+  html:not(.pad) .stick{justify-self:start;align-self:end;margin:0 0 2px 2px;opacity:1}
+  html:not(.pad) .ab{--k:46px;justify-self:end;align-self:end;opacity:1}
+  html[lang=en]:not(.pad) .key small{font-size:8px;top:calc(var(--k)*.63)}
+  html[lang=en]:not(.pad) .key small.long{transform:scale(.9)}
   html:not(.pad) .dlg{width:calc(100% - 24px);min-width:0}
   html:not(.pad) .ov{padding-bottom:22px}
   html:not(.pad) body:has(.field>.ov:not([hidden])) .stick,html:not(.pad) body:has(.field>.ov:not([hidden])) .ab{visibility:visible}
 }
+/* a thumb that lands just beside the stick still takes it */
+.stick::after{content:"";position:absolute;inset:-12px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -4364,6 +4384,24 @@ field.addEventListener('pointerup',pup);field.addEventListener('pointercancel',p
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.button===0)attackRelease()});
 field.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ptr.on=false});
 field.addEventListener('contextmenu',e=>e.preventDefault());
+/* no pull-down-to-refresh and no rubber-band page: a drag drives the game, and only a panel that can still scroll that way (help, map, shop) scrolls */
+const tY=new Map();
+const canScroll=(el,dy)=>{for(let e=el;e&&e.nodeType===1;e=e.parentElement){
+  const root=e===document.scrollingElement||e===document.body||e===DE,o=root?'auto':getComputedStyle(e).overflowY;
+  if(!/auto|scroll/.test(o))continue;
+  const top=root?(window.scrollY||0):e.scrollTop,max=root?Math.max(0,document.scrollingElement.scrollHeight-innerHeight):e.scrollHeight-e.clientHeight;
+  if(max>1&&(dy>0?top>0.5:top<max-0.5))return true;
+  if(root)break}
+  return false};
+document.addEventListener('touchstart',e=>{for(const t of e.changedTouches)tY.set(t.identifier,t.clientY)},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!e.cancelable)return;
+  let ok=e.touches.length===1;
+  for(const t of e.changedTouches){const y0=tY.get(t.identifier),dy=y0===undefined?0:t.clientY-y0;tY.set(t.identifier,t.clientY);
+    if(ok&&!(dy!==0&&canScroll(t.target,dy)))ok=false}
+  if(!ok)e.preventDefault()},{passive:false});
+const tEnd=e=>{for(const t of e.changedTouches)tY.delete(t.identifier)};
+document.addEventListener('touchend',tEnd,{passive:true});document.addEventListener('touchcancel',tEnd,{passive:true});
 dlgEl.addEventListener('click',advance);
 /* the handheld's keys: the stick, the four face keys and the three small keys */
 const stickAt=e=>{
