@@ -1487,7 +1487,7 @@ function paintChunk(cx,cy){
     if(m===MG||m===MD||m===MS||m===MC){
       const wb=WET[mat[k+MWD]]||WET[mat[k+MWD*2]];
       if(wb&&!WET[m]){col=RG.dirt[WET[mat[k+MWD]]?0:1]}
-      else if(m===MG){const r=reg[ti(tx,ty)]===CAVE?CAVE:rj;v=0.8+nb*1.75+(na-0.5)*1.1+(b-0.5)*0.7;col=RG.grass[r][clamp(v|0,0,3)]}
+      else if(m===MG){const r=rAtT(tx,ty)===CAVE?CAVE:rj;v=0.8+nb*1.75+(na-0.5)*1.1+(b-0.5)*0.7;col=RG.grass[r][clamp(v|0,0,3)]}
       else if(m===MD){v=1.3+(na-0.5)*1.7+(nb-0.5)*0.9+(b-0.5)*0.8;if(mat[k-1]===MG||mat[k+1]===MG||mat[k-MWD]===MG||mat[k+MWD]===MG)v-=1;col=RG.dirt[clamp(v|0,0,4)]}
       else if(m===MS){v=2.1+(na-0.5)*1.3+(b-0.5)*0.7;if(na>0.52&&((ay*2+((nb*9)|0))%7===0))v+=1;col=RG.sand[clamp(v|0,0,4)]}
       else{v=1.5+(na-0.5)*1.7+(nb-0.5)*1.3+(b-0.5)*0.8;col=RG.cave[clamp(v|0,0,4)]}
@@ -1498,7 +1498,7 @@ function paintChunk(cx,cy){
       else if(land(k-2)||land(k+2)||land(k-MWD*2)||land(k+MWD*2)||land(k-MWD-1)||land(k-MWD+1)||land(k+MWD-1)||land(k+MWD+1))col=RW[4];
       else{v=1.3+(nb-0.5)*1.9+(b-0.5)*0.8;if(na>0.6&&((ay+((nb*12)|0))%4===0))v+=1.3;if(m===MSEA&&((ax+ay*3+((nb*20)|0))%23===0))v+=1;col=RW[clamp(v|0,0,4)]}
     }else if(m===MF){
-      const plaza=reg[ti(tx,ty)]===GORGE||reg[ti(tx,ty)]===RUINS,RF=plaza?RG.plaza:RG.floor,row=ay>>3,sx=ax+(row&1)*4,sc=sx>>3,ux=sx&7,uy=ay&7,hs=hash(sc,row,plaza?5:3);
+      const plaza=rAtT(tx,ty)===GORGE||rAtT(tx,ty)===RUINS,RF=plaza?RG.plaza:RG.floor,row=ay>>3,sx=ax+(row&1)*4,sc=sx>>3,ux=sx&7,uy=ay&7,hs=hash(sc,row,plaza?5:3);
       if(ux===0||uy===0)col=RF[0];else{v=2+(hs-0.5)*1.6+(uy===1?0.9:0)+(ux===7||uy===7?-0.8:0)+(b-0.5)*0.5;if(hs>0.86&&na>0.6)col=RG.grass[SHRINE][1];else col=RF[clamp(v|0,1,4)]}
     }else if(m===MB){
       const wl=WET[matAt(tx-1,ty)]||WET[matAt(tx+1,ty)],wu=WET[matAt(tx,ty-1)]||WET[matAt(tx,ty+1)],vert=wu&&!wl;
@@ -1506,12 +1506,12 @@ function paintChunk(cx,cy){
       if((vert&&(ly===0||ly===15))||(!vert&&(lx===0||lx===15)))col=RG.wood[0];
       else if(a%4===3)col=RG.wood[1];else{v=2.2+(hash(tx*4+(a>>2),ty,9)-0.5)*1.2+(b-0.5)*0.6;col=RG.wood[clamp(v|0,1,3)];if(bb%8===2&&a%4===1)col=RG.wood[0]}
     }else if(m===MK){
-      const r=reg[ti(tx,ty)],RC=r===CAVE?RG.cliffC:r===GORGE?RG.cliffG:r===CRATER?RG.cliffS:r===FROST?RG.cliffF:RG.cliff,below=matAt(tx,ty+1)===MK,above=matAt(tx,ty-1)===MK,left=matAt(tx-1,ty)===MK,right=matAt(tx+1,ty)===MK;
+      const r=rAtT(tx,ty),RC=r===CAVE?RG.cliffC:r===GORGE?RG.cliffG:r===CRATER?RG.cliffS:r===FROST?RG.cliffF:RG.cliff,below=matAt(tx,ty+1)===MK,above=matAt(tx,ty-1)===MK,left=matAt(tx-1,ty)===MK,right=matAt(tx+1,ty)===MK;
       if(!below&&ly>=8){const s=ly-8;v=s===7?-1:(s%3===0?0.25:1.25)+(hash(ax>>1,ty*3+((s/3)|0),4)-0.5)*1.1-(s/7)*0.9;if(hash(ax,ty,8)<0.12&&s<6)v=0.2;col=v<0?RC[5]:RC[clamp(v|0,0,2)];if(lx===0&&!left||lx===15&&!right)col=RC[5]}
       else{const em=(na-NA[((ay+1)&127)*128+((ax+1)&127)])*16;v=2.7+em+(nb-0.5)*1.0+(b-0.5)*0.6;if(!above&&ly===0||!left&&lx===0||!right&&lx===15)v=Math.min(v,1.6);if(!below&&ly===7)v=4.5;if(!below&&ly===6)v=Math.max(v,3.2);col=RC[clamp(v|0,1,4)];
         if(r!==CAVE&&r!==GORGE&&r!==CRATER&&na>0.68&&nb>0.5&&ly<6)col=RG.grass[r][(b<0.3)?3:2]}
     }else if(m===MV){
-      const r=reg[ti(tx,ty)],sky=r!==FUNGI,RV=sky?RG.voidS:RG.voidF,RC=sky?RG.cliffS:RG.cliffM,above=matAt(tx,ty-1)!==MV;
+      const r=rAtT(tx,ty),sky=r!==FUNGI,RV=sky?RG.voidS:RG.voidF,RC=sky?RG.cliffS:RG.cliffM,above=matAt(tx,ty-1)!==MV;
       if(above&&ly<7){v=ly===0?4.5:ly===6?-1:(ly%3===1?1.4:2.4)+(hash(ax>>1,ty*5+ly,6)-0.5)*1.2;col=v<0?RC[5]:RC[clamp(v|0,0,4)]}
       else{
         const dep=above?Math.min(1,(ly-7)/6):1,sw=Math.sin(ax*0.11+ay*0.07+nb*6)*0.5+Math.sin(ay*0.13-ax*0.05)*0.4;
@@ -2184,7 +2184,8 @@ function updIce(dt){
   for(let k=S.icy.length-1;k>=0;k--){
     const i=S.icy[k];ice[i]-=dt;
     if(ice[i]<=0){ice[i]=0;S.icy.splice(k,1);
-      if(Math.floor(P.x/TS)===i%GW&&Math.floor(P.y/TS)===((i/GW)|0)||hitAt(P.x,P.y,P.r*0.5))splash()}
+      /* someone standing on the ice goes in; a boat just floats again */
+      if(!P.boat&&(Math.floor(P.x/TS)===i%GW&&Math.floor(P.y/TS)===((i/GW)|0)||hitAt(P.x,P.y,P.r*0.5)))splash()}
   }
 }
 function splash(){
@@ -4575,14 +4576,18 @@ function resize(){
   lo.imageSmoothingEnabled=false;sizeLow();
   uv.width=Math.round(W*DPR);uv.height=Math.round(H*DPR);
   dirtyDraw=true;
-  /* which way the world is held: tall or wide, with a little give in between */
-  oriSet(vp||H>W*1.08||(ORI==='v'&&H>W*0.92)?'v':'h');
+  /* which way the world is held: the way the phone (the window) is held, tall or wide, with a little give in between;
+     not the picture's shape, which is nearly square on a phone held tall because the keys take the bottom */
+  const iw=innerWidth,ih=innerHeight;
+  oriSet(vp||ih>iw*1.08||(ORI==='v'&&ih>iw*0.92)?'v':'h');
   padUi();
   if(S.state==='end')sizePhoto();
   if(S.map)drawMap();
 }
 let last=performance.now();
 function frame(now){
+  /* ask for the next frame first: a slip in one frame must never stop the game for good */
+  requestAnimationFrame(frame);
   const rdt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;frameNo++;
   padPoll(rdt);
   const frozen=S.state==='pause'||S.dlg||S.map||S.shop;
@@ -4607,7 +4612,6 @@ function frame(now){
   if(mapDirty&&now-mapT>700&&W>=720&&S.state==='play'){maskedMap();mapT=now}
   if(!frozen||S.dlg||dirtyDraw){drawWorld();drawUI();dirtyDraw=false}
   hud();
-  requestAnimationFrame(frame);
 }
 
 /* ---------- dusk ---------- */

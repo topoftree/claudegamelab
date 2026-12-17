@@ -92,7 +92,7 @@ A full day lasts 12 minutes, with dawn and dusk light. The weather changes betwe
 
 ### Turn the screen
 
-Some places only open when you hold the world the right way:
+Some places only open when you hold the world the right way. On a phone that means turning the phone; on a computer, a tall window counts as tall, and R (or the right stick's click) stands a wide window up:
 - The Fungus Forest's mycelium bridges grow only when the screen is wide.
 - The Star Crater's star bridges light up only when it is tall. If you turn back halfway across, you fall.
 - In the Old Capital's Hourglass Palace, the sand gates obey the screen's orientation.
